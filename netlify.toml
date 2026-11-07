@@ -1,0 +1,17 @@
+# Netlify settings for Magic Companion.
+# Every deploy runs dining_refresh.py first, so the published page has today's Disney menus and checked links.
+# If Disney can't be reached, the "||" part lets the deploy go ahead with the menus already saved in index.html.
+# split_data.py then moves the big menu data into separate files so phones load the page much faster.
+[build]
+  command = "python3 dining_refresh.py index.html || echo 'Menu refresh skipped: publishing the menus already saved in index.html'; rm -rf dist && python3 split_data.py index.html dist"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[build.environment]
+  PYTHON_VERSION = "3.12"
+
+# The data files have a content hash in their names, so browsers can keep them for a year.
+[[headers]]
+  for = "/data/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
