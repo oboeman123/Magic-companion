@@ -3193,7 +3193,24 @@ function findRest(id) {
   }
   return null;
 }
-const MDX_IOS_STORE = "https://apps.apple.com/us/app/my-disney-experience/id547436543";
+// iPhone/iPad: Disney's own site opens the app with the "mdx://" link (its attraction pages carry
+// mdx://finder/home?section=eventsandtours&resultStyle=map), so the app registers that scheme. Disney publishes no format
+// for a particular restaurant, so this launches the app only. There is no App Store fallback: if nothing opens, say so.
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const MDX_SCHEME = "mdx://";
+function launchMDX(note) {
+  note.hidden = true;
+  let left = false;
+  const gone = () => { left = true; };
+  document.addEventListener("visibilitychange", gone, { once: true });
+  window.addEventListener("pagehide", gone, { once: true });
+  window.addEventListener("blur", gone, { once: true });
+  location.href = MDX_SCHEME;
+  setTimeout(() => {
+    document.removeEventListener("visibilitychange", gone); window.removeEventListener("pagehide", gone); window.removeEventListener("blur", gone);
+    if (!left && !document.hidden) { note.textContent = "My Disney Experience didn’t open. Make sure the app is installed on this phone."; note.hidden = false; }
+  }, 1800);
+}
 // live walk-up waits by party size (its own function so a refresh can swap just this card)
 function restWaitCard(park, r) {
   const size = +$("party").value || 2;
@@ -3274,16 +3291,20 @@ function renderRestPage() {
 
   // open in My Disney Experience / Disney's site
   const ent = diningEntry(park, r), cta = el("div", "rp-card rp-cta");
-  const app = el("a", "act primary");
-  app.appendChild(el("span", "al", "Open in My Disney Experience app"));
   if (isAndroid) {
+    const app = el("a", "act primary");
+    app.appendChild(el("span", "al", "Open in My Disney Experience app"));
     app.href = mdxHref(disneyDiningUrl(park, r));
     app.appendChild(el("span", "as", "Opens this restaurant in the app if it is installed, Disney’s site otherwise"));
-  } else {
-    app.href = MDX_IOS_STORE; app.target = "_blank"; app.rel = "noopener";
-    app.appendChild(el("span", "as", "Opens the app (or its App Store page, which has an Open button)"));
+    cta.appendChild(app);
+  } else if (isIOS) {
+    const app = el("button", "act primary"); app.type = "button";
+    const miss = el("p", "note", ""); miss.hidden = true; miss.setAttribute("role", "status");
+    app.appendChild(el("span", "al", "Open My Disney Experience app"));
+    app.appendChild(el("span", "as", "Launches the app. Then search for this restaurant in its Dining section."));
+    app.onclick = () => launchMDX(miss);
+    cta.append(app, miss);
   }
-  cta.appendChild(app);
   const web = actBtn(disneyDiningUrl(park, r), "Disney’s page for this restaurant", ent && ent.p ? "Reservations, menu and hours on disneyworld.com" : `Not on Disney’s dining list · opens ${park.name} dining`);
   cta.appendChild(web);
   const onMap = el("button", "act"); onMap.type = "button";
@@ -3291,10 +3312,10 @@ function renderRestPage() {
   onMap.appendChild(el("span", "as", "Where it is, and how far a walk from you"));
   onMap.onclick = () => openMap(park, r.id, onMap);
   cta.appendChild(onMap);
-  if (!isAndroid) {
+  if (isIOS) {
     const cp = el("button", "act"); cp.type = "button";
     cp.appendChild(el("span", "al", "Copy restaurant name"));
-    cp.appendChild(el("span", "as", "Then use the app’s Dining tab search. Disney doesn’t let web links open a specific restaurant in the iPhone app."));
+    cp.appendChild(el("span", "as", "To paste into the app’s search, since Disney gives no way to open a specific restaurant."));
     cp.onclick = async () => {
       try { await navigator.clipboard.writeText(r.name); cp.querySelector(".al").textContent = "Copied"; }
       catch (e) { cp.querySelector(".al").textContent = r.name; }
