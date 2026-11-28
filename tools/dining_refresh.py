@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Refresh the dining data built into MagicCompanion.html.
+"""Refresh the dining and ride data in data/*.json (tools/build.py then puts it into the app).
 
 What it does
   1. Reads Disney's dining index (https://disneyworld.disney.go.com/dining/) and collects every restaurant page in the four
@@ -9,24 +9,31 @@ What it does
   3. Downloads each restaurant's menu from the feed Disney's own menu pages use
      (/dining/dinemenu/api/menu?searchTerm=<ID>) and keeps a compact copy.
   4. Checks every Disney restaurant link and every TouringPlans review link in the page and reports any that are broken.
-  5. Writes the result into MagicCompanion.html between the DINING-DATA markers.
+  5. Writes the result to data/dining.json (links, const DINING), data/menus.json (menus) and data/restaurants.json
+     (restaurant pages: Disney photos and description, TouringPlans facts and menus).
   6. For every ride, show and character experience in the four parks: Disney's one-line description, a few photos and
-     the height requirement, written between the RIDE-DATA markers. Attractions change rarely, so a page is only
+     the height requirement, written to data/rides.json (const RIDES). Attractions change rarely, so a page is only
      re-read when its saved copy is over a week old (add --full to re-read them all).
+  The TouringPlans review links are read from the ratings table in src/js (the [PARKS[n].id]: `...` blocks).
 
 Why a script: Disney's menu feed only answers requests coming from Disney's own website (CORS), so a page opened on a phone
 cannot read it directly. Run this once a day (by hand, cron, or a scheduled task) to keep the menus current.
 
-Usage:  python3 dining_refresh.py [path/to/MagicCompanion.html]
+Usage:  python3 tools/dining_refresh.py [path/to/repository]      (default: the folder above tools/)
+Then:   python3 tools/build.py --single MagicCompanion.html   or   python3 tools/build.py --site dist
+Exit code 2 = Disney refused most requests, so nothing was changed.
 Needs only the Python 3 standard library.
 """
-import gzip, html, json, re, sys, time, urllib.error, urllib.request
+import gzip, html, json, os, re, sys, time, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import build  # noqa: E402  (data file helpers and the joined app scripts)
+
 ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
 FULL = "--full" in sys.argv
-PAGE = ARGS[0] if ARGS else "MagicCompanion.html"
+ROOT = os.path.abspath(ARGS[0]) if ARGS else build.ROOT
 DISNEY = "https://disneyworld.disney.go.com"
 TPW = "https://api.themeparks.wiki/v1/entity/{}/children"
 PARKS = {  # ThemeParks.wiki park id -> Disney dining URL segment
@@ -250,7 +257,7 @@ def tp_extra(seg, slug):
 
 
 def main():
-    src = open(PAGE, encoding="utf-8").read()
+    src = build.read_js(ROOT)          # the app's scripts: the TouringPlans ratings table lives there
     print("Reading Disney's dining index…")
     index = disney_index()
     print(f"  {len(index)} theme-park restaurant pages listed by Disney")
@@ -391,13 +398,10 @@ def main():
         "badTp": bad_tp,
     }
     print("Collecting ride and show pages (description, photos, height)…")
-    old_rides = {}
-    m = re.search(r"/\*RIDE-DATA-START\*/const RIDES = (.*?);/\*RIDE-DATA-END\*/", src, re.S)
-    if m:
-        try:
-            old_rides = json.loads(m.group(1)).get("byId", {})
-        except ValueError:
-            old_rides = {}
+    try:
+        old_rides = build.read_json("rides.json", ROOT).get("byId", {})
+    except (OSError, ValueError):
+        old_rides = {}
     tindex = disney_things_index()
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     week_ago = datetime.fromtimestamp(time.time() - 7 * 86400, timezone.utc).strftime("%Y-%m-%d")
@@ -425,29 +429,22 @@ def main():
                 rides_out[tid] = old_rides[tid]          # keep the last good copy if Disney didn't answer
     print(f"  {len(rides_out)} of {len(things)} rides and shows matched to a Disney page ({len(todo)} read now)")
 
-    def put(src, start, end, text):
-        if start not in src or end not in src:
-            sys.exit(f"Marker {start} not found in the page.")
-        a, b = src.index(start) + len(start), src.index(end)
-        return src[:a] + text + src[b:]
-    js = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    menu_json = json.dumps(packed, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    src = put(src, "/*DINING-DATA-START*/", "/*DINING-DATA-END*/", "const DINING = " + js + ";")
+    # build.py puts dining.json into the page as const DINING and rides.json as const RIDES.
+    js = build.dumps(data)
+    menu_json = build.dumps(packed)
+    writes = [("dining.json", data), ("menus.json", packed)]
     if len(rides_out) >= 0.5 * max(1, len(old_rides)):     # don't replace a good set with a near-empty one
-        rides_js = json.dumps({"byId": rides_out}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-        src = put(src, "/*RIDE-DATA-START*/", "/*RIDE-DATA-END*/", "const RIDES = " + rides_js + ";")
+        writes.append(("rides.json", {"byId": rides_out}))
     # The menus sit in a JSON block that the page reads only when a menu is first opened, so they don't slow start-up.
-    src = put(src, "<!--MENU-DATA-START-->", "<!--MENU-DATA-END-->",
-              '<script type="application/json" id="menuData">' + menu_json + "</script>")
     # Page content is kept from the previous run if this run got far less than it should (e.g. the sites blocked this machine).
     if len(pages) >= 0.3 * len(jobs):
-        rest_json = json.dumps(pages, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-        src = put(src, "<!--REST-DATA-START-->", "<!--REST-DATA-END-->",
-                  '<script type="application/json" id="restData">' + rest_json + "</script>")
+        rest_json = build.dumps(pages)
+        writes.append(("restaurants.json", pages))
     else:
         rest_json = ""
         print(f"Only {len(pages)} of {len(jobs)} restaurant pages came back; kept the saved page content.")
-    open(PAGE, "w", encoding="utf-8").write(src)
+    for name, obj in writes:
+        build.write_json(name, obj, ROOT)
     blob = js + menu_json + rest_json
 
     print("\nSummary")
@@ -455,7 +452,7 @@ def main():
     print(f"  linked to their exact Disney page:  {sum(1 for r in rest.values() if r['p'])}")
     print(f"  restaurant pages with photos/facts: {len(pages)} ({sum(1 for v in pages.values() if v.get('img'))} with photos, {sum(1 for v in pages.values() if v.get('tp', {}).get('menu'))} with TouringPlans menus)")
     print(f"  menus saved:                        {len(packed)}")
-    print(f"  data size in page:                  {len(blob)/1024:.0f} KB")
+    print(f"  data size written:                  {len(blob)/1024:.0f} KB  ({', '.join(n for n, _ in writes)})")
     if unmatched:
         print("  not on Disney's dining list (these fall back to the park's dining page):")
         for r in sorted(unmatched, key=lambda r: r["n"]):

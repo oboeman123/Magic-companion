@@ -1,0 +1,4 @@
+loadStartupCache();
+initShows();
+render();
+loadAll();

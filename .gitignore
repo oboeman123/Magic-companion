@@ -1,3 +1,11 @@
+# build output (python3 tools/build.py --site dist / --single <file>)
 dist/
+/MagicCompanion.html
+# caches and scratch files
 __pycache__/
+*.pyc
+.cache/
+data/*.tmp
+node_modules/
+test-results/
 .DS_Store

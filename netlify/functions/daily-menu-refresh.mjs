@@ -1,4 +1,4 @@
-// Runs once a day and asks Netlify to rebuild the site. Each rebuild runs dining_refresh.py (see netlify.toml),
+// Runs once a day and asks Netlify to rebuild the site. Each rebuild runs tools/dining_refresh.py (see netlify.toml),
 // which downloads Disney's current menus and re-checks every restaurant link.
 //
 // Setup (one time): in Netlify, go to Project configuration > Build & deploy > Build hooks, add a hook, copy its URL,
