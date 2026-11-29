@@ -27,16 +27,16 @@
 .map-near .near span { flex: none; font-size: var(--fs-2); color: var(--ink-3); font-variant-numeric: tabular-nums; }
 .map-near .best { box-shadow: var(--e-1), inset 4px 0 0 var(--good); }
 .map-near .note { margin: var(--s-2) var(--s-1); }
-.pin { display: flex; align-items: center; justify-content: center; width: 34px; height: 24px; border-radius: 12px; border: 2px solid var(--map-pin-ring); font: 800 12px/1 var(--font-text); color: #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, .3); }
+.pin { display: flex; align-items: center; justify-content: center; width: 34px; height: 24px; border-radius: var(--r-md); border: 2px solid var(--map-pin-ring); font: 800 var(--fs-1)/1 var(--font-text); color: #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, .3); }
 .pin.w0 { background: var(--lv1); color: var(--lv1-on); } .pin.w1 { background: var(--lv2); color: var(--lv2-on); } .pin.w2 { background: var(--lv4); color: var(--lv4-on); }
 .pin.off { background: var(--off); color: var(--off-on); } .pin.na { background: var(--accent); color: var(--accent-ink); }
-.pin.food, .pin.show { background: var(--surface); color: var(--ink); font-size: 13px; }
+.pin.food, .pin.show { background: var(--surface); color: var(--ink); font-size: var(--fs-2); }
 .pin.food { border-color: var(--lv3); } .pin.show { border-color: var(--mk); }
 .pin.focus { transform: scale(1.25); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 45%, transparent); }
 .map-pop { min-width: 190px; font: var(--fs-3)/1.4 var(--font-text); color: #0b1230; }
 .map-pop b { display: block; font-size: var(--fs-3); margin-bottom: 2px; }
 .map-pop .mp-meta { color: #454d6b; font-size: var(--fs-2); }
 .map-pop .mp-acts { display: flex; flex-direction: column; gap: 6px; margin-top: var(--s-2); }
-.map-pop .mp-acts a, .map-pop .mp-acts button { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 38px; padding: 0 var(--s-3); border-radius: 10px; border: 0; background: #eceff6; color: #3245d6; font: 700 var(--fs-2)/1 var(--font-text); text-decoration: none; }
+.map-pop .mp-acts a, .map-pop .mp-acts button { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 38px; padding: 0 var(--s-3); border-radius: var(--r-sm); border: 0; background: #eceff6; color: #3245d6; font: 700 var(--fs-2)/1 var(--font-text); text-decoration: none; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .map-canvas .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(.85) contrast(.9); } }
 :root[data-theme="dark"] .map-canvas .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(.85) contrast(.9); }

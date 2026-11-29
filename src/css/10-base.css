@@ -96,10 +96,10 @@ button.chip { min-height: var(--tap); }
 /* segmented control (iOS style) */
 .seg {
   display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; padding: 3px;
-  border-radius: 12px; background: var(--surface-2);
+  border-radius: var(--r-md); background: var(--surface-2);
 }
 .seg > a, .seg > button {
-  display: grid; place-items: center; min-height: 36px; padding: 0 var(--s-2); border: 0; border-radius: 9px;
+  display: grid; place-items: center; min-height: 36px; padding: 0 var(--s-2); border: 0; border-radius: var(--r-sm);
   background: transparent; color: var(--ink-2); font: var(--w-bold) var(--fs-3)/1 var(--font-text); letter-spacing: .02em;
   text-decoration: none; transition: background var(--dur-1) var(--ease), color var(--dur-1) var(--ease), box-shadow var(--dur-1) var(--ease);
 }
@@ -120,8 +120,8 @@ button.chip { min-height: var(--tap); }
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M20 20l-4.2-4.2'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 .search input {
-  width: 100%; min-height: var(--tap); padding: 0 var(--s-3) 0 40px; border: 0; border-radius: 12px;
-  background: var(--surface-2); color: var(--ink); font-size: 16px; /* 16 px stops iOS zooming into the field */
+  width: 100%; min-height: var(--tap); padding: 0 var(--s-3) 0 40px; border: 0; border-radius: var(--r-md);
+  background: var(--surface-2); color: var(--ink); font-size: var(--fs-4); /* 16 px or more stops iOS zooming into the field */
   -webkit-appearance: none; appearance: none;
 }
 .search input::placeholder { color: var(--ink-3); opacity: 1; }
@@ -154,8 +154,8 @@ button.chip { min-height: var(--tap); }
 
 .field { display: grid; gap: 6px; font-size: var(--fs-2); font-weight: var(--w-semi); color: var(--ink-2); }
 .field input, .field select {
-  width: 100%; min-width: 0; min-height: var(--tap); padding: 0 var(--s-3); border: 1px solid var(--line); border-radius: 12px;
-  background: var(--surface); color: var(--ink); font: var(--w-reg) 16px var(--font-text); -webkit-appearance: none; appearance: none;
+  width: 100%; min-width: 0; min-height: var(--tap); padding: 0 var(--s-3); border: 1px solid var(--line); border-radius: var(--r-md);
+  background: var(--surface); color: var(--ink); font: var(--w-reg) var(--fs-4) var(--font-text); -webkit-appearance: none; appearance: none;
 }
 .field select { padding-right: 34px; background-image: linear-gradient(45deg, transparent 50%, var(--ink-2) 50%), linear-gradient(135deg, var(--ink-2) 50%, transparent 50%); background-position: calc(100% - 18px) 52%, calc(100% - 13px) 52%; background-size: 5px 5px; background-repeat: no-repeat; }
 .field input:focus-visible, .field select:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; }
