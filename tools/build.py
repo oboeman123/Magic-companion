@@ -13,6 +13,11 @@ The app is written as plain files and assembled here (Python standard library on
                       restaurants.json  -> <script type="application/json" id="restData"> (REST-DATA markers)
                       rides.json        -> const RIDES  (RIDE-DATA markers in src/js)
                       dining.json       -> const DINING (DINING-DATA markers in src/js)
+                    and by the prediction pipeline (tools/pipeline/*.mjs), inlined in both builds:
+                      crowd_priors.json -> const CROWD_PRIORS  (crowd model coefficients, levels, accuracy table)
+                      events.json       -> const EVENTS        (dated events: school breaks, parties, holidays; slimmed)
+                      climo.json        -> const CLIMO         (Orlando weather climatology)
+                      ride_curves.json  -> const RIDE_CURVES   (per-ride hourly median waits, derived only)
 
 Usage
   python3 tools/build.py --single MagicCompanion.html   one self-contained file, all data inline (works from file://)
@@ -31,7 +36,24 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BLOCKS = (("menuData", "menus", "menus.json", "<!--MENU-DATA-START-->", "<!--MENU-DATA-END-->"),
           ("restData", "rest", "restaurants.json", "<!--REST-DATA-START-->", "<!--REST-DATA-END-->"))
 CONSTS = (("RIDES", "rides.json", "/*RIDE-DATA-START*/", "/*RIDE-DATA-END*/"),
-          ("DINING", "dining.json", "/*DINING-DATA-START*/", "/*DINING-DATA-END*/"))
+          ("DINING", "dining.json", "/*DINING-DATA-START*/", "/*DINING-DATA-END*/"),
+          # prediction engine (src/js/03-baked-data.js); small enough to stay inline in both builds
+          ("CROWD_PRIORS", "crowd_priors.json", "/*CROWD-PRIORS-START*/", "/*CROWD-PRIORS-END*/"),
+          ("EVENTS", "events.json", "/*EVENTS-START*/", "/*EVENTS-END*/"),
+          ("CLIMO", "climo.json", "/*CLIMO-START*/", "/*CLIMO-END*/"),
+          ("RIDE_CURVES", "ride_curves.json", "/*RIDE-CURVES-START*/", "/*RIDE-CURVES-END*/"))
+
+# Fields of data/events.json the app uses (the file keeps the research notes and every source for the pipeline).
+EVENT_FIELDS = ("start", "end", "type", "name", "parks", "effect", "strength", "source")
+
+
+def slim(const, obj):
+    """Trim a data file to what the page needs before it is inlined."""
+    if const == "EVENTS":
+        return [{k: e[k] for k in EVENT_FIELDS if k in e} for e in obj]
+    if const == "CLIMO":
+        return {k: v for k, v in obj.items() if k != "_about"}
+    return obj
 
 
 def dumps(obj):
@@ -99,7 +121,7 @@ def assemble(root=ROOT):
         page = f.read()
     js = read_js(root)
     for const, fname, start, end in CONSTS:
-        js = put(js, start, end, f"const {const} = " + html_safe(dumps(read_json(fname, root))) + ";")
+        js = put(js, start, end, f"const {const} = " + html_safe(dumps(slim(const, read_json(fname, root)))) + ";")
     if "</script" in js.lower():
         sys.exit("A script contains </script, which would end the page's <script> block early.")
     page = fill_marker_line(page, "<!--@build:css-->", read_parts(root, "css", ".css"))
