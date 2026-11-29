@@ -16,7 +16,7 @@
 
 [build.environment]
   PYTHON_VERSION = "3.12"
-  NODE_VERSION = "20"
+  NODE_VERSION = "22"
 
 # The data files have a content hash in their names, so browsers can keep them for a year.
 [[headers]]

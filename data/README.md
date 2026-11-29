@@ -1,7 +1,7 @@
 # data/
 
 Baked data that `tools/build.py` puts into the app. All files are compact JSON (one line) and are rewritten by
-`tools/dining_refresh.py` (run on every Netlify deploy; see `netlify.toml`). Do not edit them by hand.
+`tools/dining_refresh.py` (run weekly by the nightly workflow). Do not edit them by hand.
 
 | File | Goes into the app as | What it is | Where it comes from |
 |---|---|---|---|
