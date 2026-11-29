@@ -210,3 +210,14 @@ body[data-route="about"] .foot, body[data-route="more"] .foot { display: none; }
 :root[data-sun] .tb-fresh.live .fresh-dot { animation: none; }
 :root[data-sun] .note, :root[data-sun] .row-meta, :root[data-sun] .sec-sub { color: var(--ink-2); }
 :root[data-sun] .topbar, :root[data-sun] .tabbar { -webkit-backdrop-filter: none; backdrop-filter: none; border-color: var(--line-strong); }
+
+/* data-source credit lines (ThemeParks.wiki, "Powered by Queue-Times.com"): small, but always on screen with the data */
+.src-line { font-size: var(--fs-2); color: var(--ink-3); margin: var(--s-3) 2px var(--s-2); line-height: 1.45; }
+.src-line a { color: var(--ink-2); text-decoration: underline; text-underline-offset: 2px; display: inline-flex; align-items: center; min-height: 36px; }
+.src-line .qt-credit { font-weight: 600; color: var(--ink); }
+.src-note { font-size: var(--fs-2); color: var(--ink-2); margin: 0 2px var(--s-3); }
+:root[data-sun] .src-line { color: var(--ink-2); }
+/* park ride list: land chips and By-land group headings */
+.land-chips { margin-bottom: var(--s-3); }
+.land-chips .chip { min-height: 38px; white-space: nowrap; }
+.land-head { font-size: var(--fs-2); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-3); margin: var(--s-4) 2px var(--s-2); }

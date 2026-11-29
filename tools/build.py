@@ -18,6 +18,8 @@ The app is written as plain files and assembled here (Python standard library on
                       events.json       -> const EVENTS        (dated events: school breaks, parties, holidays; slimmed)
                       climo.json        -> const CLIMO         (Orlando weather climatology)
                       ride_curves.json  -> const RIDE_CURVES   (per-ride hourly median waits, derived only)
+                      forecast.json     -> const FORECAST      (nightly 70-day crowd forecast; optional)
+                      lands.json        -> const LANDS         (ride -> land from Queue-Times; optional)
                     and by tools/build_park_maps.py (OpenStreetMap, ODbL; see data/maps/README.txt):
                       maps/park_<k>.json -> const MAP_FILES (MAP-FILES markers in src/js/84-park-map.js)
                          single file: each park gzipped + base64 inline (the app unpacks it with DecompressionStream)
@@ -45,7 +47,11 @@ CONSTS = (("RIDES", "rides.json", "/*RIDE-DATA-START*/", "/*RIDE-DATA-END*/"),
           ("CROWD_PRIORS", "crowd_priors.json", "/*CROWD-PRIORS-START*/", "/*CROWD-PRIORS-END*/"),
           ("EVENTS", "events.json", "/*EVENTS-START*/", "/*EVENTS-END*/"),
           ("CLIMO", "climo.json", "/*CLIMO-START*/", "/*CLIMO-END*/"),
-          ("RIDE_CURVES", "ride_curves.json", "/*RIDE-CURVES-START*/", "/*RIDE-CURVES-END*/"))
+          ("RIDE_CURVES", "ride_curves.json", "/*RIDE-CURVES-START*/", "/*RIDE-CURVES-END*/"),
+          # written nightly by tools/pipeline/nightly.mjs; optional (null when absent: the app computes the forecast itself)
+          ("FORECAST", "forecast.json", "/*FORECAST-START*/", "/*FORECAST-END*/"),
+          ("LANDS", "lands.json", "/*LANDS-START*/", "/*LANDS-END*/"))
+OPTIONAL = {"forecast.json", "lands.json"}
 
 MAP_PARKS = ("mk", "ep", "hs", "ak")
 MAP_MARKERS = ("/*MAP-FILES-START*/", "/*MAP-FILES-END*/")
@@ -60,6 +66,13 @@ def slim(const, obj):
         return [{k: e[k] for k in EVENT_FIELDS if k in e} for e in obj]
     if const == "CLIMO":
         return {k: v for k, v in obj.items() if k != "_about"}
+    if const == "FORECAST" and obj:
+        # the page needs the log value, Queue-Times weight, source, accuracy key and reasons; level/value are recomputed
+        return {"issued": obj.get("issued"), "model": obj.get("model"),
+                "days": {d: {p: {k: e[k] for k in ("lv", "lo", "q", "src", "acc", "r") if k in e} for p, e in parks.items()}
+                         for d, parks in obj.get("days", {}).items()}}
+    if const == "LANDS" and obj:
+        return {"parks": obj.get("parks", {})}
     return obj
 
 
@@ -157,6 +170,9 @@ def assemble(root=ROOT, maps=None):
         page = f.read()
     js = read_js(root)
     for const, fname, start, end in CONSTS:
+        if fname in OPTIONAL and not os.path.exists(os.path.join(root, "data", fname)):
+            js = put(js, start, end, f"const {const} = null;")
+            continue
         js = put(js, start, end, f"const {const} = " + html_safe(dumps(slim(const, read_json(fname, root)))) + ";")
     js = put(js, MAP_MARKERS[0], MAP_MARKERS[1], html_safe(dumps(maps if maps is not None else map_files_inline(root))))
     if "</script" in js.lower():

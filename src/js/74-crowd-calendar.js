@@ -145,6 +145,7 @@ function renderCalendar() {
   if (days.length) wsec.appendChild(el("p", "cal-note", `${wxf.fc && wxf.fc.source === "NWS" ? "National Weather Service" : "Open-Meteo"} forecast over park hours; feels-like high. Rain and storm chances are for the whole park day.`));
   page.appendChild(wsec);
   page.appendChild(calAccuracy());
+  page.appendChild(sourceLine({ crowd: true }));
 }
 const calDowFmt = new Intl.DateTimeFormat("en-US", { weekday: "short", day: "numeric", timeZone: "UTC" });
 const calShortDow = ds => calDowFmt.format(new Date(ds + "T12:00:00Z"));
@@ -152,11 +153,16 @@ const calShortDow = ds => calDowFmt.format(new Date(ds + "T12:00:00Z"));
 function calAccuracy() {
   const box = el("section", "cal-accuracy card"); box.setAttribute("aria-label", "How accurate is this?");
   box.appendChild(el("h2", "", "How accurate is this?"));
-  const A = (CROWD_PRIORS && CROWD_PRIORS.accuracy && CROWD_PRIORS.accuracy[CROWD_PRIORS.fitted ? "fitted" : "prior"]) || [];
+  const ACC = (CROWD_PRIORS && CROWD_PRIORS.accuracy) || {};
+  const A = ACC[CROWD_PRIORS && CROWD_PRIORS.fitted ? "fitted" : "prior"] || [];
   const near = A[0], far = A[A.length - 1], pc = x => Math.round(x * 100) + "%";
   if (near && near.hit1 != null) {
-    box.appendChild(el("p", "", `We tested this forecast against what actually happened on about 1,900 park-days (Aug 2025–Nov 2026). One to three days ahead it put days in the right order with a rank correlation of ${near.spearman.toFixed(2)} (1.0 would be perfect), picked the right quiet / moderate / busy band ${pc(near.band)} of the time and landed within one level ${pc(near.hit1)} of the time.` +
-      (far && far !== near ? ` About a month ahead those figures are ${far.spearman.toFixed(2)}, ${pc(far.band)} and ${pc(far.hit1)}.` : "")));
+    const per = /(\d{4})-(\d\d)-\d\d\.\.(\d{4})-(\d\d)/.exec(near.basis || ""), mon = m => ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][+m - 1];
+    const when = per ? ` (${mon(per[2])} ${per[1]}–${mon(per[4])} ${per[3]})` : "", nn = near.n ? `about ${(Math.round(near.n / 100) * 100).toLocaleString("en-US")} park-days` : "past park-days";
+    const live = /scored nightly/.test(near.basis || "");
+    box.appendChild(el("p", "", `We ${live ? "score every forecast we publish against what actually happened; over" : "tested this forecast, made only from what was known beforehand, against what actually happened on"} ${nn}${when}. One to three days ahead it put days in the right order with a rank correlation of ${near.spearman.toFixed(2)} (1.0 would be perfect)${near.band != null ? `, picked the right quiet / moderate / busy band ${pc(near.band)} of the time` : ""} and landed within one level ${pc(near.hit1)} of the time.` +
+      (far && far !== near ? ` About a month ahead those figures are ${far.spearman.toFixed(2)}${far.band != null ? ", " + pc(far.band) : ""} and ${pc(far.hit1)}.` : "") +
+      (ACC.prior && ACC.prior[0] && CROWD_PRIORS.fitted ? ` Our first model, without Queue-Times history, managed ${ACC.prior[0].spearman.toFixed(2)} and ${pc(ACC.prior[0].hit1)}.` : "")));
   } else box.appendChild(el("p", "", "This forecast hasn’t been scored yet."));
   box.appendChild(el("p", "", "On the day it gets much better: the average wait seen by 10, 11 and 12 AM ranks how busy the whole day turns out with correlations of about 0.84, 0.90 and 0.93. That is why a park that is open today is tuned to the waits seen so far."));
   box.appendChild(el("p", "", "Every forecast is scored again each night as the app collects its own data, and these figures will be updated from those scores."));

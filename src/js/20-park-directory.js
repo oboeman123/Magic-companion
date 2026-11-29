@@ -47,6 +47,8 @@ async function loadAll() {
       if (isGlance()) { renderHours(); renderGlance(); } else if (isShows()) { renderDayHours(); renderDay(); } else if (isGo()) renderGo(); else if (isCalendar()) renderCalendar();
     });
     const res = await Promise.allSettled(PARKS.map(p => fetchLive(p.id)));
+    // a park ThemeParks.wiki could not answer for: Queue-Times through our Netlify function, when this host has it
+    const fallback = await qtFallbacks(res);
     let ok = 0, firstErr = null;
     res.forEach((r, i) => {
       const id = PARKS[i].id, prev = data[id];
@@ -60,13 +62,18 @@ async function loadAll() {
         recordWaits(PARKS[i], data[id].rides);   // today's wait history: live crowd correction, ride trends, hourly bars
         ok++;
       } catch (e) {
+        if (fallback[i]) {
+          data[id] = { rides: fallback[i], dining: prev ? prev.dining : [], shows: prev ? prev.shows : [], err: null, src: "qt" };
+          trackDowns(PARKS[i], data[id].rides); recordWaits(PARKS[i], data[id].rides); ok++;
+          return;
+        }
         const msg = friendly(e);
         firstErr = firstErr || msg;
         data[id] = { rides: prev ? prev.rides : [], dining: prev ? prev.dining : [], shows: prev ? prev.shows : [], err: msg };
       }
     });
     saveLog();
-    if (ok) { fetchedAt = new Date(); saveLiveCache(); saveWaitLog(); predTouch(); }
+    if (ok) { fetchedAt = new Date(); saveLiveCache(); saveWaitLog(); predTouch(); qtCrossCheck(); }
     allFailed = ok ? null : firstErr;
     // Live waits are on screen now. The trip planner doesn't use live data, so it is left alone and a refresh never
     // wipes a form you are filling in.

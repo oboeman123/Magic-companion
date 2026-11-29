@@ -45,10 +45,23 @@ function crowdInputs(park, ds) {
   if (w) inp.weather = w;
   return inp;
 }
-// The day-ahead crowd forecast for a park-day (MC.crowd.dayForecast), memoised.
+// The nightly pipeline's forecast for a park-day (data/forecast.json), when it is recent enough to trust: it carries
+// last year's history and the Queue-Times blend, which this page cannot compute. Older than 4 days: ignored.
+function bakedForecast(park, ds) {
+  if (!FORECAST || !FORECAST.days || !FORECAST.issued) return null;
+  const age = Math.round((Date.parse(dateKey(new Date()) + "T12:00:00Z") - Date.parse(FORECAST.issued + "T12:00:00Z")) / 864e5);
+  if (age < 0 || age > 4) return null;
+  const d = FORECAST.days[ds]; return d && d[park.key] && d[park.key].lv != null ? d[park.key] : null;
+}
+// The day-ahead crowd forecast for a park-day (MC.crowd.dayForecast), memoised. Uses the baked nightly forecast when
+// present (plus this page's weather), and computes it here otherwise.
 function crowdForecast(park, ds) {
   const k = park.key + "|" + ds;
-  if (!fcMemo.has(k)) fcMemo.set(k, MC.crowd.dayForecast(park.key, ds, crowdInputs(park, ds)));
+  if (!fcMemo.has(k)) {
+    const inp = crowdInputs(park, ds), b = bakedForecast(park, ds);
+    if (b) inp.baked = b;
+    fcMemo.set(k, MC.crowd.dayForecast(park.key, ds, inp));
+  }
   return fcMemo.get(k);
 }
 

@@ -271,4 +271,5 @@ function renderGlance() {
   out.appendChild(rideNowSection());
   const cl = closuresSection(); if (cl) out.appendChild(cl);
   const tn = tonightSection(); if (tn) out.appendChild(tn);
+  out.appendChild(sourceLine({ crowd: true }));
 }

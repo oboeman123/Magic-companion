@@ -80,6 +80,7 @@ function renderAbout() {
   page.appendChild(calAccuracy());
   card("Data sources", [
     ["Live waits, hours and showtimes: ", link("ThemeParks.wiki", "https://www.themeparks.wiki/"), ". Park hours and showtimes come from the parks’ posted schedules and can change without notice; showtimes for future dates are estimates until the park posts them."],
+    ["Crowd history, crowd forecasts, ride lands and backup live waits: ", link("Powered by Queue-Times.com", "https://queue-times.com/"), ". Our crowd model is trained on Queue-Times’ crowd-calendar history (used with permission) and blends in its forecast when that has proven to help."],
     ["Weather: the ", link("National Weather Service", "https://www.weather.gov/"), " (backup: ", link("Open-Meteo.com", "https://open-meteo.com/"), "). Climate normals from NOAA NCEI and Iowa Environmental Mesonet."],
     ["Restaurant ratings: ", link("TouringPlans", "https://touringplans.com/walt-disney-world/dining/ratings"), " reader surveys (share of thumbs-up), saved in October 2026; they change over time. Restaurant and ride photos and descriptions are Disney’s."],
     ["Map data © ", link("OpenStreetMap contributors", "https://www.openstreetmap.org/copyright"), "."]

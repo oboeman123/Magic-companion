@@ -272,9 +272,23 @@ function renderRideList(park) {
   const q = $("q").value.trim().toLowerCase();
   const hide = $("hideClosed").checked;
   const sort = $("sort").value;
-  const list = rides.filter(r => (!q || r.name.toLowerCase().includes(q)) && (!hide || open(r)));
+  // land chips (Queue-Times land lists, baked into LANDS): filter the list to one land
+  const lands = [...new Set(rides.map(r => landOf(park, r.id)).filter(Boolean))].sort((x, y) => x.localeCompare(y));
+  let land = rideLand[park.key] || "";
+  if (land && !lands.includes(land)) land = rideLand[park.key] = "";
+  const list = rides.filter(r => (!q || r.name.toLowerCase().includes(q)) && (!hide || open(r)) && (!land || landOf(park, r.id) === land));
+  if (lands.length >= 2) {
+    const chips = el("div", "chips scroll land-chips"); chips.setAttribute("role", "group"); chips.setAttribute("aria-label", "Filter by land");
+    ["", ...lands].forEach(name => {
+      const c = el("button", "chip", name || "All lands"); c.type = "button"; c.setAttribute("aria-pressed", String(name === land));
+      c.addEventListener("click", () => { rideLand[park.key] = name; renderRideList(park); });
+      chips.appendChild(c);
+    });
+    host.appendChild(chips);
+  }
   const rk = r => r.rank === null ? 999 : r.rank;
   list.sort((a, b) => {
+    if (sort === "land") { const la = landOf(park, a.id), lb = landOf(park, b.id); if (la !== lb) return !la ? 1 : !lb ? -1 : la.localeCompare(lb); return a.name.localeCompare(b.name); }
     if (sort === "name") return a.name.localeCompare(b.name);
     if (sort === "popular") return rk(a) - rk(b) || a.name.localeCompare(b.name);
     if (open(a) !== open(b)) return open(a) ? -1 : 1;
@@ -289,8 +303,12 @@ function renderRideList(park) {
       : "No live data for this park right now. Try again in a few minutes."));
     return;
   }
-  const ul = el("ul", "list rides");
+  let ul = el("ul", "list rides"), lastLand = null;
   list.forEach(r => {
+    if (sort === "land" && !land) {
+      const ln = landOf(park, r.id) || "Other";
+      if (ln !== lastLand) { if (ul.children.length) host.appendChild(ul); host.appendChild(el("h3", "land-head", ln)); ul = el("ul", "list rides"); lastLand = ln; }
+    }
     const li = el("li", "ride" + (open(r) ? "" : " is-off")), btn = el("button", "row");
     btn.type = "button";
     btn.setAttribute("aria-label", `${r.name}: ${!open(r) ? (r.status === "DOWN" ? downText(r) : statusText(r.status)) : r.wait === null ? "open, no wait posted" : r.wait + " minute wait"}. Waits by hour and details`);
@@ -318,7 +336,11 @@ function renderRideList(park) {
     ul.appendChild(li);
   });
   host.appendChild(ul);
+  const d = data[park.id];
+  host.appendChild(sourceLine({ check: park.key, crowd: false, live: true }));
+  if (d && d.src === "qt") host.insertBefore(el("p", "src-note", "ThemeParks.wiki didn’t answer, so these waits come from Queue-Times.com (no Lightning Lane or ride hours)."), host.firstChild);
 }
+const rideLand = {};   // park key -> selected land chip ("" = all)
 // The directory arrived after the page was drawn: refill just the extras.
 function fillParkExtras(park) {
   const host = $("parkExtras");
