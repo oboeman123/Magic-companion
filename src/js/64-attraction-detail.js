@@ -339,8 +339,8 @@ function fillParkExtras(park) {
 
 function pageName() {
   const park = currentPark();
-  return park ? park.name : isRest() ? "Restaurant" : isDining() ? "Restaurants" : isShows() ? "Parades, shows & fireworks" : isPlanner() ? "Trip planner" : isQuests() ? "Challenges"
-    : isCollections() ? "Collections" : isCommunity() ? "Community" : isGo() ? "Should I go?" : isFood() ? "Food passport" : "All parks";
+  return park ? park.name : isRest() ? "Restaurant" : isDining() ? "Restaurants" : isShows() ? "Parades, shows & fireworks" : isPlanner() ? "Trip planner"
+    : isGo() ? "Should I go?" : "All parks";
 }
 function stamp() {
   // While a refresh is running say so, even when earlier (saved) data is on screen.
@@ -348,9 +348,10 @@ function stamp() {
     : fetchedAt ? `${pageName()} · updated ${clock(fetchedAt)}` : "Not updated";
 }
 function render() {
+  leaveRetiredRoute();
   const park = currentPark(), dining = isDining(), shows = isShows(), rest = isRest();
-  const planner = isPlanner(), quests = isQuests(), collections = isCollections(), community = isCommunity(), food = isFood(), go = isGo();
-  const localPage = planner || quests || collections || community || food || rest || go;
+  const planner = isPlanner(), go = isGo();
+  const localPage = planner || rest || go;
   renderTabs(park);
   $("detail").hidden = !park;
   $("dining").hidden = !dining;
@@ -363,10 +364,6 @@ function render() {
   else if (dining) renderDining();
   else if (shows) renderShows();
   else if (planner) renderPlanner();
-  else if (quests) renderQuests();
-  else if (collections) renderCollections();
-  else if (community) renderCommunity();
-  else if (food) renderFood();
   else if (go) renderGo();
   else { renderHours(); renderWeather(); renderGlance(); }
 }

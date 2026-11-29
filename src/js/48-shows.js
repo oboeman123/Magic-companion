@@ -233,8 +233,7 @@ function currentPark() {
 // Compact navigation: a park switcher and one "More" menu. They are built once and only their value is updated afterwards.
 // (A second script used to rebuild them on every render, which dropped keyboard focus and closed an open menu, after the
 // original code had built a rail of 12 hidden tab buttons and forced a layout to scroll it.)
-const MORE_ROUTES = [["Restaurants", "restaurants"], ["Shows & Entertainment", "shows"], ["Trip Planner", "planner"], ["Challenges", "quests"],
-  ["Collections", "collections"], ["Community", "community"], ["Food Passport", "food"], ["Go today?", "go"]];
+const MORE_ROUTES = [["Restaurants", "restaurants"], ["Shows & Entertainment", "shows"], ["Trip Planner", "planner"], ["Go today?", "go"]];
 let parkSwitch = null, moreSwitch = null;
 function buildNav() {
   parkSwitch = el("select", "park-switch");

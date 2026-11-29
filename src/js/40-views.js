@@ -12,13 +12,16 @@ const isDining = () => location.hash === "#restaurants";
 const isRest = () => location.hash.startsWith("#r/");
 const restHref = r => "#r/" + encodeURIComponent(r.id);
 const safeDecode = x => { try { return decodeURIComponent(x); } catch (e) { return ""; } };
-const isGlance = () => !currentPark() && !isRest() && !["restaurants", "shows", "planner", "quests", "collections", "community", "food", "go"].includes(location.hash.slice(1));
+const isGlance = () => !currentPark() && !isRest() && !["restaurants", "shows", "planner", "go"].includes(location.hash.slice(1));
 const isPlanner = () => location.hash === "#planner";
-const isQuests = () => location.hash === "#quests";
-const isCollections = () => location.hash === "#collections";
-const isCommunity = () => location.hash === "#community";
 const isGo = () => location.hash === "#go";
-const isFood = () => location.hash === "#food";
+// Pages that were removed (Challenges, Collections, Community, Food passport). An old bookmark or history entry to one
+// lands on At a glance, and the address is swapped for #glance so Back/Refresh don't keep pointing at a dead page.
+const RETIRED_ROUTES = ["quests", "collections", "community", "food"];
+function leaveRetiredRoute() {
+  if (!RETIRED_ROUTES.includes(location.hash.slice(1))) return;
+  try { history.replaceState(history.state, "", location.pathname + location.search + "#glance"); } catch (e) { /* the glance page still shows */ }
+}
 
 function diningBadge(r, w) {
   const b = el("div", "wait " + (r.status !== "OPERATING" || w === null ? "off" : w <= 15 ? "low" : w <= 45 ? "mid" : "high"));

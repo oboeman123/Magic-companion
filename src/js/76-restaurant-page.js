@@ -265,20 +265,10 @@ function renderRestPage() {
   draw(tpm ? "tp" : "d");
   root.appendChild(mc);
 
-  // more links + food passport
+  // more links
   const more = el("section", "rp-card rp-cta"); more.appendChild(el("h3", "", "More"));
   if (tpx.url) more.appendChild(actBtn(tpx.url, "Read the TouringPlans review", "Tips, photos and reader ratings"));
   more.appendChild(actBtn("https://disneyworld.disney.go.com/dining/" + park.slug + "/", `All ${park.name} dining`, "Browse every restaurant on Disney’s site"));
-  const foodSave = el("button", "act"); foodSave.type = "button";
-  foodSave.appendChild(el("span", "al", "Add to food passport")); foodSave.appendChild(el("span", "as", "Save this restaurant to your want-to-try list"));
-  const inPassport = () => companion.foodLog.some(x => x.park === park.id && x.name === r.name);
-  const markSaved = () => { foodSave.querySelector(".al").textContent = "In your food passport"; foodSave.disabled = true; };
-  foodSave.addEventListener("click", () => {
-    if (!inPassport()) { companion.foodLog.unshift({id:newId(),name:r.name,status:"want",park:park.id,festival:"Year-round / other",rating:0,price:"",date:dateKey(new Date())}); saveCompanion(); }
-    markSaved();
-  });
-  if (inPassport()) markSaved();
-  more.appendChild(foodSave);
   root.appendChild(more);
 }
 function closeSheet(fromPop) {

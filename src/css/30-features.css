@@ -29,6 +29,7 @@ a.hcard:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 li.tap{gap:0}
 li.tap .rowbtn{flex:1;min-width:0;text-decoration:none}
 li.tap > a.rmap{flex:none;margin-right:12px}
+/* Magic Companion additions: feature pages (trip planner, Should I go?) */
 .infobtn{flex:none;min-width:44px;height:40px;margin-right:10px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--accent);font:700 13px/1 var(--body);cursor:pointer}
 /* in-park map */
 body{padding-bottom:84px}
@@ -179,7 +180,6 @@ a.park-feature{color:inherit;text-decoration:none}a.park-feature:hover{border-co
 .pick .pl{font-size:12px;font-weight:700;color:var(--muted)}.pick .pn2{font:800 16px/1.2 var(--head)}.pick .pm{font-size:13px;color:var(--muted)}
 .tprow b{font:800 18px var(--head)}
 
-/* Magic Companion additions: planning, quests, collections, food passport and community */
 .rmap{flex:none;color:var(--accent);font-size:12px;font-weight:700;text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:6px 9px;white-space:nowrap}.rmap:hover{text-decoration:underline}.parkmap{display:inline-flex;margin:0 0 10px}
 .feature-page{display:grid;gap:14px;max-width:900px;margin:4px auto 0}
 .feature-hero{background:linear-gradient(135deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--sh)}
@@ -189,18 +189,15 @@ a.park-feature{color:inherit;text-decoration:none}a.park-feature:hover{border-co
 .feature-panel h3{font:800 18px/1.2 var(--head);margin:0 0 10px}
 .feature-panel p{color:var(--muted)}
 .feature-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:end}
-.feature-form .wide{grid-column:1/-1}
 .feature-form label{display:grid;gap:5px;color:var(--muted);font-size:13px;font-weight:600}
-.feature-form input,.feature-form select,.feature-form textarea,.feature-select{width:100%;min-width:0;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:15px var(--body)}
-.feature-form textarea{min-height:90px;resize:vertical}
+.feature-form input,.feature-form select,.feature-select{width:100%;min-width:0;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:15px var(--body)}
 .feature-btn{min-height:44px;border:0;border-radius:12px;padding:10px 15px;background:var(--accent);color:var(--accent-ink);font:700 14px var(--body);cursor:pointer}
 .feature-btn.secondary{background:var(--bg);border:1px solid var(--line);color:var(--ink)}
 .feature-btn.danger{background:var(--high-bg);color:var(--high)}
-.feature-btn:focus-visible,.feature-form input:focus-visible,.feature-form select:focus-visible,.feature-form textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.feature-btn:focus-visible,.feature-form input:focus-visible,.feature-form select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .feature-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .feature-row>*{min-width:0}
 .feature-muted{color:var(--muted);font-size:13px}
-.feature-list{display:grid;gap:9px;margin-top:12px}
 .feature-item{display:flex;align-items:flex-start;gap:11px;padding:12px;border:1px solid var(--line);border-radius:13px;background:var(--bg)}
 .feature-item .grow{flex:1;min-width:0}
 .feature-item strong{display:block;overflow-wrap:anywhere}
@@ -208,24 +205,9 @@ a.park-feature{color:inherit;text-decoration:none}a.park-feature:hover{border-co
 .feature-item input[type=checkbox]{width:21px;height:21px;flex:none;margin:2px 0 0;accent-color:var(--accent)}
 .feature-item.completed{opacity:.65}
 .feature-item.completed strong{text-decoration:line-through}
-.feature-stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-.feature-stat{background:var(--bg);border-radius:12px;padding:12px;text-align:center}
-.feature-stat b{display:block;font:800 24px var(--head)}
-.feature-stat span{color:var(--muted);font-size:12px}
 .feature-progress{height:9px;background:var(--bg);border-radius:99px;overflow:hidden;margin-top:10px}
 .feature-progress i{display:block;height:100%;background:var(--low);border-radius:99px}
-.feature-badges{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:9px}
-.feature-badge{border:1px solid var(--line);border-radius:13px;padding:12px;background:var(--bg)}
-.feature-badge .emoji{font-size:24px}
-.feature-badge strong{display:block;font-size:13px;margin-top:4px}
-.feature-badge small{font-size:11px;color:var(--muted)}
-.feature-badge.locked{opacity:.45;filter:grayscale(1)}
-.feature-tag{display:inline-flex;align-items:center;border-radius:99px;padding:3px 9px;background:var(--card2);color:var(--muted);font-size:11px;font-weight:700}
-.feature-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.feature-links a{color:var(--accent);font-weight:700;font-size:13px}
 .feature-empty{padding:18px;border:1px dashed var(--line);border-radius:13px;color:var(--muted);text-align:center}
-.local-notice{padding:12px 14px;background:var(--mid-bg);color:var(--ink);border:1px solid var(--line);border-radius:13px;font-size:13px}
-.food-rating{color:var(--mid);letter-spacing:2px;font-size:14px}
-@media(max-width:520px){.feature-form{grid-template-columns:1fr}.feature-form .wide{grid-column:auto}.feature-stat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.feature-panel{padding:13px}.feature-hero{padding:15px}}
+@media(max-width:520px){.feature-form{grid-template-columns:1fr}.feature-panel{padding:13px}.feature-hero{padding:15px}}
 
 

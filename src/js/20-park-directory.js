@@ -72,9 +72,9 @@ async function loadAll() {
     saveLog();
     if (ok) { fetchedAt = new Date(); saveLiveCache(); }
     allFailed = ok ? null : firstErr;
-    // Live waits are on screen now. Pages that don't use live data (planner, challenges, collections, community,
-    // food passport) are left alone, so a refresh never wipes a form you are filling in.
-    if (!(isPlanner() || isQuests() || isCollections() || isCommunity() || isFood())) refreshLivePage();
+    // Live waits are on screen now. The trip planner doesn't use live data, so it is left alone and a refresh never
+    // wipes a form you are filling in.
+    if (!isPlanner()) refreshLivePage();
     refreshMapPins();
     if (!mapOpen) autoLocate();   // only when location was already allowed; never prompts
     // (It also used to stamp "updated" when every park failed but the weather loaded, which made old waits look current.)

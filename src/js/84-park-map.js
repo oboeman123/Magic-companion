@@ -378,7 +378,7 @@ const AUTO_REFRESH = 5 * 60e3;
 setInterval(() => {
   const watching = watchingDown(), every = watching ? 2 * 60e3 : AUTO_REFRESH;   // every 2 minutes while you wait on a down ride
   if ((document.hidden && !watching) || loading || !fetchedAt || Date.now() - fetchedAt.getTime() < every - 5000) return;
-  if (!watching && (isPlanner() || isQuests() || isCollections() || isCommunity() || isFood())) return;
+  if (!watching && isPlanner()) return;
   loadAll();
 }, 30e3);
 $("refresh").onclick = loadAll;

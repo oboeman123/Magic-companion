@@ -1,7 +1,7 @@
 # Magic Companion
 
 An unofficial Walt Disney World companion web app: live ride waits, crowd index, "Should I go?" for locals,
-restaurant pages with menus and photos, an in-park map, Lightning Lane prices, and ride-down alerts.
+restaurant pages with menus and photos, an in-park map, Lightning Lane prices, ride-down alerts and a trip planner.
 
 ## Layout
 
