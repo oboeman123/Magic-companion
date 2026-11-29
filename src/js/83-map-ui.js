@@ -210,8 +210,9 @@
     return new Promise(res => {
       let done = false; fin = () => { if (!done) { done = true; res(api); } };
       if (fallbackOn && CFG.tiles) ready();
-      map.once("load", fin);
-      map.once("style.load", () => setTimeout(() => { fallback(); fin(); }, 9000));   // tiles never answered: draw the park file instead
+      let loaded = false; map.once("load", () => { loaded = true; fin(); });
+      // tiles never answered: draw the park file instead (not once the map has loaded, nor after it was closed and removed)
+      map.once("style.load", () => setTimeout(() => { if (!map.style) return; if (!loaded) fallback(); fin(); }, 9000));
     });
   }
 
