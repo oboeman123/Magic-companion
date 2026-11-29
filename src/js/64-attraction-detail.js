@@ -157,7 +157,9 @@ function renderParkIdentity(park, d) {
   const hb = hereBanner(park); if (hb) host.appendChild(hb);
   const tc = todayCard(park); if (tc) host.appendChild(tc);
   const jumps = el("nav", "park-jumps chips scroll"); jumps.setAttribute("aria-label", "Park sections");
-  [["parks", "Rides", "park-attractions"], ["sparkle", "Shows", "park-shows"], ["utensils", "Dining", "park-dining"], ["ticket", "Shops", "park-shops"]].forEach(([ic, label, id]) => {
+  [["parks", "Rides", "park-attractions"], ["sparkle", "Shows", "park-shows"], ["utensils", "Dining", "park-dining"], ["ticket", "Shops", "park-shops"]]
+    .filter(x => x[2] !== "park-shops" || (directory[park.id] && directory[park.id].shops.length))   // ThemeParks.wiki lists no shops today
+    .forEach(([ic, label, id]) => {
     const a = el("a", "chip"); a.href = `#${id}`; a.appendChild(icon(ic)); a.appendChild(document.createTextNode(label));
     a.addEventListener("click", e => { e.preventDefault(); jumpToSection(id); });
     jumps.appendChild(a);
@@ -172,7 +174,7 @@ function renderParkIdentity(park, d) {
   host.appendChild(head);
 }
 function renderParkExtras(park, d) {
-  const out = $("parkExtras"), dir = directory[park.id] || {}, dirLoading = !directory[park.id] && !!dirBusy[park.id];
+  const out = $("parkExtras"), dir = directory[park.id] || {};
   const addSection = (id, title, sub, items, empty, collapse) => {
     const sec = el("section", "park-section"); sec.id = id;
     sec.appendChild(secHead(title, null, null, sub));
@@ -204,7 +206,8 @@ function renderParkExtras(park, d) {
   const dining = Array.from(diningNames.values()).map(r => { const waits = Object.values(r.avail || {}); return { name: r.name, rest: r, icon: "utensils", detail: waits.length ? `Walk-up from ${Math.min(...waits)} min` : r.status === "OPERATING" ? "Open · no walk-up wait posted" : "Hours and menu inside" }; });
   addSection("park-dining", "Dining", "Restaurants and quick service", dining, "Dining listings aren’t available right now. Refresh to try again.", true);
   const shops = (dir.shops || []).map(x => ({ name: x.name, icon: "ticket", detail: "Shop" }));
-  addSection("park-shops", "Shops", "", shops, dirLoading ? "Loading the park directory…" : "The park directory didn’t list any shops right now.", true);
+  // ThemeParks.wiki currently lists no shops at all: show the section only when it does (no permanently empty section)
+  if (shops.length) addSection("park-shops", "Shops", "", shops, "", true);
 }
 
 // After a refresh, update the live parts of the page you're on instead of rebuilding it, so the photo you're looking at
