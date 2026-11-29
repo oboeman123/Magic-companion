@@ -27,4 +27,5 @@ export default async (req) => {
   } finally { clearTimeout(timer); }
 };
 
-export const config = { path: "/.netlify/functions/qt" };
+// No `config.path`: Netlify already serves this file at its default route, /.netlify/functions/qt, which the app calls.
+// (Declaring a custom path inside Netlify's own /.netlify/ namespace is unnecessary and may be rejected at deploy.)
