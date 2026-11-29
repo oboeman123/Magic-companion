@@ -64,7 +64,7 @@ async function stepSchedules() {
 }
 /* ---------------- 2. Queue-Times ---------------- */
 async function stepQueueTimes() {
-  const r = await refreshCalendar({ ahead: 2, backfill: OFFLINE ? 0 : 6, backTo: "2023-01", offline: OFFLINE });
+  const r = await refreshCalendar({ ahead: 2, backfill: OFFLINE ? 0 : 40, backTo: "2023-01", offline: OFFLINE });
   if (!r.pages) throw new Error("no Queue-Times calendar page available");
   return { summary: `${r.pages} pages (${r.failed} failed, ${r.filled} older months filled)` };
 }

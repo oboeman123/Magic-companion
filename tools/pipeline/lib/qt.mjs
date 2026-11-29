@@ -83,12 +83,18 @@ export async function refreshCalendar({ ahead = 2, backfill = 0, backTo = "2022-
       if (r) { Object.assign(parsed[park], r); pages++; } else failed++;
     }
   }
-  // backfill: oldest-first gaps between backTo and two months ago
+  // backfill: months still missing between backTo and two months ago. The months the forecast needs come first:
+  // "same time last year" and two years ago (a month before today through ~70 days ahead), then the rest newest-first,
+  // so a lost or brand-new cache gets the forecast its history on the first night and heals the rest over a few nights.
   let filled = 0;
   if (backfill > 0 && !offline) {
     const cal = readJson(CAL_FILE, {}) || {};
-    outer: for (let [y, m] = backTo.split("-").map(Number); ; ) {
-      const mo = `${y}-${String(m).padStart(2, "0")}`; if (mo >= prevMonth(nowYm)) break;
+    const ymAdd = (mo, k) => { let [y, m] = mo.split("-").map(Number); m += k; while (m > 12) { m -= 12; y++; } while (m < 1) { m += 12; y--; } return `${y}-${String(m).padStart(2, "0")}`; };
+    const limit = prevMonth(nowYm), order = [], seen = new Set();
+    const push = mo => { if (mo >= backTo && mo < limit && !seen.has(mo)) { seen.add(mo); order.push(mo); } };
+    for (const yrs of [1, 2]) for (let k = -1; k <= 3; k++) push(ymAdd(nowYm, k - 12 * yrs));
+    for (let mo = ymAdd(limit, -1); mo >= backTo; mo = ymAdd(mo, -1)) push(mo);
+    outer: for (const mo of order) {
       for (const park of PARK_KEYS) {
         const have = cal[park] && Object.keys(cal[park]).some(d => d.startsWith(mo) && cal[park][d].pct != null);
         const file = path.join(RAW, `${QT_IDS[park]}_${mo.replace("-", "_")}.html`);
@@ -99,7 +105,6 @@ export async function refreshCalendar({ ahead = 2, backfill = 0, backTo = "2022-
         if (r) parsed[park] = Object.assign(parsed[park] || {}, r);
         if (!cached) filled++;
       }
-      if (++m > 12) { m = 1; y++; }
     }
   }
   const changed = mergeCalendar(parsed, local().date);
