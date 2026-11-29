@@ -16,8 +16,7 @@ const routeKey = () => routeKeyOf(location.hash);
 const LASTPARK_KEY = "mc-last-park";
 let lastPark = "";
 try { lastPark = localStorage.getItem(LASTPARK_KEY) || ""; } catch (e) { /* storage blocked */ }
-let prevRoute = "";
-let restTitle = "";          // a restaurant page puts the restaurant's name in the top bar          // route key of the page before this one (Back uses history when it was the parent)
+let prevRoute = "";          // route key of the page before this one (Back uses history when it was the parent)
 function setPageTitle(t) {
   $("pageTitle").textContent = t;
   document.title = t === "Today" ? "Magic Companion · Walt Disney World" : `${t} · Magic Companion`;
@@ -25,7 +24,7 @@ function setPageTitle(t) {
 function renderChrome(park) {
   const key = routeKey();
   if (park && park.slug !== lastPark) { lastPark = park.slug; try { localStorage.setItem(LASTPARK_KEY, lastPark); } catch (e) { /* fine */ } }
-  setPageTitle(park ? park.name : key === "rest" ? restTitle || "Restaurant" : ROUTE_TITLE[key]);
+  setPageTitle(park ? park.name : key === "rest" ? "Restaurant" : ROUTE_TITLE[key]);
   syncTabs();
   $("tabParks").href = "#" + (PARKS.some(p => p.slug === lastPark) ? lastPark : PARKS[0].slug);
   const seg = $("parkSeg");

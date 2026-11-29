@@ -73,7 +73,11 @@ function renderGo() {
   page.classList.add("go-page");
   out.appendChild(page);
   const today = dateKey(new Date());
-  if (PARKS.some(p => schedFor(p, today) === undefined)) { page.appendChild(msgBox("Loading park hours…", "loading")); return; }
+  if (PARKS.some(p => schedFor(p, today) === undefined)) {
+    const failed = PARKS.every(p => { const m = monthRec(p.id, today); return m && !m.days && m.err && !m.busy; });
+    page.appendChild(failed ? msgBox("Park hours aren’t available right now, so there’s no call yet. It tries again on every refresh.", "err") : msgBox("Loading park hours…", "loading"));
+    return;
+  }
   const { ds, now } = goDay();
   // the coming week's hours are needed to compare days; fetch the next month once if the week runs into it
   if (!goAsked && PARKS.some(p => schedFor(p, addDays(today, 14)) === undefined || schedFor(p, addDays(ds, 6)) === undefined)) {

@@ -167,16 +167,11 @@ function renderDay() {
     return a.hm.localeCompare(b.hm) || pi(a) - pi(b) || a.name.localeCompare(b.name);
   });
 
-  const count = k => list.filter(x => x.kind === k).length;
-  [`${list.length} ${list.length === 1 ? "showtime" : "showtimes"}`,
-   count("parade") ? `${count("parade")} parade${count("parade") === 1 ? "" : "s"}` : "",
-   count("show") ? `${count("show")} show${count("show") === 1 ? "" : "s"}` : "",
-   count("fire") ? `${count("fire")} fireworks` : ""].filter(Boolean)
-    .forEach(t => sum.appendChild(el("span", "", t)));
+  sum.textContent = `${list.length} ${list.length === 1 ? "showtime" : "showtimes"}`;
   note.textContent = res.source === "estimate"
     ? "Estimate. The parks haven’t posted this date yet, so these times copy today’s schedule and may change."
     : diff < 0 ? "From the ThemeParks.wiki history archive, plus anything saved when this page was open that day."
-    : "Posted by the parks. Times are Orlando time.";
+    : "Posted by the parks, in Orlando time.";
 
   if (!list.length) {
     out.appendChild(el("div", "empty", hideDone && res.items.length

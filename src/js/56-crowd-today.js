@@ -128,9 +128,10 @@ function bestParkCard() {
   if (!r.bp || !r.bp.pick) {
     box.classList.add("is-empty");
     box.appendChild(eyebrow("Best park today"));
-    const loadingHours = PARKS.some(p => schedFor(p, dateKey(new Date())) === undefined);
-    box.appendChild(el("h2", "bp-name", loadingHours ? "Checking the parks…" : "No pick yet"));
-    box.appendChild(el("p", "bp-sub", loadingHours ? "Loading today’s park hours." : (r.bp && r.bp.headline) || "No park hours are posted for this day yet."));
+    const today = dateKey(new Date()), loadingHours = PARKS.some(p => schedFor(p, today) === undefined);
+    const failed = loadingHours && PARKS.every(p => { const m = monthRec(p.id, today); return m && !m.days && m.err && !m.busy; });
+    box.appendChild(el("h2", "bp-name", failed ? "Can’t reach the parks" : loadingHours ? "Checking the parks…" : "No pick yet"));
+    box.appendChild(el("p", "bp-sub", failed ? "Park hours didn’t load. Check your connection; it tries again on every refresh." : loadingHours ? "Loading today’s park hours." : (r.bp && r.bp.headline) || "No park hours are posted for this day yet."));
     return box;
   }
   const bp = r.bp, park = parkByKey(bp.pick), s = schedFor(park, r.ds);

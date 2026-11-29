@@ -9,7 +9,7 @@ function renderHours() {
   box.appendChild(secHead("Parks today", "Calendar", "#calendar"));
   // When every park failed (usually no signal) say it once instead of repeating it in four tiles.
   const recs = PARKS.map(p => monthRec(p.id, today));
-  if (recs.every(r => r && !r.days && r.err)) { box.appendChild(msgBox("Park hours are unavailable right now. They’ll load on the next refresh.", "err")); return; }
+  if (recs.every(r => r && !r.days && r.err)) { box.appendChild(msgBox("Park hours are unavailable right now. They’ll load on the next refresh.")); return; }
   let best = null;
   try { const b = bestParkNow(); if (b.bp && b.bp.pick && !b.planning) best = b.bp.pick; } catch (e) { /* no pick yet */ }
   const g = el("div", "ptiles");

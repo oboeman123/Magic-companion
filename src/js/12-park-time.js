@@ -70,8 +70,8 @@ function loadMonth(parkId, y, m, force) {
     try {
       let res = await fetchRes(`${BASE}/entity/${parkId}/schedule/${y}/${pad2(m + 1)}`);
       if (!res.ok && res.status !== 429) res = await fetchRes(`${BASE}/entity/${parkId}/schedule`);   // fallback: upcoming days
-      if (res.status === 429) throw new Error("Rate limit reached. Try again in a minute.");
-      if (!res.ok) throw new Error(`The API returned an error (HTTP ${res.status}).`);
+      if (res.status === 429) throw new Error("The park-hours service is busy. Try again in a minute.");
+      if (!res.ok) throw new Error("Park hours aren’t available right now. They’ll load on the next refresh.");
       const j = await res.json();
       const days = {}, prefix = `${y}-${pad2(m + 1)}`;
       (j.schedule || []).forEach(s => {

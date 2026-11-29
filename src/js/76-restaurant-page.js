@@ -157,7 +157,7 @@ function renderRestPage() {
   }
   const { park, r } = found, rd = restFor(park, r) || {}, tp = tpFor(park.id, r.name), tpx = rd.tp || {};
   const size = +$("party").value || 2;
-  restTitle = r.name; setPageTitle(r.name);
+  setPageTitle(r.name); $("pageTitle").textContent = "Restaurant";
 
   // photos from Disney’s own restaurant page
   const hero = el("div", "rp-hero");
@@ -192,6 +192,15 @@ function renderRestPage() {
   if (rpill) { rpill.title = `${park.name} ` + rpill.title.charAt(0).toLowerCase() + rpill.title.slice(1); sub.appendChild(rpill); }
   head.appendChild(sub);
   root.appendChild(head);
+  // like a native large title: the name moves into the top bar once its heading scrolls under it
+  if ("IntersectionObserver" in window) {
+    const want = location.hash, h2 = head.firstChild;
+    const io = new IntersectionObserver(([e]) => {
+      if (location.hash !== want || !document.contains(h2)) { io.disconnect(); return; }
+      $("pageTitle").textContent = e.isIntersecting || e.boundingClientRect.top > 0 ? "Restaurant" : r.name;
+    }, { rootMargin: `-${Math.round($("topbar").getBoundingClientRect().height)}px 0px 0px 0px` });
+    io.observe(h2);
+  } else $("pageTitle").textContent = r.name;
 
   // open in My Disney Experience / Disney's site
   const ent = diningEntry(park, r), cta = el("div", "rp-cta acts");

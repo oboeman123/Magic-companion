@@ -175,16 +175,16 @@ async function fetchLive(parkId) {
   const res = await requestRetry(url);
   if (res.status === 429) {
     const ra = res.headers.get("Retry-After");   // was "Try again in a minute seconds." when the header was missing
-    throw new Error(`Rate limit reached. Try again in ${ra && /^\d+$/.test(ra) ? ra + " seconds" : "a minute"}.`);
+    throw new Error(`The live-wait service is busy. Try again in ${ra && /^\d+$/.test(ra) ? ra + " seconds" : "a minute"}.`);
   }
-  if (!res.ok) throw new Error(`The API returned an error (HTTP ${res.status}).`);
+  if (!res.ok) throw new Error(res.status >= 500 ? "The live-wait service is having trouble right now. Try again in a minute." : "Live waits aren’t available right now. Try again in a minute.");
   return res.json();
 }
 
 function friendly(err) {
   if (!err) return "Something went wrong.";
   if (err.name === "AbortError") return "The request timed out.";
-  if (err instanceof TypeError) return "Couldn’t reach the ThemeParks.wiki API. Check your connection and tap Refresh.";
+  if (err instanceof TypeError) return "Couldn’t reach the live-wait service. Check your connection and tap refresh.";
   return err.message;
 }
 

@@ -45,6 +45,9 @@
   --off: #e3e7f0; --off-on: #454d6b;           /* closed / no wait: 6.7:1 */
   /* parks (text-safe on white: 6.7, 4.8, 5.7, 5.3 : 1) */
   --mk: #5a3fd6; --ep: #007f86; --hs: #c2255c; --ak: #2b7a3d;
+  /* icon tiles on More (white icon on a solid tile, same in every theme) */
+  --tone-a: #2f9e5b; --tone-b: #3d6be0; --tone-c: #8a56d8; --tone-d: #e0693b; --tone-e: #d23f7a;
+  --tone-f: #11928f; --tone-g: #5b6385; --tone-h: #e5a100; --tone-i: #4a5372;
   /* hero glow (decorative only) */
   --glow-a: rgba(91, 108, 255, .16);
   --glow-b: rgba(255, 140, 90, .16);

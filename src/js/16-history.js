@@ -74,7 +74,7 @@ function loadParkDay(parkId, date) {
       throw new Error(`The ThemeParks.wiki history limit is used up for now. Try again in ${s && isFinite(+s) ? Math.max(1, Math.ceil(+s / 60)) + " min" : "a while"}.`);
     }
     if (res.status === 403) throw await windowError(res, "That date");
-    if (!res.ok) throw new Error(`History is unavailable right now (HTTP ${res.status}).`);
+    if (!res.ok) throw new Error("Past showtimes aren’t available right now. Try again later.");
     const json = await res.json();
     const ents = (Array.isArray(json && json.entities) ? json.entities : []).map(ent => {
       const meta = ent.entity || ent, s = compactSamples(ent);
