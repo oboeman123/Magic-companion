@@ -16,7 +16,12 @@ restaurant pages with menus and photos, an in-park map, Lightning Lane prices, r
   - `python3 tools/build.py --site dist` — the published site: `index.html`, hashed lazy data files and `sw.js`.
 - `tools/dining_refresh.py` — refreshes `data/` from Disney, TouringPlans and ThemeParks.wiki.
 - `tools/split_data.py` — splits an already-built single file into a site (`build.py --site` does this itself).
-- `netlify.toml` — Netlify build settings (refresh the data, then build `dist/`).
-- `netlify/functions/daily-menu-refresh.mjs` — starts a rebuild every morning through a build hook.
+- `tools/pipeline/` — the self-learning data pipeline (Node 20, no npm packages): `collect.mjs` (every 15 minutes),
+  `nightly.mjs` (score, recalibrate, forecast, notes), `fit_crowd.mjs` (crowd model fit + backtest; see
+  `tools/pipeline/CROWD_MODEL.md`), `bake_ride_curves.mjs`.
+- `.github/workflows/` — `collect.yml`, `nightly.yml`, `deploy.yml` (GitHub Pages). Owner setup: `SETUP.md`.
+- `netlify.toml` — optional Netlify host (build only; data comes from the nightly job).
+- `netlify/functions/qt.mjs` — Queue-Times live-wait proxy (CDN-cached); `collect-backup.mjs` — optional backup
+  collector, off unless `BACKUP_COLLECTOR=on` (the only file that needs an npm package, `@netlify/blobs`).
 
 Not affiliated with or endorsed by The Walt Disney Company.

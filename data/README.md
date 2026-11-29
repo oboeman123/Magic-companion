@@ -17,3 +17,21 @@ Baked data that `tools/build.py` puts into the app. All files are compact JSON (
 The single-file build (`python3 tools/build.py --single MagicCompanion.html`) carries all four inline, so it works when
 opened from disk. The site build (`python3 tools/build.py --site dist`) keeps RIDES and DINING inline and moves menus
 and restaurant pages into the hashed lazy files, which the app fetches only when a restaurant is opened.
+
+## Written by the nightly pipeline (tools/pipeline/nightly.mjs) — derived values only
+
+| File | What it is |
+|---|---|
+| `forecast.json` | The next 70 days per park (log crowd value without weather, reasons, model/accuracy keys). Inlined as `const FORECAST`; the app uses it when it is at most 4 days old and computes the forecast itself otherwise |
+| `lands.json` | Ride -> land (Queue-Times land lists matched by name to ThemeParks.wiki ids) and Queue-Times ride id -> ThemeParks.wiki id (live-wait fallback). Inlined as `const LANDS` |
+| `scorecard.json` | Rolling scores of forecasts issued in advance (h = 0, 1, 7, 14, 30 days; last 30/90/365 days) against ThemeParks.wiki actuals, and ours vs Queue-Times' forecast (aggregates only) |
+| `crowd_backtest.json` | The rolling-origin backtest behind the shipped crowd model (metrics only; see tools/pipeline/CROWD_MODEL.md) |
+| `archive/actuals.json` | Each day's crowd value per park (mean of the attractions' in-park-hours standby means), observed level, long closures |
+| `archive/issued.json` | Every forecast issued at horizons 0/1/7/14/30 days (what gets scored) |
+| `archive/intraday/YYYY-MM.json` | From the 15-minute collector: hourly park-average curve, Queue-Times/ThemeParks.wiki ratio, feed health |
+| `archive/rides_registry.json` | Attraction ids and names with first/last day seen (new / renamed / removed rides) |
+| `notes/YYYY-MM-DD.md` | Maintainer notes (not linked from the app) |
+| `pipeline_status.json` | Step-by-step result of the last nightly run |
+
+Raw ThemeParks.wiki and Queue-Times downloads never enter this folder: they live in `.cache/` (gitignored; the
+GitHub Actions cache in CI).
