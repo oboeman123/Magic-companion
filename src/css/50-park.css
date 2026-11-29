@@ -1,0 +1,95 @@
+/* ---------- park page: crowd hero, today notes, section chips, ride rows ---------- */
+#parkHero { --pk: var(--accent); }
+.park-hero {
+  position: relative; overflow: hidden; padding: var(--s-4); border-radius: var(--r-lg);
+  background: radial-gradient(110% 120% at 100% 0%, color-mix(in srgb, var(--pk) 16%, transparent), transparent 55%), var(--surface);
+  box-shadow: var(--e-1), inset 0 0 0 1px color-mix(in srgb, var(--pk) 12%, transparent);
+}
+.park-hero.is-loading { min-height: 120px; }
+.cc-top { display: grid; grid-template-columns: auto 1fr; gap: var(--s-4); align-items: center; }
+/* crowd dial: a ring filled to level/10 in the level colour */
+.crowd-dial {
+  --pct: 50;
+  position: relative; display: grid; place-content: center; justify-items: center; width: 84px; height: 84px; border-radius: 50%;
+  background: conic-gradient(var(--lv) calc(var(--pct) * 1%), var(--surface-2) 0);
+}
+.crowd-dial::before { content: ""; position: absolute; inset: 7px; border-radius: 50%; background: var(--surface); }
+.crowd-dial b, .crowd-dial small { position: relative; }
+.crowd-dial b { font: var(--w-heavy) 32px/1 var(--font-display); font-variant-numeric: tabular-nums; letter-spacing: -.03em; color: var(--ink); }
+.crowd-dial small { font: var(--w-bold) 11px/1 var(--font-text); color: var(--ink-3); margin-top: 2px; }
+.cc-text { min-width: 0; }
+.cc-eyebrow { font: var(--w-bold) var(--fs-1)/1 var(--font-text); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.cc-word { margin: 4px 0 6px; font: var(--w-heavy) var(--fs-6)/1.05 var(--font-display); letter-spacing: -.02em; color: var(--lv-text, var(--ink)); }
+.crowd-card .cc-word { color: var(--ink); }
+.cc-sub { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: var(--fs-2); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.cc-live { margin-top: var(--s-3); font-size: var(--fs-2); font-weight: var(--w-semi); color: var(--ink); }
+.park-hero .day-badges { margin-top: var(--s-3); }
+.cc-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-top: var(--s-4); }
+.cc-day { display: grid; justify-items: center; gap: 4px; padding: 6px 0 7px; border-radius: 10px; background: var(--surface-2); color: var(--ink); text-decoration: none; }
+.cc-day:hover { text-decoration: none; }
+.cc-day .d { font: var(--w-bold) 11px/1 var(--font-text); color: var(--ink-3); text-transform: uppercase; letter-spacing: .03em; }
+.cc-day b { display: grid; place-items: center; width: 28px; height: 26px; border-radius: 8px; background: var(--lv); color: var(--lv-on); font: var(--w-heavy) var(--fs-3)/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.cc-day.closed b { background: var(--off); color: var(--off-on); }
+.cc-why { margin-top: var(--s-3); border-top: .5px solid var(--line); }
+.cc-why summary { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); min-height: var(--tap); margin-bottom: -6px; font-size: var(--fs-3); font-weight: var(--w-semi); color: var(--accent); cursor: pointer; list-style: none; }
+.cc-why summary::-webkit-details-marker { display: none; }
+.cc-why summary > span:first-child::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg) translateY(-3px); transition: transform var(--dur-2) var(--ease); }
+.cc-why[open] summary > span:first-child::after { transform: rotate(-135deg) translateY(-1px); }
+.cc-conf { font-size: var(--fs-1); font-weight: var(--w-bold); }
+.cc-reasons { display: grid; gap: 6px; margin: var(--s-2) 0; font-size: var(--fs-3); }
+.cc-reasons li { padding-left: 14px; position: relative; }
+.cc-reasons li::before { content: ""; position: absolute; left: 0; top: .6em; width: 6px; height: 6px; border-radius: 50%; background: var(--line-strong); }
+.cc-reasons li.up::before { background: var(--bad); }
+.cc-reasons li.down::before { background: var(--good); }
+.cc-why .note { margin: var(--s-2) 0; }
+.cc-links { display: flex; gap: var(--s-5); flex-wrap: wrap; padding: var(--s-1) 0 var(--s-1); }
+.cc-links .more-link { min-height: 36px; }
+
+/* today at the park */
+.today-card { margin-top: var(--s-3); padding: var(--s-1) var(--s-4); border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--e-1); }
+.today-card > * + * { border-top: .5px solid var(--line); }
+.tc-row { display: grid; grid-template-columns: 30px 1fr; gap: var(--s-3); align-items: start; padding: var(--s-3) 0; }
+.tc-ico { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: var(--accent-soft); color: var(--accent); font-size: 17px; }
+.tc-row.good .tc-ico { background: var(--good-soft); color: var(--good); }
+.tc-row.muted .tc-ico { background: var(--surface-2); color: var(--ink-3); }
+.tc-text { min-width: 0; display: grid; gap: 2px; padding-top: 4px; }
+.tc-text b { font-size: var(--fs-3); font-weight: var(--w-semi); }
+.tc-text span { font-size: var(--fs-2); color: var(--ink-3); line-height: 1.4; }
+.tc-ll summary { list-style: none; cursor: pointer; position: relative; }
+.tc-ll summary::-webkit-details-marker { display: none; }
+.tc-ll summary::after { content: ""; position: absolute; right: 4px; top: 22px; width: 8px; height: 8px; border: solid var(--ink-3); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform var(--dur-2) var(--ease); }
+.tc-ll[open] summary::after { transform: rotate(-135deg); top: 26px; }
+.tc-ll summary .tc-row { padding-right: 24px; }
+.tc-ll .note { padding: 0 0 var(--s-3) 42px; }
+.tc-list { display: grid; gap: 0; padding: 0 0 var(--s-2) 42px; }
+.tc-list li { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); min-height: 38px; font-size: var(--fs-2); }
+.tc-list li + li { border-top: .5px solid var(--line); }
+.tc-list b { font-weight: var(--w-semi); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tc-list b.avail { color: var(--good); }
+.tc-list b.sold { color: var(--bad); }
+.tc-group .tc-row { padding-bottom: var(--s-1); }
+.tc-down > span { display: grid; min-width: 0; }
+.tc-name { font-weight: var(--w-semi); font-size: var(--fs-3); }
+.tc-down small { color: var(--ink-3); font-size: var(--fs-1); }
+
+/* section chips under the hero */
+.park-jumps { margin-top: var(--s-4); }
+.park-jumps .chip { min-height: 38px; }
+.park-jumps .chip .ico { color: var(--ink-3); }
+
+/* ride tools + list */
+.ride-tools { margin-top: 0; }
+.tools .summary { margin-left: auto; font-size: var(--fs-2); color: var(--ink-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
+#parkHero:empty + .ride-tools { margin-top: 0; }
+.park-section { scroll-margin-top: calc(var(--topbar-h) + 52px + var(--safe-t)); }
+.park-section .sec-head { margin-top: var(--s-8); }
+#park-attractions .sec-head { margin-top: var(--s-6); margin-bottom: var(--s-2); }
+.rides .row { min-height: 62px; }
+.rides .row-meta { flex-wrap: nowrap; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 18px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 18px), transparent); }
+.ride.is-off .row-title { color: var(--ink-2); }
+.row-thumb { flex: none; width: 44px; height: 44px; border-radius: 10px; object-fit: cover; background: var(--surface-2); }
+.row-ico { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--surface-2); color: var(--ink-2); font-size: 20px; }
+.more-list summary { display: flex; align-items: center; justify-content: center; min-height: var(--tap); margin-bottom: var(--s-2); border-radius: var(--r-md); background: var(--surface); box-shadow: var(--e-1); color: var(--accent); font-weight: var(--w-semi); cursor: pointer; list-style: none; }
+.more-list summary::-webkit-details-marker { display: none; }
+.more-list[open] summary { display: none; }
+.sec-head .summary { margin: 0; font-size: var(--fs-2); font-weight: var(--w-semi); color: var(--ink-3); font-variant-numeric: tabular-nums; }

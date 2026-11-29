@@ -104,9 +104,11 @@ function wxOutlook() {
 function wxDay(key) { return wxOutlook().find(d => d.date === key) || MC.wx.climoDay(key, resortHours(key)); }
 // Weather for the rest of a park's day (for Should I go? and Best park): {rain, thunder, feelsMax, clearsAt, startsAt}
 function wxRest(key, fromHour, toHour) { return wxf.hours.length ? MC.wx.restOfDay(wxf.hours, key, fromHour, toHour) : null; }
-const WX_ICON = { storm: "⛈️", rain: "🌧️", showers: "🌦️", cloud: "☁️", partly: "⛅", sun: "☀️", "clear-night": "🌙" };
+const WX_LABEL = { storm: "Storms", rain: "Rain", showers: "Showers", cloud: "Cloudy", partly: "Partly cloudy", sun: "Sunny", "clear-night": "Clear" };
 function wxIcon(name, label) {
-  const s = el("span", "wx-ico wx-ico-" + (name || "partly"), WX_ICON[name] || "⛅");
-  s.setAttribute("role", "img"); s.setAttribute("aria-label", label || ({ storm: "Storms", rain: "Rain", showers: "Showers", cloud: "Cloudy", partly: "Partly cloudy", sun: "Sunny", "clear-night": "Clear" })[name] || "Weather");
+  const n = WX_LABEL[name] ? name : "partly";
+  const s = el("span", "wx-ico wx-ico-" + n);
+  s.appendChild(icon("wx-" + n));
+  s.setAttribute("role", "img"); s.setAttribute("aria-label", label || WX_LABEL[n]);
   return s;
 }

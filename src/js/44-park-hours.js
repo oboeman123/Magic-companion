@@ -1,46 +1,51 @@
-/* ---------- park hours (main page) ---------- */
+/* ---------- park tiles (Today) ----------
+   One tile per park: crowd level and word (live-tuned while the park is open, a forecast otherwise), hours with a
+   closing countdown, party / Early Entry badges. The best park right now carries a star. Each tile opens its park. */
 function renderHours() {
   const box = $("hours");
   box.innerHTML = "";
-  const hb = hereBanner(null); if (hb) box.appendChild(hb);   // "You're in …" sits at the top of the main page
-  box.appendChild(el("h2", "eyebrow", "Park hours today"));
-  const today = dateKey(new Date()), tomorrow = addDays(today, 1);
-  // When every park failed (usually no signal) say it once instead of repeating the same paragraph in four cards.
+  const hb = hereBanner(null); if (hb) box.appendChild(hb);   // "You're in …" sits at the top of the park tiles
+  const today = dateKey(new Date());
+  box.appendChild(secHead("Parks today", "Calendar", "#calendar"));
+  // When every park failed (usually no signal) say it once instead of repeating it in four tiles.
   const recs = PARKS.map(p => monthRec(p.id, today));
-  if (recs.every(r => r && !r.days && r.err)) { box.appendChild(el("div", "msg", "Park hours unavailable: " + recs[0].err)); return; }
-  const g = el("div", "hgrid");
-  PARKS.forEach(p => {
-    const c = el("a", "hcard");          // each park's hours box opens that park too
-    c.href = "#" + p.slug;
-    const pn = el("div", "pn", p.name);
-    const pill = crowdPill(p);   // today’s crowd level 1-10 (MC.crowd, live-tuned while the park is open)
-    if (pill) pn.appendChild(pill);
-    c.appendChild(pn);
-    const rec = monthRec(p.id, today);
-    if (!rec || (!rec.days && !rec.err)) { c.appendChild(el("div", "ex", "Loading…")); g.appendChild(c); return; }
-    if (!rec.days) { c.appendChild(el("div", "ex", "Hours unavailable: " + rec.err)); g.appendChild(c); return; }
-    const h = hoursFor(rec.days[today]);
-    if (!h.op) {
-      c.appendChild(el("div", "hr", rec.days[today] ? "Closed" : "No hours posted"));
-    } else {
-      const now = Date.now(), open = new Date(h.op.openingTime).getTime(), close = new Date(h.op.closingTime).getTime();
-      c.appendChild(el("div", "hr", rangeText(h.op)));
-      c.appendChild(el("div", "st " + (now < open ? "s" : now < close ? "o" : "c"),
-        now < open ? "Opens later today" : now < close ? "Open now" : "Closed for the day"));
-    }
-    h.extra.forEach(e => {
-      const x = el("div", "ex");
-      x.appendChild(el("b", "", extraLabel(e) + " "));
-      x.appendChild(document.createTextNode(rangeText(e)));
-      c.appendChild(x);
-    });
-    const trec = monthRec(p.id, tomorrow);
-    if (trec && trec.days) {
-      const th = hoursFor(trec.days[tomorrow]);
-      c.appendChild(el("div", "tm", "Tomorrow: " + (th.op ? rangeText(th.op) : trec.days[tomorrow] ? "Closed" : "Not posted")));
-    }
-    g.appendChild(c);
-  });
+  if (recs.every(r => r && !r.days && r.err)) { box.appendChild(msgBox("Park hours are unavailable right now. They’ll load on the next refresh.", "err")); return; }
+  let best = null;
+  try { const b = bestParkNow(); if (b.bp && b.bp.pick && !b.planning) best = b.bp.pick; } catch (e) { /* no pick yet */ }
+  const g = el("div", "ptiles");
+  PARKS.forEach(p => g.appendChild(parkTile(p, today, best)));
   box.appendChild(g);
 }
-
+function parkTile(p, today, best) {
+  const a = el("a", "ptile"); a.href = "#" + p.slug; a.style.setProperty("--pk", `var(--${p.key})`);
+  const head = el("div", "pt-head");
+  head.appendChild(el("span", "pt-name", p.name));
+  a.appendChild(head);
+  const rec = monthRec(p.id, today), s = schedFor(p, today);
+  if (s === undefined) {
+    a.classList.add("is-loading");
+    a.appendChild(el("div", "pt-status", rec && rec.err ? "Hours unavailable" : "Loading hours…"));
+    return a;
+  }
+  if (s === null) {
+    a.classList.add("is-closed");
+    a.appendChild(el("div", "pt-closed", "Closed today"));
+    a.setAttribute("aria-label", `${p.name}: closed today`);
+    return a;
+  }
+  const c = crowdToday(p), st = parkStatus(s);
+  if (p.key === best) { a.classList.add("is-best"); const star = el("span", "pt-best"); star.appendChild(icon("star")); star.appendChild(el("span", "sr", "Best park right now")); head.appendChild(star); }
+  const lv = el("div", "pt-level");
+  lv.appendChild(levelChip(c.level, c.word));
+  a.appendChild(lv);
+  a.appendChild(el("div", "pt-hours", hoursLine(s)));
+  const sl = el("div", "pt-status " + st.cls);
+  sl.appendChild(el("span", "", st.text));
+  a.appendChild(sl);
+  const foot = el("div", "pt-foot");
+  foot.appendChild(el("span", "tag " + (c.live ? "live" : "fc"), c.live ? "Live" : "Forecast"));
+  dayBadges(p, today, c.fc).filter(b => b[0] !== "ee").forEach(([k, t]) => foot.appendChild(el("span", "day-badge b-" + k, t)));
+  a.appendChild(foot);
+  a.setAttribute("aria-label", `${p.name}: crowd level ${c.level} of 10, ${c.word.toLowerCase()}${c.live ? ", tuned to today’s waits" : ", forecast"}. ${hoursLine(s)}. ${st.text}.${p.key === best ? " Best park right now." : ""}`);
+  return a;
+}

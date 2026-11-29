@@ -93,12 +93,15 @@ function downText(r) {
   const s = downSince(r);
   return s ? `Down since ${parkTime(new Date(s))} (${durText(minsAgo(s))})` : "Temporarily down";
 }
-// The 🔔 button: watch a down ride and get told when it reopens.
+// The bell button: watch a down ride and get told when it reopens.
 function watchBtn(park, r, cls) {
   const b = el("button", cls || "watch-btn"); b.type = "button";
+  const iconOnly = /icon-only/.test(cls || "");
   const paint = () => {
     const on = watch.has(r.id);
-    b.textContent = on ? "🔔 Watching" : "🔔 Alert me";
+    b.innerHTML = "";
+    b.appendChild(icon(on ? "bellOn" : "bell"));
+    if (!iconOnly) b.appendChild(el("span", "", on ? "Watching" : "Alert me"));
     b.setAttribute("aria-pressed", String(on));
     b.setAttribute("aria-label", on ? `Stop alerts for ${r.name}` : `Alert me when ${r.name} is back up`);
   };
@@ -108,7 +111,7 @@ function watchBtn(park, r, cls) {
     watch.add(r.id); saveWatch(); paint();
     if ("Notification" in window && Notification.permission === "default") { try { Notification.requestPermission().catch(() => {}); } catch (err) { /* old Safari */ } }
     registerSW();
-    toast(`We’ll tell you when ${r.name} is back up. Keep Magic Companion open: it checks every 2 minutes while you watch a ride.`);
+    toast(`We’ll tell you when ${r.name} is back up. Keep Magic Companion open: it checks every 2 minutes while you watch a ride.`, null, "bellOn");
   });
   paint();
   return b;
@@ -120,7 +123,7 @@ function registerSW() {   // only for showing notifications on Android; there is
 }
 function alertBack(park, r, mins) {
   const msg = `${r.name} is back up${mins > 0 ? ` after about ${durText(mins)} down` : ""}.`;
-  toast("✅ " + msg, "#" + park.slug);
+  toast(msg, "#" + park.slug, "checkCircle");
   try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch (e) { /* not supported */ }
   if (!("Notification" in window) || Notification.permission !== "granted") return;
   const opts = { body: `${park.name} · posted wait ${typeof r.wait === "number" ? r.wait + " min" : "not posted yet"}`, tag: "back-" + r.id };
@@ -128,67 +131,65 @@ function alertBack(park, r, mins) {
     .catch(() => { try { new Notification(msg, opts); } catch (e) { /* this browser only shows the in-app message */ } });
 }
 let toastTimer = 0;
-function toast(text, href) {
+function toast(text, href, ic) {
   let t = $("toast");
   if (!t) { t = el("div", "toast"); t.id = "toast"; t.setAttribute("role", "status"); document.body.appendChild(t); }
   t.innerHTML = ""; t.hidden = false;
+  t.style.animation = "none"; void t.offsetWidth; t.style.animation = "";
+  t.appendChild(icon(ic || "info"));
   t.appendChild(el("span", "", text));
   if (href) { const a = el("a", "", "View"); a.href = href; a.onclick = () => { t.hidden = true; }; t.appendChild(a); }
-  const x = el("button", "", "✕"); x.type = "button"; x.setAttribute("aria-label", "Dismiss"); x.onclick = () => { t.hidden = true; }; t.appendChild(x);
+  const x = el("button"); x.type = "button"; x.setAttribute("aria-label", "Dismiss"); x.appendChild(icon("x")); x.onclick = () => { t.hidden = true; }; t.appendChild(x);
   clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 12000);
 }
 
-// ----- the park page's "Today at …" card
+// ----- the park page's "Today at …" card: Lightning Lane, Early Entry, rides down / back up, refurbishments
 function todayCard(park) {
   const d = data[park.id]; if (!d) return null;
   const box = el("section", "today-card"); box.setAttribute("aria-label", `Today at ${park.name}`);
-  box.appendChild(el("h3", "", `Today at ${park.name}`));
-  let any = false;
   const age = feedAgeMin(park);
-  if (age !== null && age >= 45) { box.appendChild(el("p", "today-warn", `⚠️ The live feed hasn’t changed in ${durText(age)}, so waits may be out of date. They’ll update when the feed catches up.`)); any = true; }
-  // Lightning Lane
+  if (age !== null && age >= 45) { const w = el("p", "today-warn"); w.appendChild(icon("alert")); w.appendChild(el("span", "", `The live feed hasn’t changed in ${durText(age)}, so waits may be out of date.`)); box.appendChild(w); }
+  const line = (ic, label, value, cls) => {
+    const r = el("div", "tc-row" + (cls ? " " + cls : ""));
+    const i = el("span", "tc-ico"); i.appendChild(icon(ic)); r.appendChild(i);
+    const t = el("div", "tc-text"); t.appendChild(el("b", "", label)); if (value) t.appendChild(el("span", "", value)); r.appendChild(t);
+    return r;
+  };
+  // Lightning Lane: one summary line, the per-ride prices folded away
   const ll = llToday(park), liveSingle = d.rides.filter(r => r.llp && (r.llp.s === "AVAILABLE" || r.llp.s === "TEMPORARILY_FULL"));
   if (ll || liveSingle.length) {
-    any = true;
-    const sec = el("div", "today-sec"); sec.appendChild(el("h4", "", "⚡ Lightning Lane"));
-    const row = (label, val, ok) => { const r = el("div", "today-row"); r.append(el("span", "", label), el("b", ok === false ? "sold" : ok ? "avail" : "", val)); sec.appendChild(r); };
-    if (ll && ll.multi) row("Multi Pass", `${ll.multi.price} · ${ll.multi.available ? "available" : "sold out"}`, ll.multi.available);
-    if (ll && ll.premier) row("Premier Pass", `${ll.premier.price} · ${ll.premier.available ? "available" : "sold out"}`, ll.premier.available);
+    const det = el("details", "tc-ll"), sm = el("summary");
+    const sumBits = [];
+    if (ll && ll.multi) sumBits.push(`Multi Pass ${ll.multi.price}${ll.multi.available ? "" : " sold out"}`);
+    if (ll && ll.premier) sumBits.push(`Premier ${ll.premier.price}`);
     const singles = new Map();
     (ll ? ll.single : []).forEach(x => singles.set(norm(x.name), { name: x.name, price: x.price, ok: x.available, t: null }));
-    liveSingle.forEach(r => { const k = norm(r.name), o = singles.get(k) || { name: r.name };
-      singles.set(k, { ...o, price: r.llp.price || o.price, ok: r.llp.s === "AVAILABLE", t: r.llp.t }); });
-    singles.forEach(x => row(`Single Pass: ${x.name}`, `${x.price || ""}${x.price ? " · " : ""}${x.ok ? (x.t ? "return " + parkTime(new Date(x.t)) : "available") : "sold out"}`, x.ok));
-    const full = d.rides.filter(r => open(r) && r.ll && r.ll.s === "TEMPORARILY_FULL").length, offered = d.rides.filter(r => open(r) && r.ll && (r.ll.s === "AVAILABLE" || r.ll.s === "TEMPORARILY_FULL")).length;
-    sec.appendChild(el("p", "today-note", "Prices are per person."));
-    box.appendChild(sec);
+    liveSingle.forEach(r => { const k = norm(r.name), o = singles.get(k) || { name: r.name }; singles.set(k, { ...o, price: r.llp.price || o.price, ok: r.llp.s === "AVAILABLE", t: r.llp.t }); });
+    if (singles.size) sumBits.push(`${singles.size} Single Pass`);
+    sm.appendChild(line("bolt", "Lightning Lane", sumBits.join(" · ")));
+    det.appendChild(sm);
+    const ul = el("ul", "tc-list");
+    const item = (label, val, ok) => { const li = el("li"); li.append(el("span", "", label), el("b", ok === false ? "sold" : ok ? "avail" : "", val)); ul.appendChild(li); };
+    if (ll && ll.multi) item("Multi Pass", `${ll.multi.price} · ${ll.multi.available ? "available" : "sold out"}`, ll.multi.available);
+    if (ll && ll.premier) item("Premier Pass", `${ll.premier.price} · ${ll.premier.available ? "available" : "sold out"}`, ll.premier.available);
+    singles.forEach(x => item(x.name, `${x.price || ""}${x.price ? " · " : ""}${x.ok ? (x.t ? "return " + parkTime(new Date(x.t)) : "available") : "sold out"}`, x.ok));
+    det.appendChild(ul);
+    det.appendChild(el("p", "note", "Prices are per person, from the park’s schedule."));
+    box.appendChild(det);
   }
-  // Early Entry
   const now = Date.now(), ee = d.rides.filter(r => r.hrs && r.hrs.ee && now < r.hrs.ee[1]);
-  if (ee.length) {
-    any = true;
-    const sec = el("div", "today-sec"), w = ee[0].hrs.ee;
-    sec.appendChild(el("h4", "", `🌅 Early Entry ${parkTime(new Date(w[0]))}–${parkTime(new Date(w[1]))} (resort guests)`));
-    sec.appendChild(el("p", "today-note", ee.map(r => r.name).join(", ")));
-    box.appendChild(sec);
-  }
-  // down now, back up today, refurbishments
+  if (ee.length) { const w = ee[0].hrs.ee; box.appendChild(line("today", `Early Entry ${parkTime(new Date(w[0]))}–${parkTime(new Date(w[1]))}`, "Resort guests · " + ee.map(r => r.name).join(", "))); }
   const down = d.rides.filter(r => r.status === "DOWN");
   if (down.length) {
-    any = true;
-    const sec = el("div", "today-sec"); sec.appendChild(el("h4", "", `🛠️ Down right now (${down.length})`));
-    down.forEach(r => { const row = el("div", "today-row"); row.append(el("span", "", r.name), el("b", "sold", downText(r).replace(/^Down /, ""))); row.appendChild(watchBtn(park, r)); sec.appendChild(row); });
-    box.appendChild(sec);
+    const sec = el("div", "tc-group");
+    sec.appendChild(line("wrench", `Down right now (${down.length})`, ""));
+    const ul = el("ul", "tc-list");
+    down.forEach(r => { const li = el("li", "tc-down"); const t = el("span"); t.appendChild(el("span", "tc-name", r.name)); t.appendChild(el("small", "", downText(r).replace(/^Down /, ""))); li.append(t, watchBtn(park, r)); ul.appendChild(li); });
+    sec.appendChild(ul); box.appendChild(sec);
   }
   const back = downLog.date === dateKey(new Date()) ? downLog.back.filter(x => x.park === park.id).slice(0, 5) : [];
-  if (back.length) {
-    any = true;
-    const sec = el("div", "today-sec"); sec.appendChild(el("h4", "", "✅ Back up today"));
-    back.forEach(x => { const row = el("div", "today-row"); row.append(el("span", "", x.name), el("b", "avail", `${parkTime(new Date(x.at))} · was down ${durText(Math.max(1, Math.round((x.at - x.since) / 60e3)))}`)); sec.appendChild(row); });
-    box.appendChild(sec);
-  }
+  if (back.length) box.appendChild(line("checkCircle", "Back up today", back.map(x => `${x.name} (${parkTime(new Date(x.at))})`).join(", "), "good"));
   const refurb = d.rides.filter(r => r.status === "REFURBISHMENT");
-  if (refurb.length) { any = true; const sec = el("div", "today-sec"); sec.appendChild(el("h4", "", "🚧 Closed for refurbishment")); sec.appendChild(el("p", "today-note", refurb.map(r => r.name).join(", "))); box.appendChild(sec); }
-  return any ? box : null;
+  if (refurb.length) box.appendChild(line("alert", "Closed for refurbishment", refurb.map(r => r.name).join(", "), "muted"));
+  return box.children.length ? box : null;
 }
-

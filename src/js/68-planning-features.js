@@ -31,33 +31,32 @@ function loadCompanionState(){
 let companion=loadCompanionState();
 function saveCompanion(){try{localStorage.setItem(APP_STORAGE_KEY,JSON.stringify(companion));}catch(e){/* Storage may be disabled or full. */}}
 function newId(){return (window.crypto&&crypto.randomUUID)?crypto.randomUUID():"mc-"+Date.now()+"-"+Math.random().toString(36).slice(2,8);}
+// Pages under More open with one short line (the page title is already in the top bar).
 function makeFeaturePage(kicker,title,desc){
   const page=el("div","feature-page");
-  const hero=el("section","feature-hero");
-  hero.appendChild(el("div","eyebrow",kicker));
-  hero.appendChild(el("h2","",title));
-  hero.appendChild(el("p","",desc));
-  page.appendChild(hero);
+  if(desc) page.appendChild(el("p","page-lead",desc));
   return page;
 }
 function featurePanel(title,desc){
-  const box=el("section","feature-panel");
+  const box=el("section","card feature-panel");
   if(title) box.appendChild(el("h3","",title));
-  if(desc) box.appendChild(el("p","feature-muted",desc));
+  if(desc) box.appendChild(el("p","note",desc));
   return box;
 }
 function featureInput(label,id,type,value,placeholder){
-  const l=el("label","",label), i=el("input");
+  const l=el("label","field"), i=el("input");
+  l.appendChild(el("span","",label));
   i.id=id;i.type=type||"text";if(value!==undefined)i.value=value;if(placeholder)i.placeholder=placeholder;
   l.appendChild(i);return l;
 }
 function featureSelect(label,id,options){
-  const l=el("label","",label),s=el("select");s.id=id;
+  const l=el("label","field"),s=el("select");s.id=id;
+  l.appendChild(el("span","",label));
   options.forEach((o)=>{const op=el("option","",typeof o==="string"?o:o.label);op.value=typeof o==="string"?o:o.value;s.appendChild(op);});
   l.appendChild(s);return l;
 }
-function makeFeatureButton(label,fn,kind){const b=el("button","feature-btn"+(kind?" "+kind:""),label);b.type="button";b.addEventListener("click",fn);return b;}
-function showFeatureMessage(box,message){box.appendChild(el("div","feature-empty",message));}
+function makeFeatureButton(label,fn,kind){const b=el("button","btn"+(kind==="secondary"?" quiet":kind?" "+kind:""),label);b.type="button";b.addEventListener("click",fn);return b;}
+function showFeatureMessage(box,message){box.appendChild(el("div","empty",message));}
 function currentTrip(){return companion.trips.find(t=>t.id===companion.activeTripId)||companion.trips[0]||null;}
 function addTripStop(trip,stop){if(!trip.items)trip.items=[];trip.items.push({id:newId(),done:false,...stop});saveCompanion();renderPlanner();}
 function renderPlanner(keepDraft){
@@ -65,8 +64,8 @@ function renderPlanner(keepDraft){
   const drafts={};
   if(keepDraft)["tripName","tripDate","tripPark","stopName","stopTime","stopType","stopPark"].forEach(id=>{const f=$(id);if(f)drafts[id]=f.value;});
   const out=$("out");out.innerHTML="";
-  const page=makeFeaturePage("PLAN YOUR VISIT","Your Disney day, your way","Build an itinerary before you arrive, then check off experiences as you go. Your plans are saved in this browser.");
-  const create=featurePanel("Create a trip","Start with a date and a park. You can add attractions, dining, shows and your own custom stops.");
+  const page=makeFeaturePage("PLAN YOUR VISIT","Trip planner","Plan your day, then check things off as you go. Saved on this phone.");
+  const create=featurePanel(companion.trips.length?"New trip":"Create a trip",companion.trips.length?"":"Pick a date and a park, then add rides, meals, shows and your own stops.");
   const form=el("div","feature-form");
   form.appendChild(featureInput("Trip name","tripName","text","My Disney day","e.g. EPCOT weekend"));
   form.appendChild(featureInput("Visit date","tripDate","date",dateKey(new Date())));
@@ -79,7 +78,7 @@ function renderPlanner(keepDraft){
   create.appendChild(form);page.appendChild(create);
   if(!companion.trips.length){showFeatureMessage(page,"No trips yet. Create your first itinerary above.");out.appendChild(page);return;}
   const trip=currentTrip();
-  const choose=featurePanel("Your itinerary", "Select a saved trip, add stops and track what you complete.");
+  const choose=featurePanel("Your itinerary");
   const selectRow=el("div","feature-row");
   const sel=el("select","feature-select");sel.setAttribute("aria-label","Select saved trip");
   companion.trips.forEach(t=>{const op=el("option","",`${t.name} · ${t.date}`);op.value=t.id;op.selected=t.id===trip.id;sel.appendChild(op);});
@@ -92,7 +91,7 @@ function renderPlanner(keepDraft){
   const progress=el("div","feature-progress"),fill=el("i");fill.style.width=pct+"%";progress.appendChild(fill);choose.appendChild(progress);
   page.appendChild(choose);
 
-  const add=featurePanel("Add an experience","Add a planned attraction, meal, show, resort stop or anything else.");
+  const add=featurePanel("Add a stop");
   const af=el("div","feature-form");
   af.appendChild(featureInput("Experience","stopName","text","","e.g. Haunted Mansion"));
   af.appendChild(featureInput("Time (optional)","stopTime","time",""));
@@ -112,11 +111,10 @@ function renderPlanner(keepDraft){
     cb.addEventListener("change",()=>{item.done=cb.checked;saveCompanion();renderPlanner(true);});row.appendChild(cb);
     const grow=el("div","grow");grow.appendChild(el("strong","",item.name));const pp=PARKS.find(p=>p.id===item.park);
     grow.appendChild(el("small","",[item.time,item.type,pp?pp.name:item.park==="all"?"Other / multiple parks":""].filter(Boolean).join(" · ")));
-    row.appendChild(grow);row.appendChild(makeFeatureButton("×",()=>{trip.items=trip.items.filter(x=>x.id!==item.id);saveCompanion();renderPlanner(true);},"secondary"));stops.appendChild(row);
+    row.appendChild(grow);const rm=el("button","icon-btn rm-stop");rm.type="button";rm.setAttribute("aria-label","Remove "+item.name);rm.appendChild(icon("x"));rm.addEventListener("click",()=>{trip.items=trip.items.filter(x=>x.id!==item.id);saveCompanion();renderPlanner(true);});row.appendChild(rm);stops.appendChild(row);
   });
   page.appendChild(stops);
-  if(park){const links=featurePanel("Navigate to your park","Open an external map search for this park. These links are not an official in-park navigation map.");
-    const a=el("a","",`Search ${park.name} on Google Maps`);a.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent("Walt Disney World "+park.name);a.target="_blank";a.rel="noopener";a.style.color="var(--accent)";a.style.fontWeight="700";links.appendChild(a);page.appendChild(links);}
+  if(park){const a=actBtn("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent("Walt Disney World "+park.name),`Directions to ${park.name}`,"Opens Google Maps");a.prepend(icon("pin"));a.appendChild(icon("external"));page.appendChild(a);}
   out.appendChild(page);
   Object.keys(drafts).forEach(id=>{const f=$(id);if(f)f.value=drafts[id];});
 }

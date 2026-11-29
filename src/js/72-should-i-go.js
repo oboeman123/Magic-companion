@@ -12,7 +12,7 @@ function parkClock(p, now) {   // is the park inside its posted hours, and how l
   return { open: now >= o && now < c, before: now < o, after: now >= c, mins: Math.round((c - now) / 60000), opens: o, closes: c };
 }
 const GO_GROUP = { GO: 0, GO_EARLY: 1, GO_LATER: 1, OTHER_PARK: 2, OTHER_DAY: 2, UNKNOWN: 2, SKIP: 3 };
-const GO_ICON = ["👍", "🕒", "↪️", "✋"];
+const GO_ICON = { GO: "checkCircle", GO_EARLY: "clock", GO_LATER: "clock", OTHER_PARK: "swap", OTHER_DAY: "calendar", UNKNOWN: "info", SKIP: "xCircle" };
 const shortDayFmt = new Intl.DateTimeFormat("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" });
 const shortDay = key => shortDayFmt.format(new Date(key + "T12:00:00Z"));
 let goPick = "", goAsked = false;          // park chosen on the page ("" = the best park)
@@ -54,7 +54,7 @@ function goDay() {
 function verdictCard(r, big) {
   const v = r.v, g = GO_GROUP[v.verdict] != null ? GO_GROUP[v.verdict] : 2;
   const sec = el("section", "go-verdict go-g" + g + " v-" + v.verdict.toLowerCase().replace(/_/g, "-") + (big ? "" : " small"));
-  const ic = el("div", "gs", GO_ICON[g]); ic.setAttribute("aria-hidden", "true"); sec.appendChild(ic);
+  const ic = el("div", "gs"); ic.appendChild(icon(GO_ICON[v.verdict] || "info")); sec.appendChild(ic);
   const t = el("div", "go-text");
   t.appendChild(el(big ? "h2" : "h3", "go-head", v.headline));
   if (big) {
@@ -62,18 +62,18 @@ function verdictCard(r, big) {
     if (v.betterDate) reasons.unshift(`Better day: ${longDate(v.betterDate)}`);
     if (reasons.length) { const ul = el("ul", "go-reasons"); reasons.slice(0, 3).forEach(x => ul.appendChild(el("li", "", x))); t.appendChild(ul); }
     if (tips.length) { const ul = el("ul", "go-tips"); tips.slice(0, 2).forEach(x => ul.appendChild(el("li", "", x))); t.appendChild(ul); }
-    if (v.altPark) { const a = el("a", "go-alt", `See ${parkByKey(v.altPark).name} →`); a.href = "#" + parkByKey(v.altPark).slug; t.appendChild(a); }
+    if (v.altPark) { const a = el("a", "btn go-alt", `Open ${parkByKey(v.altPark).name}`); a.href = "#" + parkByKey(v.altPark).slug; a.appendChild(icon("chev")); t.appendChild(a); }
   }
   sec.appendChild(t);
   return sec;
 }
 function renderGo() {
   const out = $("out"); out.innerHTML = "";
-  const page = makeFeaturePage("SHOULD I GO?", "Should I go?", "An honest call: go, go early or later, try another park or another day, or skip it.");
+  const page = makeFeaturePage("SHOULD I GO?", "Should I go?", "");
   page.classList.add("go-page");
   out.appendChild(page);
   const today = dateKey(new Date());
-  if (PARKS.some(p => schedFor(p, today) === undefined)) { page.appendChild(el("div", "msg", "Loading park hours…")); return; }
+  if (PARKS.some(p => schedFor(p, today) === undefined)) { page.appendChild(msgBox("Loading park hours…", "loading")); return; }
   const { ds, now } = goDay();
   // the coming week's hours are needed to compare days; fetch the next month once if the week runs into it
   if (!goAsked && PARKS.some(p => schedFor(p, addDays(today, 14)) === undefined || schedFor(p, addDays(ds, 6)) === undefined)) {
@@ -81,29 +81,39 @@ function renderGo() {
   }
   const best = bestParkNow(), defaultKey = best.bp && best.bp.pick ? best.bp.pick : PARKS.find(p => schedFor(p, ds)) ? PARKS.find(p => schedFor(p, ds)).key : "mk";
   const key = goPick || defaultKey, park = parkByKey(key);
-  page.appendChild(el("p", "go-when", now == null ? `Planning for tomorrow, ${longDate(ds)} (today’s park day is over).` : `For today, ${longDate(ds)}.`));
-  // park chips
-  const chips = el("div", "go-parks"); chips.setAttribute("role", "group"); chips.setAttribute("aria-label", "Which park?");
+  page.appendChild(el("p", "page-lead go-when", now == null ? `Planning tomorrow, ${longDate(ds)}. Today’s park day is over.` : `An honest call for today, ${longDate(ds)}.`));
+  // park picker
+  const chips = el("div", "seg go-parks"); chips.setAttribute("role", "group"); chips.setAttribute("aria-label", "Which park?");
   PARKS.forEach(p => {
-    const b = el("button", "go-chip" + (p.key === key ? " on" : ""), p.name + (p.key === defaultKey ? " ★" : ""));
-    b.type = "button"; b.setAttribute("aria-pressed", String(p.key === key));
+    const b = el("button", "go-chip"); b.type = "button";
+    b.appendChild(document.createTextNode(p.code));
+    if (p.key === defaultKey) { const st = icon("star", "best-star"); b.appendChild(st); }
+    b.setAttribute("aria-pressed", String(p.key === key));
+    b.setAttribute("aria-label", p.name + (p.key === defaultKey ? ", best park" : ""));
     b.onclick = () => { goPick = p.key; renderGo(); };
     chips.appendChild(b);
   });
   page.appendChild(chips);
   const r = goFor(park, ds, now);
-  page.appendChild(verdictCard(r, true));
+  const vc = verdictCard(r, true); vc.style.setProperty("--pk", `var(--${park.key})`);
+  vc.querySelector(".go-text").prepend(el("div", "go-park", park.name));
+  page.appendChild(vc);
   // weather in words for the rest of the park day
   const wd = wxDay(ds);
-  if (wd) page.appendChild(el("p", "go-weather", `Weather: ${wd.climo ? "no forecast yet; " + wd.headline.charAt(0).toLowerCase() + wd.headline.slice(1) : wd.headline}${!wd.climo && wd.best ? `. Most comfortable: ${wd.best.text}` : ""}.`));
+  if (wd) { const w = el("div", "go-weather"); w.appendChild(wxIcon(wd.icon)); w.appendChild(el("span", "", `${wd.climo ? "No forecast yet; " + wd.headline.charAt(0).toLowerCase() + wd.headline.slice(1) : wd.headline}${!wd.climo && wd.best ? `. Most comfortable ${wd.best.text}` : ""}.`)); page.appendChild(w); }
   // the other parks, one line each
-  const list = el("div", "go-list"); list.appendChild(el("h3", "go-list-title", "The other parks"));
+  page.appendChild(secHead("The other parks"));
+  const list = el("ul", "list go-list");
   PARKS.filter(p => p !== park).forEach(p => {
-    if (!schedFor(p, ds)) { list.appendChild(el("div", "go-row closed", `${p.name}: no hours posted`)); return; }
-    const x = goFor(p, ds, now), row = el("button", "go-row go-g" + (GO_GROUP[x.v.verdict] != null ? GO_GROUP[x.v.verdict] : 2));
+    const li = el("li");
+    if (!schedFor(p, ds)) { const r0 = el("div", "row no-lead go-row closed"); r0.appendChild(rowBody(p.name, ["No hours posted"])); li.appendChild(r0); list.appendChild(li); return; }
+    const x = goFor(p, ds, now), g = GO_GROUP[x.v.verdict] != null ? GO_GROUP[x.v.verdict] : 2;
+    const row = el("button", "row go-row go-g" + g);
     row.type = "button"; row.onclick = () => { goPick = p.key; renderGo(); window.scrollTo(0, 0); };
-    row.append(el("span", "t", p.name), el("span", "go-row-head", plainReason(x.v.headline)));
-    list.appendChild(row);
+    const ic = el("span", "go-dot"); ic.appendChild(icon(GO_ICON[x.v.verdict] || "info")); row.appendChild(ic);
+    row.appendChild(rowBody(p.name, [plainReason(x.v.headline)]));
+    row.appendChild(rowChev());
+    li.appendChild(row); list.appendChild(li);
   });
   page.appendChild(list);
   // quietest days ahead for this park (words only)
@@ -111,8 +121,8 @@ function renderGo() {
   if (ahead.length >= 4) {
     const box = featurePanel(`Quieter days ahead at ${park.name}`, "The calmest days with posted hours in the next two weeks.");
     const q = ahead.slice().sort((a, b) => a.value - b.value).slice(0, 3).sort((a, b) => a.date.localeCompare(b.date));
-    const ul = el("ul", "go-ahead"); q.forEach(f => ul.appendChild(el("li", "", `${shortDay(f.date)} · ${f.word.toLowerCase()}`))); box.appendChild(ul);
-    const a = el("a", "go-cal", "Full crowd calendar →"); a.href = "#calendar"; box.appendChild(a);
+    const ul = el("ul", "go-ahead"); q.forEach(f => { const li = el("li"); li.appendChild(el("b", "", shortDay(f.date))); li.appendChild(el("span", "go-word lv-" + lvBand(f.level), f.word)); ul.appendChild(li); }); box.appendChild(ul);
+    const a = el("a", "more-link", "Full crowd calendar"); a.href = "#calendar"; a.appendChild(icon("chev")); box.appendChild(a);
     page.appendChild(box);
   }
   page.appendChild(el("p", "note", "Forecasts are estimates. While a park is open the call is tuned to the waits seen so far today, so check again before you leave."));

@@ -89,22 +89,22 @@ function mdxLink(cls, park, r) {   // r: a restaurant record (preferred, matched
 const MDX_LABEL = isAndroid ? "Open in My Disney Experience" : "Open on Disney’s site";
 
 function picks(size) {
-  const box = el("section", "picks"), g = el("div", "pgrid");
+  const box = el("section", "picks"), g = el("div", "pick-rail");
   PARKS.forEach(p => [["T", "Sit-down"], ["Q", "Quick bite"]].forEach(x => {
     const b = bestFor(p.id, size, x[0]); if (!b) return;
     const k = restLink("pick", p, b.r); k.dataset.park = p.slug;
-    k.setAttribute("aria-label", `${b.r.name}, ${p.name}. Open the restaurant page`);
-    k.appendChild(el("span", "pl", `${p.name} · ${x[1]}`));
-    k.appendChild(el("span", "pn2", b.r.name));
-    k.appendChild(el("span", "pm", `${b.t.p}% liked · ${LVT[b.t.l].toLowerCase()} for ${x[0] === "T" ? "table service" : "quick service"} · ` + (b.w !== null ? `${b.w} min walk-up` : "no wait posted")));
-    k.appendChild(el("span", "mdx-hint", "Photos, menu & details →"));
+    k.setAttribute("aria-label", `${b.r.name}, ${p.name}, ${x[1].toLowerCase()}. Open the restaurant page`);
+    k.appendChild(el("span", "pk-eyebrow", `${p.code} · ${x[1]}`));
+    k.appendChild(el("span", "pk-name", b.r.name));
+    const m = el("span", "pk-meta");
+    m.appendChild(el("span", "rate", b.t.p + "% liked"));
+    m.appendChild(el("span", "", b.w !== null ? `${b.w} min walk-up` : "No wait posted"));
+    k.appendChild(m);
     g.appendChild(k);
   }));
-  box.appendChild(el("h2", "eyebrow", "Best bets right now"));
-  if (g.children.length) {
-    box.appendChild(g);
-    box.appendChild(el("p", "note", `Ranked by TouringPlans reader ratings and today’s walk-up wait for a party of ${size}. Only restaurants rated above average or better are suggested, and counter-service spots don’t post waits.`));
-  } else box.appendChild(el("p", "note", "No highly rated restaurants are posting walk-up times right now."));
+  box.appendChild(secHead("Best bets right now", null, null, `Highly rated by TouringPlans readers, ranked with today’s walk-up wait for ${size}.`));
+  if (g.children.length) box.appendChild(g);
+  else box.appendChild(el("div", "empty", "No highly rated restaurants are posting walk-up times right now."));
   return box;
 }
 

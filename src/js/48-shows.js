@@ -47,7 +47,7 @@ function renderCal() {
   // compact bar: previous day, current date (tap for the month), next day
   const bar = el("div", "cal-bar");
   const step = (id, label, sym, n) => {
-    const b = el("button", "cal-nav", sym);
+    const b = el("button", "cal-nav icon-btn"); b.appendChild(icon(n < 0 ? "back" : "chev"));
     b.type = "button"; b.id = id; b.setAttribute("aria-label", label);
     b.onclick = () => pick(addDays(sv.sel, n));
     return b;
@@ -67,7 +67,7 @@ function renderCal() {
   body.id = "calBody";
   const head = el("div", "cal-head");
   const nav = (id, label, sym, stepM) => {
-    const b = el("button", "cal-nav", sym);
+    const b = el("button", "cal-nav icon-btn"); b.appendChild(icon(stepM < 0 ? "back" : "chev"));
     b.type = "button"; b.id = id; b.setAttribute("aria-label", label);
     b.onclick = () => { sv.m += stepM; if (sv.m < 0) { sv.m = 11; sv.y--; } if (sv.m > 11) { sv.m = 0; sv.y++; } renderCal(); ensureMonths([`${sv.y}-${pad2(sv.m + 1)}-01`]); };
     return b;
@@ -123,20 +123,16 @@ function renderDayHours() {
     if (!rec || (!rec.days && !rec.err)) return;
     if (!rec.days) { errs++; return; }
     const list = rec.days[key], h = hoursFor(list);
-    const c = el("div", "hcard mini"), pn = el("div", "pn", p.name);
+    const c = el("div", "dh-park"), pn = el("div", "dh-name");
+    pn.appendChild(el("span", "pk-code", p.code));
     const pill = key >= dateKey(new Date()) ? crowdPill(p, key) : null;   // crowd level forecast (live-tuned today)
     if (pill) pn.appendChild(pill);
     c.appendChild(pn);
-    c.appendChild(el("div", "hr", h.op ? rangeText(h.op) : list ? "Closed" : "No hours posted"));
-    h.extra.forEach(e => {
-      const x = el("div", "ex");
-      x.appendChild(el("b", "", extraLabel(e) + " "));
-      x.appendChild(document.createTextNode(rangeText(e)));
-      c.appendChild(x);
-    });
+    c.appendChild(el("div", "dh-hr", h.op ? rangeText(h.op).replace(/:00/g, "") : list ? "Closed" : "No hours posted"));
+    h.extra.forEach(e => c.appendChild(el("div", "dh-ex", `${extraLabel(e)} ${rangeText(e).replace(/:00/g, "")}`)));
     box.appendChild(c);
   });
-  if (errs === PARKS.length) box.appendChild(el("span", "chip", "Park hours unavailable right now"));
+  if (errs === PARKS.length) box.appendChild(el("span", "note", "Park hours are unavailable right now."));
   box.hidden = !box.children.length;
 }
 
@@ -152,11 +148,11 @@ function renderDay() {
   if (res.source === "none") {
     note.hidden = true;
     const loadingLive = diff === 0 && !PARKS.some(p => data[p.id]) && !allFailed;
-    out.appendChild(el("div", "msg" + (diff === 0 && allFailed ? " err" : ""),
+    out.appendChild(msgBox(
       loadingLive ? "Loading…"
       : diff < 0 ? (histBusy[key] ? "Loading history…" : histErr[key] || "No showtimes on record for this date.")
       : diff === 0 ? (allFailed || "No showtimes are posted for today.")
-      : "The parks haven’t posted showtimes for this date yet. Check back closer to the day."));
+      : "The parks haven’t posted showtimes for this date yet. Check back closer to the day.", loadingLive ? "loading" : diff === 0 && allFailed ? "err" : ""));
     return;
   }
 
@@ -183,23 +179,21 @@ function renderDay() {
     : "Posted by the parks. Times are Orlando time.";
 
   if (!list.length) {
-    out.appendChild(el("div", "msg", hideDone && res.items.length
+    out.appendChild(el("div", "empty", hideDone && res.items.length
       ? "Everything has finished for today. Turn off “Hide finished” to see the full day."
       : "Nothing matches. Clear the search or change the filters."));
     return;
   }
   const row = it => {
-    const li = el("li");
+    const li = el("li"), r = el("div", "row");
     const t = fmtHM(it.hm);
-    const b = el("div", "wait clk k-" + it.kind);
-    b.appendChild(el("span", "n", t.n));
-    b.appendChild(el("span", "u", t.u));
-    li.appendChild(b);
-    const info = el("div", "info");
-    info.appendChild(el("div", "name", it.name));
-    info.appendChild(el("div", "meta", [sort === "park" ? "" : it.park.name, KIND[it.kind],
-      diff === 0 && it.hm < nowHM ? "Earlier today" : ""].filter(Boolean).join(" · ")));
-    li.appendChild(info);
+    const b = el("span", "wpill time k-" + it.kind);
+    b.appendChild(document.createTextNode(t.n));
+    b.appendChild(el("small", "", t.u));
+    r.appendChild(b);
+    r.appendChild(rowBody(it.name, [sort === "park" ? null : parkCode(it.park), KIND[it.kind], diff === 0 && it.hm < nowHM ? "Earlier today" : ""]));
+    r.appendChild(el("span"));
+    li.appendChild(r);
     if (diff === 0 && it.hm < nowHM) li.classList.add("done");
     return li;
   };
@@ -207,11 +201,11 @@ function renderDay() {
     PARKS.forEach(p => {
       const mine = list.filter(it => it.park.id === p.id);
       if (!mine.length) return;
-      out.appendChild(el("h3", "group", p.name));
-      const ul = el("ul"); mine.forEach(it => ul.appendChild(row(it))); out.appendChild(ul);
+      out.appendChild(secHead(p.name));
+      const ul = el("ul", "list"); mine.forEach(it => ul.appendChild(row(it))); out.appendChild(ul);
     });
   } else {
-    const ul = el("ul"); list.forEach(it => ul.appendChild(row(it))); out.appendChild(ul);
+    const ul = el("ul", "list"); list.forEach(it => ul.appendChild(row(it))); out.appendChild(ul);
   }
 }
 
@@ -229,103 +223,3 @@ function currentPark() {
   const h = location.hash.slice(1);
   return PARKS.find(p => p.slug === h) || null;
 }
-
-// Compact navigation: a park switcher and one "More" menu. They are built once and only their value is updated afterwards.
-// (A second script used to rebuild them on every render, which dropped keyboard focus and closed an open menu, after the
-// original code had built a rail of 12 hidden tab buttons and forced a layout to scroll it.)
-const MORE_ROUTES = [["Crowd Calendar", "calendar"], ["Should I go?", "go"], ["Restaurants", "restaurants"], ["Shows & Entertainment", "shows"], ["Trip Planner", "planner"]];
-let parkSwitch = null, moreSwitch = null;
-function buildNav() {
-  parkSwitch = el("select", "park-switch");
-  parkSwitch.setAttribute("aria-label", "Choose a theme park");
-  // Placeholders can't be picked, so the menu never shows "More…" while you are actually on one of its pages.
-  const placeholder = t => { const o = new Option(t, ""); o.disabled = true; return o; };
-  parkSwitch.appendChild(placeholder("Parks…"));   // "Choose a park…" was clipped on phones
-  PARKS.forEach(p => parkSwitch.appendChild(new Option(p.name, p.slug)));
-  parkSwitch.addEventListener("change", () => { if (parkSwitch.value) location.hash = parkSwitch.value; });
-  moreSwitch = el("select", "more-switch");
-  moreSwitch.setAttribute("aria-label", "More app sections");
-  moreSwitch.appendChild(placeholder("More…"));
-  MORE_ROUTES.forEach(x => moreSwitch.appendChild(new Option(x[0], x[1])));
-  moreSwitch.addEventListener("change", () => { if (moreSwitch.value) location.hash = moreSwitch.value; });
-  $("tabs").append(parkSwitch, moreSwitch);
-  $("homeTab").onclick = () => { location.hash = "glance"; };
-}
-function renderTabs(park) {
-  if (!parkSwitch) buildNav();
-  const route = location.hash.slice(1), more = MORE_ROUTES.some(x => x[1] === route);
-  const h = $("homeTab");
-  if (isGlance()) h.setAttribute("aria-current", "page"); else h.removeAttribute("aria-current");
-  parkSwitch.value = park ? park.slug : "";
-  moreSwitch.value = more ? route : "";
-}
-
-function parkCard(p) {
-  const d = data[p.id];
-  const c = el("article", "card pc");
-  c.dataset.park = p.slug;
-  // The whole card opens the park. A real link on the park name is stretched over the card (.pc-link::after), so a tap
-  // anywhere on the overview (tiles, "Ride now", empty space) works on every phone, including iOS Safari, which ignores taps
-  // on plain elements that only have a click handler. "Most popular" rows and "Eat now" sit above the stretched link.
-  const head = el("div"), h2 = el("h2"), link = el("a", "pc-link", p.name);
-  link.href = "#" + p.slug;
-  link.setAttribute("aria-label", `${p.name}: open attractions and wait times`);
-  h2.appendChild(link); head.appendChild(h2); c.appendChild(head);
-  if (!d || (!d.rides.length)) {
-    head.appendChild(el("div", "stats", d ? (d.err || "No live data right now.") : "Loading…"));
-    c.appendChild(el("div", "more", "See all attractions"));
-    return c;
-  }
-  const avg = avgWait(d.rides), waits = d.rides.filter(r => open(r) && r.wait !== null).map(r => r.wait);
-  const tiles = el("div", "pc-tiles");
-  [["Open", `${d.rides.filter(open).length}/${d.rides.length}`], ["Avg wait", avg !== null ? avg + " min" : "–"], ["Longest", waits.length ? Math.max(...waits) + " min" : "–"]].forEach(x => {
-    const s = el("div", "stat"); s.appendChild(el("div", "k", x[0])); s.appendChild(el("div", "v", x[1])); tiles.appendChild(s);
-  });
-  c.appendChild(tiles);
-
-  const s = suggest(d.rides);
-  const now = el("div", "now");
-  now.appendChild(el("div", "lead", "Ride now"));
-  if (s) {
-    now.appendChild(el("div", "rn", s.name));
-    let why = s.wait === 0 ? "Walk-on" : `${s.wait} min wait`;
-    if (avg !== null && avg - s.wait >= 5) why += ` · ${avg - s.wait} min under today’s average`;
-    else if (s.wait > 45) why = `${s.wait} min wait. Waits are long right now, so this is the best trade-off for a popular ride.`;
-    now.appendChild(el("div", "why", why));
-  } else now.appendChild(el("div", "why", "No popular rides are posting waits right now."));
-  c.appendChild(now);
-
-  const top = el("div", "top");
-  top.appendChild(el("h3", "", "Most popular"));
-  const ul = el("ul");
-  POP[p.id].slice().sort((x, y) => x[1] - y[1]).slice(0, 3).forEach(entry => {
-    const r = d.rides.find(x => x.rank === entry[1]);
-    const li = el("li");
-    if (r) {   // a ride missing from the live feed used to be a focusable "button" that did nothing
-      li.tabIndex = 0; li.setAttribute("role", "button"); li.setAttribute("aria-label", `View ${entry[2]} wait-time details`);
-      li.addEventListener("click", e => { e.stopPropagation(); openRide(p, r, li); });
-      li.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); openRide(p, r, li); } });
-    } else li.style.cursor = "default";
-    li.appendChild(badge(r));
-    const info = el("div", "info");
-    info.appendChild(el("div", "name", entry[2]));
-    li.appendChild(info);
-    ul.appendChild(li);
-  });
-  top.appendChild(ul);
-  c.appendChild(top);
-
-  const size = +$("party").value, bt = bestFor(p.id, size, "T"), bq = bestFor(p.id, size, "Q");
-  const e = bt && bq ? (bt.sc >= bq.sc ? bt : bq) : bt || bq;
-  if (e) {
-    const l = restLink("eat", p, e.r);   // "Eat now" opens that restaurant in My Disney Experience
-    l.setAttribute("aria-label", `Eat now: ${e.r.name}. ${MDX_LABEL}`);
-    l.appendChild(el("span", "lead", "Eat now"));
-    l.appendChild(el("b", "", e.r.name));
-    l.appendChild(el("span", "", `${e.t.p}% liked · ` + (e.w !== null ? `${e.w} min walk-up` : "counter service")));
-    c.appendChild(l);
-  }
-  c.appendChild(el("div", "more", "See all attractions"));
-  return c;
-}
-

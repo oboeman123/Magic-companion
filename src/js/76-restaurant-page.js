@@ -12,12 +12,19 @@ function showSheet(opener) {
   $("sheetClose").focus();
 }
 const webSearch = q => "https://www.google.com/search?q=" + encodeURIComponent(q);
-function actBtn(href, label, sub, primary) {
+// Big tappable action rows: [icon] label / sub-line [trailing icon]. actBtn opens an outside page, actButton runs fn.
+function actText(label, sub) { const t = el("span"); t.appendChild(el("span", "al", label)); if (sub) t.appendChild(el("span", "as", sub)); return t; }
+function actBtn(href, label, sub, primary, ic) {
   const a = el("a", "act" + (primary ? " primary" : ""));
   a.href = href; a.target = "_blank"; a.rel = "noopener";
-  a.appendChild(el("span", "al", label));
-  if (sub) a.appendChild(el("span", "as", sub));
+  a.append(icon(ic || "external"), actText(label, sub), icon("external"));
   return a;
+}
+function actButton(label, sub, ic, fn, primary) {
+  const b = el("button", "act" + (primary ? " primary" : "")); b.type = "button";
+  b.append(icon(ic), actText(label, sub), icon("chev"));
+  b.addEventListener("click", () => fn(b));
+  return b;
 }
 // Disney's menu for this restaurant, saved in the page by dining_refresh.py. Meal periods are tabs; prices are before tax.
 const menuCheckedFmt = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: TZ });
@@ -108,15 +115,15 @@ function launchMDX(note) {
 // live walk-up waits by party size (its own function so a refresh can swap just this card)
 function restWaitCard(park, r) {
   const size = +$("party").value || 2;
-  const wc = el("section", "rp-card"); wc.id = "rpWait"; wc.appendChild(el("h3", "", "Walk-up wait by party size"));
+  const wc = el("section", "card rp-card"); wc.id = "rpWait"; wc.appendChild(el("h3", "", "Walk-up wait by party size"));
   const g = el("div", "sizes"); let any = false;
   for (let n = 1; n <= 8; n++) {
     const w = typeof (r.avail || {})[n] === "number" ? r.avail[n] : null, ok = r.status === "OPERATING" && w !== null;
     if (ok) any = true;
-    const c = el("div", "sz " + (!ok ? "off" : w <= 15 ? "low" : w <= 45 ? "mid" : "high") + (n === size ? " cur" : ""));
-    c.appendChild(el("span", "sn", n === 1 ? "1 guest" : `${n} guests`)); c.appendChild(el("span", "sw", ok ? `${w} min` : "–")); g.appendChild(c);
+    const c = el("div", "sz" + (ok ? " w-" + waitBand(w) : " off") + (n === size ? " cur" : ""));
+    c.appendChild(el("span", "sn", String(n))); c.appendChild(el("span", "sw", ok ? `${w}` : "–")); g.appendChild(c);
   }
-  wc.appendChild(g);
+  wc.appendChild(el("div", "sz-key", "Guests")); wc.appendChild(g);
   wc.appendChild(el("p", "note", any ? `Live estimates for a table without a reservation${fetchedAt ? ", as of " + clock(fetchedAt) : ""}. This is not reservation availability.`
     : r.status && r.status !== "OPERATING" ? "Not operating right now." : "This restaurant isn’t posting walk-up times right now."));
   return wc;
@@ -124,15 +131,14 @@ function restWaitCard(park, r) {
 function renderRestPage() {
   const out = $("out"); out.innerHTML = "";
   const id = safeDecode(location.hash.slice(3));
-  const back = el("a", "rp-back", "‹ All restaurants"); back.href = "#restaurants";
-  const root = el("div", "rp"); root.appendChild(back); out.appendChild(root);
+  const root = el("div", "rp"); out.appendChild(root);
   if (!restBlobsReady()) {             // published site: photos, details and menus are in separate files
-    const msg = el("div", "msg", "Loading restaurant details…"); root.appendChild(msg);
+    const msg = msgBox("Loading restaurant details…", "loading"); root.appendChild(msg);
     const want = location.hash;
     Promise.all(REST_BLOBS.map(blobLoad)).then(res => {
       if (location.hash !== want) return;
       if (res.every(Boolean)) renderRestPage();
-      else msg.textContent = "Couldn’t load the restaurant details. Check your connection and tap refresh.";
+      else msg.replaceWith(msgBox("Couldn’t load the restaurant details. Check your connection and tap refresh.", "err"));
     });
     return;
   }
@@ -141,16 +147,17 @@ function renderRestPage() {
     // Quick-service places are only in the park directories, which load with a park page. Fetch them once, then retry.
     if (PARKS.some(p => data[p.id]) && PARKS.some(p => !directory[p.id]) && !restDirTried.has(id)) {
       restDirTried.add(id);
-      root.appendChild(el("div", "msg", "Loading…"));
+      root.appendChild(msgBox("Loading…", "loading"));
       const want = location.hash;
       Promise.all(PARKS.map(ensureDirectory)).then(() => { if (location.hash === want) renderRestPage(); });
       return;
     }
-    root.appendChild(el("div", "msg", PARKS.some(p => data[p.id]) ? "That restaurant isn’t in today’s listings." : "Loading…"));
+    root.appendChild(PARKS.some(p => data[p.id]) ? msgBox("That restaurant isn’t in today’s listings.") : msgBox("Loading…", "loading"));
     return;
   }
   const { park, r } = found, rd = restFor(park, r) || {}, tp = tpFor(park.id, r.name), tpx = rd.tp || {};
   const size = +$("party").value || 2;
+  restTitle = r.name; setPageTitle(r.name);
 
   // photos from Disney’s own restaurant page
   const hero = el("div", "rp-hero");
@@ -171,56 +178,45 @@ function renderRestPage() {
       }, 40));
       hero.appendChild(dots);
     }
-  } else hero.appendChild(el("div", "rp-nophoto", "🍽️"));
+  }
   root.appendChild(hero);
 
-  const head = el("div");
+  const head = el("div", "rp-head");
   head.appendChild(el("h2", "rp-title", r.name));
-  const sub = el("div", "rp-sub", `${park.name}${r.status ? " · " + statusText(r.status) : ""}${tpx.rank ? " · " + tpx.rank.charAt(0).toUpperCase() + tpx.rank.slice(1) : ""}`);
+  const sub = el("div", "rp-sub");
+  sub.appendChild(el("span", "pk-code", park.code));
+  if (r.status) sub.appendChild(el("span", "", statusText(r.status)));
+  if (tpx.rank) sub.appendChild(el("span", "", tpx.rank.charAt(0).toUpperCase() + tpx.rank.slice(1)));
   if (tp) sub.appendChild(el("span", "rate" + (LV[tp.l] >= 2 ? "" : LV[tp.l] >= 0 ? " m" : " h"), tp.p + "% liked"));
   const rpill = crowdPill(park);
-  if (rpill) { rpill.title = `${park.name} ` + rpill.title.charAt(0).toLowerCase() + rpill.title.slice(1); sub.appendChild(document.createTextNode(" ")); sub.appendChild(rpill); }
+  if (rpill) { rpill.title = `${park.name} ` + rpill.title.charAt(0).toLowerCase() + rpill.title.slice(1); sub.appendChild(rpill); }
   head.appendChild(sub);
   root.appendChild(head);
 
   // open in My Disney Experience / Disney's site
-  const ent = diningEntry(park, r), cta = el("div", "rp-card rp-cta");
+  const ent = diningEntry(park, r), cta = el("div", "rp-cta acts");
   if (isAndroid) {
     const app = el("a", "act primary");
-    app.appendChild(el("span", "al", "Open in My Disney Experience app"));
     app.href = mdxHref(disneyDiningUrl(park, r));
-    app.appendChild(el("span", "as", "Opens this restaurant in the app if it is installed, Disney’s site otherwise"));
+    app.append(icon("phone"), actText("Open in My Disney Experience", "Opens this restaurant in the app if it’s installed"), icon("external"));
     cta.appendChild(app);
   } else if (isIOS) {
-    const app = el("button", "act primary"); app.type = "button";
     const miss = el("p", "note", ""); miss.hidden = true; miss.setAttribute("role", "status");
-    app.appendChild(el("span", "al", "Open My Disney Experience app"));
-    app.appendChild(el("span", "as", "Launches the app. Then search for this restaurant in its Dining section."));
-    app.onclick = () => launchMDX(miss);
-    cta.append(app, miss);
+    cta.append(actButton("Open My Disney Experience", "Then search for this restaurant in Dining", "phone", () => launchMDX(miss), true), miss);
   }
-  const web = actBtn(disneyDiningUrl(park, r), "Disney’s page for this restaurant", ent && ent.p ? "Reservations, menu and hours on disneyworld.com" : `Not on Disney’s dining list · opens ${park.name} dining`);
-  cta.appendChild(web);
-  const onMap = el("button", "act"); onMap.type = "button";
-  onMap.appendChild(el("span", "al", "Show on the park map"));
-  onMap.appendChild(el("span", "as", "Where it is, and how far a walk from you"));
-  onMap.onclick = () => openMap(park, r.id, onMap);
-  cta.appendChild(onMap);
+  cta.appendChild(actBtn(disneyDiningUrl(park, r), "Disney’s page for this restaurant", ent && ent.p ? "Reservations, menu and hours on disneyworld.com" : `Not on Disney’s dining list · opens ${park.name} dining`, !isAndroid && !isIOS, "utensils"));
+  cta.appendChild(actButton("Show on the park map", "Where it is, and how far a walk from you", "pin", b => openMap(park, r.id, b)));
   if (isIOS) {
-    const cp = el("button", "act"); cp.type = "button";
-    cp.appendChild(el("span", "al", "Copy restaurant name"));
-    cp.appendChild(el("span", "as", "To paste into the app’s search, since Disney gives no way to open a specific restaurant."));
-    cp.onclick = async () => {
+    cta.appendChild(actButton("Copy restaurant name", "To paste into the app’s search", "copy", async cp => {
       try { await navigator.clipboard.writeText(r.name); cp.querySelector(".al").textContent = "Copied"; }
       catch (e) { cp.querySelector(".al").textContent = r.name; }
-    };
-    cta.appendChild(cp);
+    }));
   }
   root.appendChild(cta);
 
   const blurb = tpx.blurb || rd.desc;
   if (blurb) {
-    const c = el("section", "rp-card"); c.appendChild(el("h3", "", "About"));
+    const c = el("section", "card rp-card"); c.appendChild(el("h3", "", "About"));
     c.appendChild(el("div", "", blurb));
     c.appendChild(el("p", "rp-src", tpx.blurb ? "From TouringPlans." : "From Disney."));
     root.appendChild(c);
@@ -238,7 +234,7 @@ function renderRestPage() {
   (tpx.prices || []).forEach(f => facts.push(f));
   if (tpx.rating) facts.push(["Guest rating", tpx.rating]);
   if (facts.length) {
-    const c = el("section", "rp-card"); c.appendChild(el("h3", "", "Details"));
+    const c = el("section", "card rp-card"); c.appendChild(el("h3", "", "Details"));
     const dl = el("dl", "rp-facts");
     facts.forEach(([k, v]) => { const d = el("div"); d.appendChild(el("dt", "", k)); d.appendChild(el("dd", "", v)); dl.appendChild(d); });
     c.appendChild(dl);
@@ -249,7 +245,7 @@ function renderRestPage() {
   // menus: TouringPlans first, Disney’s own as a second source
   const tpm = tpx.menu ? { sections: tpx.menu[0], periods: tpx.menu[1], page: tpx.url + "/menus" } : null;
   const dm = menuFor(park, r);
-  const mc = el("section", "rp-card"); mc.appendChild(el("h3", "", "Menu"));
+  const mc = el("section", "card rp-card"); mc.appendChild(el("h3", "", "Menu"));
   const host = el("div");
   const draw = which => { host.innerHTML = ""; host.appendChild(menuSection(park, r, which === "tp" ? tpm : dm, which === "tp" ? "TouringPlans" : "Disney")); };
   if (tpm && dm) {
@@ -266,9 +262,9 @@ function renderRestPage() {
   root.appendChild(mc);
 
   // more links
-  const more = el("section", "rp-card rp-cta"); more.appendChild(el("h3", "", "More"));
-  if (tpx.url) more.appendChild(actBtn(tpx.url, "Read the TouringPlans review", "Tips, photos and reader ratings"));
-  more.appendChild(actBtn("https://disneyworld.disney.go.com/dining/" + park.slug + "/", `All ${park.name} dining`, "Browse every restaurant on Disney’s site"));
+  const more = el("section", "rp-more acts");
+  if (tpx.url) more.appendChild(actBtn(tpx.url, "Read the TouringPlans review", "Tips, photos and reader ratings", false, "star"));
+  more.appendChild(actBtn("https://disneyworld.disney.go.com/dining/" + park.slug + "/", `All ${park.name} dining`, "Every restaurant on Disney’s site", false, "utensils"));
   root.appendChild(more);
 }
 function closeSheet(fromPop) {
@@ -282,6 +278,24 @@ function closeSheet(fromPop) {
   if (sheetOpener && document.contains(sheetOpener)) sheetOpener.focus();
 }
 $("sheetClose").onclick = () => closeSheet();
+// Drag the handle down to dismiss the sheet (phones). Short drags spring back.
+(function sheetDrag() {
+  const g = $("sheetGrab"), sh = $("sheet");
+  let y0 = null, dy = 0;
+  g.addEventListener("pointerdown", e => {
+    if (window.innerWidth >= 700) return;
+    y0 = e.clientY; dy = 0; sh.classList.add("dragging");
+    try { g.setPointerCapture(e.pointerId); } catch (err) { /* fine */ }
+  });
+  g.addEventListener("pointermove", e => { if (y0 === null) return; dy = Math.max(0, e.clientY - y0); sh.style.transform = `translateY(${dy}px)`; });
+  const end = () => {
+    if (y0 === null) return;
+    y0 = null; sh.classList.remove("dragging"); sh.classList.add("settle");
+    if (dy > 100) { sh.style.transform = "translateY(100%)"; setTimeout(() => { closeSheet(); sh.classList.remove("settle"); sh.style.transform = ""; }, 220); }
+    else { sh.style.transform = ""; setTimeout(() => sh.classList.remove("settle"), 260); }
+  };
+  g.addEventListener("pointerup", end); g.addEventListener("pointercancel", end);
+})();
 $("sheetBack").onclick = () => closeSheet();
 window.addEventListener("popstate", () => { if (sheetOpen) closeSheet(true); });
 document.addEventListener("keydown", e => {

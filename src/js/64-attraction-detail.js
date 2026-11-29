@@ -30,20 +30,23 @@ function rideForecast(park, ride) {
   if (!st || Date.now() >= st.closeMs - 30 * 60e3) ds = addDays(today, 1);
   const r = ridePrediction(park, ride, ds);
   const head = el("div", "rf-head");
-  head.appendChild(el("h3", "", ds === today ? "Today’s waits by hour" : `Tomorrow’s waits by hour`));
+  head.appendChild(el("h3", "", ds === today ? "Today by the hour" : "Tomorrow by the hour"));
   if (r) head.appendChild(el("span", "rf-phase ph-" + r.phase, PHASE_LABEL[r.phase]));
   sec.appendChild(head);
   if (!r) {
     sec.appendChild(el("p", "note", schedFor(park, ds) === undefined ? "Loading park hours…" : !schedFor(park, ds) ? `${park.name} has no hours posted for ${ds === today ? "today" : "tomorrow"}.`
-      : "There isn’t enough recent history for this attraction to predict its waits yet. Predictions start once it has posted waits on at least three days."));
+      : "Not enough recent history to predict this ride’s waits yet. Predictions start once it has posted waits on at least three days."));
     return sec;
   }
   const b = r.best;
   if (b && b.call) {
     const call = el("div", "rf-call call-" + b.code);
-    call.appendChild(el("b", "", b.call));
-    if (b.why) call.appendChild(el("span", "", b.why));
-    else if (b.code === "plan" && r.current == null && ds === today && ride.status !== "OPERATING") call.appendChild(el("span", "", statusText(ride.status) + " right now"));
+    call.appendChild(icon(b.code === "now" ? "checkCircle" : b.code === "wait" ? "clock" : "calendar"));
+    const t = el("div");
+    t.appendChild(el("b", "", b.call));
+    if (b.why) t.appendChild(el("span", "", b.why));
+    else if (b.code === "plan" && r.current == null && ds === today && ride.status !== "OPERATING") t.appendChild(el("span", "", statusText(ride.status) + " right now"));
+    call.appendChild(t);
     sec.appendChild(call);
   }
   const actual = {}; r.actual.forEach(a => { actual[a.hour] = a.wait; });
@@ -52,7 +55,7 @@ function rideForecast(park, ride) {
   const max = Math.max(20, ...vals);
   const chart = el("div", "rf-chart");
   chart.style.setProperty("--n", r.pred.length);
-  let desc = [];
+  const desc = [];
   r.pred.forEach(p => {
     const h = p.hour, past = nowH != null && h + 1 <= nowH, isNow = curHour === h % 24 && r.openNow;
     const seen = isNow && r.current != null ? r.current : past ? actual[h % 24] : null;
@@ -63,28 +66,72 @@ function rideForecast(park, ride) {
     if (!past && p.lo != null && p.hi != null && !isNow) { const bd = el("i", "rf-band"); bd.style.bottom = (p.lo / max * 100) + "%"; bd.style.height = Math.max(2, (p.hi - p.lo) / max * 100) + "%"; track.appendChild(bd); }
     const bar = el("i", "rf-bar"); bar.style.height = (v == null ? 2 : Math.max(3, v / max * 100)) + "%"; track.appendChild(bar);
     col.appendChild(track);
-    col.appendChild(el("span", "rf-hr", isNow ? "now" : hourShort(h)));
+    col.appendChild(el("span", "rf-hr", isNow ? "Now" : hourShort(h)));
     col.title = `${MC.rides.util.fmtHour(h)}: ${seen != null ? (isNow ? "posted now " : "seen ") + seen + " min" : v == null ? "no estimate" : "about " + p.wait + " min (likely " + p.lo + "–" + p.hi + ")"}`;
     desc.push(col.title);
     chart.appendChild(col);
   });
   chart.setAttribute("role", "img"); chart.setAttribute("aria-label", "Waits by hour. " + desc.join(". "));
   sec.appendChild(chart);
-  sec.appendChild(el("div", "rf-legend", (r.openNow ? "Solid: seen today · " : "") + "Light: predicted · Thin bar: likely range · Green: best time"));
-  sec.appendChild(el("p", "rf-conf conf-" + r.conf.word.toLowerCase(), `Confidence: ${r.conf.word}. ${r.conf.note}.`));
+  const lg = el("div", "rf-legend");
+  if (r.openNow) lg.appendChild(el("span", "lg-seen", "Seen today"));
+  lg.appendChild(el("span", "lg-pred", "Predicted"));
+  lg.appendChild(el("span", "lg-best", "Best time"));
+  lg.appendChild(el("span", "lg-range", "Likely range"));
+  sec.appendChild(lg);
+  const conf = el("p", "rf-conf");
+  conf.appendChild(el("b", "conf-" + r.conf.word.toLowerCase(), `Confidence: ${r.conf.word}.`));
+  conf.appendChild(document.createTextNode(` ${r.conf.note}.`));
+  sec.appendChild(conf);
   sec.appendChild(el("p", "note rf-note", "Posted standby waits, rounded to 5 minutes. Predictions come from this ride’s waits over the last week on days with the same closing time, scaled by the crowd forecast" + (r.phase === "live" ? " and tuned to the waits seen today." : ".")));
   return sec;
 }
+// Short Lightning Lane note for a ride row: "LL 2:35 PM", "LL full", Single Pass price.
+function llShort(r) {
+  if (!open(r)) return "";
+  if (r.ll && r.ll.s === "AVAILABLE") return r.ll.t ? "LL " + parkTime(new Date(r.ll.t)) : "LL available";
+  if (r.ll && r.ll.s === "TEMPORARILY_FULL") return "LL full";
+  if (r.llp && r.llp.s === "AVAILABLE") return "LL" + (r.llp.t ? " " + parkTime(new Date(r.llp.t)) : "") + (r.llp.price ? " · " + r.llp.price : "");
+  if (r.llp && r.llp.s === "TEMPORARILY_FULL") return "LL sold out";
+  return "";
+}
+// The ride sheet: the call (wait now, best time, ride now / wait), the hourly forecast, then photos and the description.
 async function openRide(park, ride, opener){
-  const body=$("sheetBody");body.innerHTML="";$("sheetTitle").textContent=ride.name;
-  $("sheetSub").textContent=`${park.name} · ${ride.status==="DOWN"?downText(ride):statusText(ride.status)}${ride.wait!==null?` · ${ride.wait} min wait`:""}${ride.single!==null&&ride.single!==undefined&&open(ride)?` · single rider ${ride.single} min`:""}`;
-  const ri=rideInfo(ride);
-  if(ri&&(ri.i.length||ri.d)){const top=el("div","ride-top");if(ri.i.length)top.appendChild(photoGallery(ri.i.map(x=>disneyImg(x,800,450)),ride.name));if(ri.d)top.appendChild(el("p","ride-about",ri.d));if(ri.h)top.appendChild(el("span","ride-height","📏 Height: "+ri.h.replace(/(\d)in/,"$1 in").replace(/(\d)cm/,"$1 cm")));body.appendChild(top);}
-  const today=[llText(ride)&&"⚡ "+llText(ride),hoursText(park,ride)].filter(Boolean);
-  if(today.length||ride.status==="DOWN"){const t=el("div","ride-today");today.forEach(x=>t.appendChild(el("div","",x)));if(ride.status==="DOWN")t.appendChild(watchBtn(park,ride));body.appendChild(t);}
-  // (the current and single-rider waits are in the line under the title, so there is no separate stats box)
-  body.appendChild(rideForecast(park,ride));
-  const actions=el("div","acts");const map=actBtn("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(ride.name+" Walt Disney World "+park.name),"Show on the park map",`Where ${ride.name} is, and how far a walk from you`);map.removeAttribute("target");map.addEventListener("click",e=>{e.preventDefault();closeSheet(true);openMap(park,ride.id,opener);});actions.appendChild(map);body.appendChild(actions);
+  const body = $("sheetBody"); body.innerHTML = "";
+  $("sheetTitle").textContent = ride.name;
+  $("sheetSub").textContent = park.name;
+  const now = el("section", "ride-now");
+  now.appendChild(ride.status === "DOWN" ? textPill("Down", "down big") : open(ride) && ride.wait !== null ? waitPill(ride.wait, "big") : textPill(open(ride) ? "Open" : statusText(ride.status), "big"));
+  const facts = el("div", "rn-facts");
+  facts.appendChild(el("div", "rn-main", ride.status === "DOWN" ? downText(ride) : open(ride) ? (ride.wait !== null ? "Posted standby wait" : "Open, no wait posted") : statusText(ride.status) + " right now"));
+  const meta = el("div", "row-meta");
+  const vu = rideVsUsual(park, ride), tr = rideTrend(park, ride);
+  if (vu && Math.abs(vu.delta) >= 5) meta.appendChild(el("span", "vs-usual " + (vu.delta < 0 ? "better" : "worse"), `${vu.delta < 0 ? "−" : "+"}${Math.abs(vu.delta)} min vs usual`));
+  if (tr && tr.dir !== "flat") meta.appendChild(iconText(tr.dir === "up" ? "up" : "dn", tr.dir === "up" ? "Rising" : "Falling", "trend t-" + tr.dir));
+  if (ride.single !== null && ride.single !== undefined && open(ride)) meta.appendChild(iconText("single", `Single rider ${ride.single} min`));
+  const lt = llText(ride); if (lt) meta.appendChild(iconText("bolt", lt, "ll-tag"));
+  const ht = hoursText(park, ride); if (ht) meta.appendChild(iconText("clock", ht));
+  if (meta.children.length) facts.appendChild(meta);
+  now.appendChild(facts);
+  body.appendChild(now);
+  if (ride.status === "DOWN") { const w = el("div", "ride-watch"); w.appendChild(watchBtn(park, ride)); w.appendChild(el("span", "note", "We’ll tell you when it reopens.")); body.appendChild(w); }
+  body.appendChild(rideForecast(park, ride));
+  const ri = rideInfo(ride);
+  if (ri && (ri.i.length || ri.d || ri.h)) {
+    const about = el("section", "ride-about");
+    about.appendChild(el("h3", "", "About this ride"));
+    if (ri.i.length) about.appendChild(photoGallery(ri.i.map(x => disneyImg(x, 800, 450)), ride.name));
+    if (ri.d) about.appendChild(el("p", "ride-desc", ri.d));
+    if (ri.h) about.appendChild(iconText("ruler", "Height requirement " + ri.h.replace(/(\d)in/, "$1 in").replace(/(\d)cm/, "$1 cm"), "ride-height"));
+    body.appendChild(about);
+  }
+  const actions = el("div", "acts");
+  const map = el("button", "act"); map.type = "button";
+  map.appendChild(icon("pin"));
+  const mt = el("span"); mt.appendChild(el("span", "al", "Show on the park map")); mt.appendChild(el("span", "as", "Where it is, and how far a walk from you")); map.appendChild(mt);
+  map.appendChild(icon("chev"));
+  map.addEventListener("click", () => { closeSheet(true); openMap(park, ride.id, opener); });
+  actions.appendChild(map); body.appendChild(actions);
   showSheet(opener);
 }
 
@@ -92,80 +139,83 @@ function parkTimeLabel(iso){
   if(!iso) return "Time not posted";
   const d=new Date(iso); return Number.isNaN(d.getTime())?"Time not posted":parkTime(d);
 }
-// Smooth-scroll to a section of the park page. Off-screen cards are drawn lazily (content-visibility) using an estimated
+// Smooth-scroll to a section of the park page. Off-screen sections are drawn lazily (content-visibility) using an estimated
 // height, so the first trip can stop a little short; once the scroll settles, nudge it exactly into place.
 function jumpToSection(id){
   const t=$(id); if(!t) return;
-  const calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
-  t.scrollIntoView({behavior:calm?"auto":"smooth",block:"start"});
+  t.scrollIntoView({behavior:calmMotion()?"auto":"smooth",block:"start"});
   let done=false;
-  const settle=()=>{ if(done) return; done=true; if(Math.abs(t.getBoundingClientRect().top-84)<160) t.scrollIntoView({block:"start"}); };   // 84 = scroll-margin-top; ignore if the person scrolled elsewhere
+  const settle=()=>{ if(done) return; done=true; if(Math.abs(t.getBoundingClientRect().top-120)<200) t.scrollIntoView({block:"start"}); };
   window.addEventListener("scrollend",settle,{once:true});
   setTimeout(settle,1500);
 }
-function renderParkIdentity(park,d){
-  const host=$("parkHero"); host.innerHTML="";
-  const rides=d.rides||[], waits=rides.filter(r=>open(r)&&r.wait!==null).map(r=>r.wait);
-  const avg=avgWait(rides), openCount=rides.filter(open).length;
-  const hero=el("section",`park-hero ${park.theme}`); hero.dataset.mark=park.icon;
-  const top=el("div","hero-top"),icon=el("div","park-icon",park.icon),titles=el("div");
-  titles.appendChild(el("div","eyebrow","Walt Disney World · Park guide")); titles.appendChild(el("h2","",park.name)); titles.appendChild(el("p","tagline",park.tagline));
-  top.append(icon,titles); hero.appendChild(top); hero.appendChild(el("p","park-history",park.history));
-  const metrics=el("div","hero-metrics");
-  [[avg===null?"–":`${avg}m`,"Average posted wait"],[`${openCount}/${rides.length}`,"Attractions operating"],[waits.length?`${Math.min(...waits)}m`:"–","Shortest posted wait"]].forEach(([v,k])=>{const m=el("div","hero-metric");m.appendChild(el("b","",v));m.appendChild(el("span","",k));metrics.appendChild(m);});
-  hero.appendChild(metrics); host.appendChild(hero);
+// Park page header: the crowd hero, "you're here", today's notes (Lightning Lane, Early Entry, closures) and section chips.
+function renderParkIdentity(park, d) {
+  const host = $("parkHero"); host.innerHTML = "";
+  host.style.setProperty("--pk", `var(--${park.key})`);
+  host.appendChild(crowdCard(park, d));
   const hb = hereBanner(park); if (hb) host.appendChild(hb);
-  host.appendChild(crowdCard(park));
   const tc = todayCard(park); if (tc) host.appendChild(tc);
-  const jumps=el("nav","park-jumps"); jumps.setAttribute("aria-label","Park guide sections");
-  [["🎢","Attractions","park-attractions"],["🎭","Shows & entertainment","park-shows"],["🍽️","Dining & quick service","park-dining"],["🛍️","Shops","park-shops"]].forEach(([ic,label,id])=>{const a=el("a","",`${ic} ${label}`);a.href=`#${id}`;a.addEventListener("click",e=>{e.preventDefault();jumpToSection(id);});jumps.appendChild(a);}); host.appendChild(jumps);
-  // previous / next park buttons (built here directly instead of being bolted on afterwards by a page-wide MutationObserver)
-  const idx=PARKS.indexOf(park), prevP=PARKS[(idx+PARKS.length-1)%PARKS.length], nextP=PARKS[(idx+1)%PARKS.length];
-  const bar=el("div","park-swipe-controls");
-  const prev=el("button","",`← ${prevP.name}`); prev.type="button"; prev.onclick=()=>{location.hash=prevP.slug;};
-  const next=el("button","",`${nextP.name} →`); next.type="button"; next.onclick=()=>{location.hash=nextP.slug;};
-  bar.append(prev,el("span","park-position",`${idx+1} OF ${PARKS.length} PARKS`),next);
-  host.appendChild(bar);
+  const jumps = el("nav", "park-jumps chips scroll"); jumps.setAttribute("aria-label", "Park sections");
+  [["parks", "Rides", "park-attractions"], ["sparkle", "Shows", "park-shows"], ["utensils", "Dining", "park-dining"], ["ticket", "Shops", "park-shops"]].forEach(([ic, label, id]) => {
+    const a = el("a", "chip"); a.href = `#${id}`; a.appendChild(icon(ic)); a.appendChild(document.createTextNode(label));
+    a.addEventListener("click", e => { e.preventDefault(); jumpToSection(id); });
+    jumps.appendChild(a);
+  });
+  const m = el("button", "chip"); m.type = "button"; m.appendChild(icon("map")); m.appendChild(document.createTextNode("Map"));
+  m.addEventListener("click", () => openMap(park, null, m));
+  jumps.appendChild(m);
+  host.appendChild(jumps);
+  const head = el("section", "park-section rides-head"); head.id = "park-attractions";
+  const sh = secHead("Rides & waits"), sum = el("span", "sec-act summary"); sum.id = "summary"; sh.appendChild(sum);
+  head.appendChild(sh);
+  host.appendChild(head);
 }
-function renderParkExtras(park,d){
-  const out=$("parkExtras"), dir=directory[park.id]||{}, dirLoading=!directory[park.id]&&!!dirBusy[park.id];
-  const addSection=(id,icon,title,sub,items,empty)=>{
-    const sec=el("section","park-section");sec.id=id;const head=el("div","park-section-head");head.appendChild(el("h3","",`${icon} ${title}`));head.appendChild(el("span","",sub));sec.appendChild(head);
-    if(!items.length)sec.appendChild(el("div","park-empty",empty));
-    else{const grid=el("div","park-feature-grid");items.forEach(item=>{const card=item.mdx?restLink("park-feature",park,item.rest||item.name):el("article","park-feature"),ic=item.img?Object.assign(el("img","pf-thumb"),{src:item.img,alt:"",loading:"lazy",decoding:"async",referrerPolicy:"no-referrer",onerror(){this.replaceWith(el("div","pf-icon",item.icon||icon));}}):el("div","pf-icon",item.icon||icon),info=el("div");info.appendChild(el("strong","",item.name));info.appendChild(el("small","",item.detail||"Park location · Check operating details in the official app"));if(item.desc)info.appendChild(el("small","pf-desc",item.desc));card.append(ic,info);grid.appendChild(card);});sec.appendChild(grid);}
+function renderParkExtras(park, d) {
+  const out = $("parkExtras"), dir = directory[park.id] || {}, dirLoading = !directory[park.id] && !!dirBusy[park.id];
+  const addSection = (id, title, sub, items, empty, collapse) => {
+    const sec = el("section", "park-section"); sec.id = id;
+    sec.appendChild(secHead(title, null, null, sub));
+    if (!items.length) { sec.appendChild(el("div", "empty", empty)); out.appendChild(sec); return; }
+    const mk = list => { const ul = el("ul", "list"); list.forEach(item => {
+      const li = el("li"), row = item.rest ? restLink("row", park, item.rest) : el("div", "row");
+      if (item.img) {
+        const im = el("img", "row-thumb"); im.src = item.img; im.alt = ""; im.loading = "lazy"; im.decoding = "async"; im.referrerPolicy = "no-referrer";
+        im.onerror = () => { const s = el("span", "row-ico"); s.appendChild(icon(item.icon)); im.replaceWith(s); };
+        row.appendChild(im);
+      } else { const ic = el("span", "row-ico"); ic.appendChild(icon(item.icon)); row.appendChild(ic); }
+      row.appendChild(rowBody(item.name, [item.detail]));
+      if (item.rest) row.appendChild(rowChev()); else row.appendChild(el("span"));
+      li.appendChild(row); ul.appendChild(li);
+    }); return ul; };
+    if (collapse && items.length > 6) {
+      sec.appendChild(mk(items.slice(0, 5)));
+      const det = el("details", "more-list"), sum = el("summary", "", `Show ${items.length - 5} more`);
+      det.append(sum, mk(items.slice(5))); sec.appendChild(det);
+    } else sec.appendChild(mk(items));
     out.appendChild(sec);
   };
-  // icon from the same classifier as the Shows page (the old name test missed "Happily Ever After", "Luminous", etc.)
-  const shows=(d.shows||[]).map(s=>{const ri=rideInfo(s);return{name:s.name,icon:s.kind==="fire"?"🎆":s.kind==="parade"?"🎉":"🎭",detail:s.times.map(parkTimeLabel).join(" · "),img:ri&&ri.i.length?disneyImg(ri.i[0],160,120):"",desc:ri&&ri.d||""};});
-  addSection("park-shows","🎭","Shows & entertainment","Live schedule",shows,"No showtimes are currently posted for this park. Check again closer to showtime.");
-  const liveDining=d.dining||[], directoryDining=dir.dining||[];
-  const diningById=new Map(liveDining.map(r=>[r.id,r]));
-  const diningNames=new Map();
-  [...directoryDining,...liveDining].forEach(r=>{const live=diningById.get(r.id)||r;diningNames.set(r.id||norm(r.name),live);});
-  const dining=Array.from(diningNames.values()).map(r=>{const waits=Object.values(r.avail||{});return {name:r.name,rest:r,icon:"🍴",mdx:true,detail:waits.length?`Walk-up availability: ${Math.min(...waits)} min`:(r.status==="OPERATING"?"Open/listed dining location · No walk-up wait posted":"Dining location · Check service and hours")};});
-  addSection("park-dining","🍽️","Dining & quick service","Restaurants, snacks and counter service",dining,"Dining listings are not available right now. Refresh to try again.");
-  const shops=(dir.shops||[]).map(x=>({name:x.name,icon:"🛍️",detail:"Retail location · Availability and hours may vary"}));
-  addSection("park-shops","🛍️","Shops & merchandise","Retail locations",shops,dirLoading?"Loading the park directory…":"The park directory did not return shop listings. This section will populate when retail entities are available from the park directory.");
+  const shows = (d.shows || []).map(s => { const ri = rideInfo(s); return { name: s.name, icon: "sparkle", detail: s.times.map(parkTimeLabel).join(" · "), img: ri && ri.i.length ? disneyImg(ri.i[0], 160, 160) : "" }; });
+  addSection("park-shows", "Shows", "Today’s posted showtimes", shows, "No showtimes are posted for this park right now.");
+  const liveDining = d.dining || [], directoryDining = dir.dining || [];
+  const diningById = new Map(liveDining.map(r => [r.id, r]));
+  const diningNames = new Map();
+  [...directoryDining, ...liveDining].forEach(r => { const live = diningById.get(r.id) || r; diningNames.set(r.id || norm(r.name), live); });
+  const dining = Array.from(diningNames.values()).map(r => { const waits = Object.values(r.avail || {}); return { name: r.name, rest: r, icon: "utensils", detail: waits.length ? `Walk-up from ${Math.min(...waits)} min` : r.status === "OPERATING" ? "Open · no walk-up wait posted" : "Hours and menu inside" }; });
+  addSection("park-dining", "Dining", "Restaurants and quick service", dining, "Dining listings aren’t available right now. Refresh to try again.", true);
+  const shops = (dir.shops || []).map(x => ({ name: x.name, icon: "ticket", detail: "Shop" }));
+  addSection("park-shops", "Shops", "", shops, dirLoading ? "Loading the park directory…" : "The park directory didn’t list any shops right now.", true);
 }
 
-let detailParkId = null;
-function fillSummary(rides) {
-  const waits = rides.filter(r => open(r) && r.wait !== null).map(r => r.wait), avg = avgWait(rides);
-  $("summary").innerHTML = "";
-  [`${rides.filter(open).length} of ${rides.length} open`,
-   avg !== null ? `Average wait ${avg} min` : "",
-   waits.length ? `Longest ${Math.max(...waits)} min` : ""].filter(Boolean)
-    .forEach(t => $("summary").appendChild(el("span", "", t)));
-}
-// After a refresh, update the live parts of the page you're on instead of rebuilding it, so "Analyze today's waits"
-// results, the photo you're looking at and the menu tab you picked stay put. Anything else gets a normal redraw.
+// After a refresh, update the live parts of the page you're on instead of rebuilding it, so the photo you're looking at
+// and the menu tab you picked stay put. Anything else gets a normal redraw.
 function refreshLivePage() {
   const park = currentPark();
   if (park) {
     const d = data[park.id], host = $("rideItems");
-    if (d && !d.err && host && host.dataset.park === park.id && document.querySelector("#out .intel-panel")) {
-      stamp(); renderTabs(park);
-      renderParkIdentity(park, d); fillSummary(d.rides); renderRideList(park); fillParkExtras(park);
+    if (d && !d.err && host && host.dataset.park === park.id && $("parkExtras")) {
+      stamp(); renderChrome(park);
+      renderParkIdentity(park, d); renderRideList(park); fillParkExtras(park);
       return;
     }
   } else if (isRest() && $("rpWait")) {
@@ -174,76 +224,19 @@ function refreshLivePage() {
   }
   render();
 }
+let detailParkId = null;
 function renderDetail(park) {
   if (detailParkId !== park.id) { $("q").value = ""; detailParkId = park.id; }   // a search for one park's ride doesn't carry to the next
   const d = data[park.id];
   const out = $("out");
   out.innerHTML = "";
   $("parkHero").innerHTML = "";   // otherwise the previous park's banner stayed on screen above a loading or error message
-  if (!d) { out.appendChild(el("div", "msg", "Loading…")); $("summary").textContent = ""; return; }
-  if (d.err && !d.rides.length) { out.appendChild(el("div", "msg err", d.err)); $("summary").textContent = ""; return; }
-  renderParkIdentity(park,d);
-  if (d.err) out.appendChild(el("div", "stale", `Showing the last waits that loaded${fetchedAt ? " (" + clock(fetchedAt) + ")" : ""}. ${d.err}`));
-
-  const rides = d.rides;
-  const waits = rides.filter(r => open(r) && r.wait !== null).map(r => r.wait);
-  const avg = avgWait(rides);
-  fillSummary(rides);
-
-  const parkMap = el("a", "rmap", `🗺️ Open the ${park.name} map`);
-  parkMap.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Walt Disney World " + park.name + " attractions");
-  parkMap.addEventListener("click", e => { e.preventDefault(); openMap(park, null, parkMap); });
-  out.appendChild(parkMap);
-
-  // Current conditions are immediate; historical comparisons load only when requested.
-  const intel=el("section","intel-panel");
-  const intelHead=el("div","intel-top"), intelTitle=el("div");
-  intelTitle.appendChild(el("h3","","Wait-time intelligence"));
-  intelTitle.appendChild(el("p","","Compare live waits with typical daily wait patterns."));
-  intelHead.appendChild(intelTitle);
-  const analyze=el("button","intel-btn","Analyze today's waits"); analyze.type="button";
-  intelHead.appendChild(analyze); intel.appendChild(intelHead);
-  const liveStats=el("div","intel-stats");
-  const shortest=waits.length?Math.min(...waits):null;
-  // (the banner above already shows the average, shortest wait and rides open, so they aren't repeated here)
-  const intelResults=el("div","intel-results");intel.appendChild(intelResults);
-  intel.appendChild(el("p","intel-note","Historical comparison uses daily standby averages and medians from the previous seven completed park days. It is a guide, not a forecast; posted waits can change quickly."));
-  analyze.addEventListener("click",async()=>{
-    analyze.disabled=true;analyze.textContent="Analyzing…";intelResults.innerHTML="";
-    intelResults.appendChild(el("p","chart-loading","Comparing current waits with daily summaries from recent completed park days…"));
-    try{
-      const from=localDateOffset(-7),to=localDateOffset(-1);
-      const dailyEntities=await loadParkDailyHistory(park,from,to);
-      const limit=await historyEarliest(), shownFrom=from<limit?limit:from;   // the range actually used, after the window is applied
-      const comparisons=[];
-      const byId=new Map(),byName=new Map();    // look rides up directly instead of scanning every entity for every ride
-      dailyEntities.forEach(ent=>{byId.set(ent.id,ent);const n=norm(ent.name);if(!byName.has(n))byName.set(n,ent);});
-      rides.filter(r=>open(r)&&r.wait!==null).forEach(ride=>{
-        const match=(ride.id&&byId.get(ride.id))||byName.get(norm(ride.name));
-        const days=(match&&Array.isArray(match.days)?match.days:[]).filter(day=>day&&day.standby&&typeof day.standby.mean==="number"&&day.operatingMinutes>0);
-        if(days.length>=2){
-          const typical=days.reduce((sum,day)=>sum+day.standby.mean,0)/days.length;
-          const median=days.reduce((sum,day)=>sum+day.standby.p50,0)/days.length;
-          comparisons.push({...ride,typical:Math.round(typical),median:Math.round(median),count:days.length,delta:Math.round(ride.wait-typical)});
-        }
-      });
-      intelResults.innerHTML="";
-      if(!comparisons.length){intelResults.appendChild(el("p","note","There aren't enough daily historical summaries to make a useful comparison. Try again later or check an individual attraction's hourly chart."));}
-      else{
-        const below=comparisons.filter(x=>x.delta<=-5).sort((a,b)=>a.delta-b.delta).slice(0,3);
-        const above=comparisons.filter(x=>x.delta>=10).sort((a,b)=>b.delta-a.delta).slice(0,3);
-        const addGroup=(label,items,good)=>{if(!items.length)return;intelResults.appendChild(el("h4","",label));items.forEach(x=>{const row=el("div","intel-row"),left=el("div");left.appendChild(el("strong","",x.name));left.appendChild(el("small","",`Now ${x.wait} min · typical daily average ${x.typical} min · daily median ${x.median} min · ${x.count} days`));row.appendChild(left);row.appendChild(el("span",good?"intel-good":"intel-warn",`${x.delta>0?"+":""}${x.delta} min`));intelResults.appendChild(row);});};
-        addGroup("Better-than-usual waits",below,true);addGroup("Longer-than-usual waits",above,false);
-        if(!below.length&&!above.length)intelResults.appendChild(el("p","note","Most rides with enough daily history are close to their typical daily average."));
-        intelResults.appendChild(el("p","intel-note",`Compared ${comparisons.length} attractions using available daily summaries from ${shownFrom} through ${to}${shownFrom>from?` (ThemeParks.wiki shares history only back to ${shownFrom} without a higher-tier API key)`:""}. Days without recorded data are excluded; at least two days are required per attraction.`));
-      }
-    }catch(err){intelResults.innerHTML="";intelResults.appendChild(el("p","note",err.message||"Could not load historical wait data."));}
-    finally{analyze.disabled=false;analyze.textContent="Analyze again";}
-  });
-  out.appendChild(intel);
-  const attractionHead=el("section","park-section"); attractionHead.id="park-attractions"; const ah=el("div","park-section-head"); ah.appendChild(el("h3","",`${park.icon} Attractions & wait times`)); ah.appendChild(el("span","", "Live posted waits")); attractionHead.appendChild(ah); out.appendChild(attractionHead);
-  // Two stable containers. Searching or sorting rewrites only the ride list; the hero, the Analyze results and the
-  // shows/dining/shops sections stay put (before, every keystroke rebuilt ~3,500 nodes and wiped the Analyze results).
+  if (!d) { out.appendChild(msgBox("Loading live waits…", "loading")); return; }
+  if (d.err && !d.rides.length) { out.appendChild(msgBox(d.err, "err")); return; }
+  renderParkIdentity(park, d);
+  if (d.err) out.appendChild(staleBox(`Showing the last waits that loaded${fetchedAt ? " (" + clock(fetchedAt) + ")" : ""}. ${d.err}`));
+  // Two stable containers. Searching or sorting rewrites only the ride list; the header and the shows/dining/shops
+  // sections stay put.
   const listHost = el("div"); listHost.id = "rideItems"; listHost.dataset.park = park.id; out.appendChild(listHost);
   const extrasHost = el("div"); extrasHost.id = "parkExtras"; extrasHost.dataset.park = park.id; out.appendChild(extrasHost);
   renderRideList(park);
@@ -264,7 +257,7 @@ const disneyImg = (path, w, h) => `https://cdn1.parksmedia.wdprapps.disney.com/r
 function photoGallery(urls, name) {
   const hero = el("div", "rp-hero"), gal = el("div", "rp-gal");
   gal.setAttribute("role", "group"); gal.setAttribute("aria-label", `Photos of ${name}`);
-  urls.forEach((u, i) => { const im = el("img"); im.src = u; im.alt = `${name}, photo ${i + 1} of ${urls.length}`; im.loading = i ? "lazy" : "eager"; im.referrerPolicy = "no-referrer"; im.onerror = () => im.remove(); gal.appendChild(im); });
+  urls.forEach((u, i) => { const im = el("img"); im.src = u; im.alt = `${name}, photo ${i + 1} of ${urls.length}`; im.loading = i ? "lazy" : "eager"; im.decoding = "async"; im.referrerPolicy = "no-referrer"; im.onerror = () => im.remove(); gal.appendChild(im); });
   hero.appendChild(gal);
   if (urls.length > 1) {
     const dots = el("div", "rp-dots"); urls.forEach((_, i) => dots.appendChild(el("i", i ? "" : "on")));
@@ -289,43 +282,39 @@ function renderRideList(park) {
     if (aw !== bw) return sort === "shortest" ? aw - bw : bw - aw;
     return a.name.localeCompare(b.name);
   });
+  const openN = rides.filter(open).length, avg = avgWait(rides);
+  if ($("summary")) $("summary").textContent = rides.length ? `${openN} of ${rides.length} open${avg !== null ? ` · avg ${avg} min` : ""}` : "";
   if (!list.length) {
-    host.appendChild(el("div", "msg", rides.length ? "No rides match. Clear the search or show closed rides."
+    host.appendChild(el("div", "empty", rides.length ? "No rides match. Clear the search or show closed rides."
       : "No live data for this park right now. Try again in a few minutes."));
     return;
   }
-  const ul = el("ul");
+  const ul = el("ul", "list rides");
   list.forEach(r => {
-    const li = el("li", "tap"), btn = el("button", "rowbtn");
-    btn.type = "button"; btn.setAttribute("aria-label", `${r.name}: ${!open(r) ? statusText(r.status) : r.wait === null ? "open, no wait posted" : r.wait + " minute wait"}. Photos, details and waits by hour`);
+    const li = el("li", "ride" + (open(r) ? "" : " is-off")), btn = el("button", "row");
+    btn.type = "button";
+    btn.setAttribute("aria-label", `${r.name}: ${!open(r) ? (r.status === "DOWN" ? downText(r) : statusText(r.status)) : r.wait === null ? "open, no wait posted" : r.wait + " minute wait"}. Waits by hour and details`);
     btn.addEventListener("click", () => openRide(park, r, btn));
     btn.appendChild(badge(r));
-    const info = el("div", "info"), ri = rideInfo(r);
-    info.appendChild(el("div", "name", r.name));
-    if (ri && ri.d) info.appendChild(el("div", "ride-desc", ri.d));
     const bits = [];
-    if (open(r) && r.wait === null) bits.push("Open, no wait posted");
-    if (r.single !== null && open(r)) bits.push(`Single rider ${r.single} min`);
-    const dt = downText(r), ht = hoursText(park, r), lt = llText(r);
-    if (dt) bits.unshift(dt);
-    if (ht) bits.push(ht);
-    if (bits.length) info.appendChild(el("div", "meta", bits.join(" · ")));
-    if (lt) info.appendChild(el("div", "meta ll-line", "⚡ " + lt));
+    if (r.status === "DOWN") { const s = downSince(r); bits.push(s ? `Down since ${parkTime(new Date(s))}` : "Temporarily down"); }
+    else if (open(r) && r.wait === null) bits.push("No wait posted");
     const vu = rideVsUsual(park, r), tr = rideTrend(park, r);
-    if ((vu && Math.abs(vu.delta) >= 5) || (tr && tr.dir !== "flat")) {
-      const line = el("div", "meta ride-signal");
-      if (vu && Math.abs(vu.delta) >= 5) line.appendChild(el("span", "vs-usual " + (vu.delta < 0 ? "better" : "worse"), `${vu.delta < 0 ? "−" : "+"}${Math.abs(vu.delta)} vs usual`));
-      if (tr && tr.dir !== "flat") line.appendChild(el("span", "trend t-" + tr.dir, tr.dir === "up" ? "↑ rising" : "↓ falling"));
-      info.appendChild(line);
-    }
-    btn.appendChild(info);
+    if (vu && Math.abs(vu.delta) >= 5) bits.push(el("span", "vs-usual " + (vu.delta < 0 ? "better" : "worse"), `${vu.delta < 0 ? "−" : "+"}${Math.abs(vu.delta)} vs usual`));
+    if (tr && tr.dir !== "flat") { const t = el("span", "trend t-" + tr.dir); t.appendChild(icon(tr.dir === "up" ? "up" : "dn")); t.setAttribute("aria-label", tr.dir === "up" ? "rising" : "falling"); bits.push(t); }
+    const ls = llShort(r); if (ls) bits.push(iconText("bolt", ls, "ll-tag"));
+    if (r.single !== null && r.single !== undefined && open(r)) bits.push(iconText("single", r.single + " min"));
+    const ht = hoursText(park, r); if (ht) bits.push(ht);
+    btn.appendChild(rowBody(r.name, bits));
+    const trail = el("span", "row-trail"), ri = rideInfo(r);
     if (ri && ri.i.length) {
-      const im = el("img", "ride-thumb"); im.src = disneyImg(ri.i[0], 160, 120); im.alt = ""; im.width = 64; im.height = 48;
+      const im = el("img", "row-thumb"); im.src = disneyImg(ri.i[0], 120, 120); im.alt = ""; im.width = 44; im.height = 44;
       im.loading = "lazy"; im.decoding = "async"; im.referrerPolicy = "no-referrer"; im.onerror = () => im.remove();
-      btn.appendChild(im);
+      trail.appendChild(im);
     }
+    btn.appendChild(trail);
     li.appendChild(btn);
-    if (r.status === "DOWN") li.appendChild(watchBtn(park, r));
+    if (r.status === "DOWN") li.appendChild(watchBtn(park, r, "watch-btn icon-only row-act"));
     ul.appendChild(li);
   });
   host.appendChild(ul);
@@ -338,28 +327,19 @@ function fillParkExtras(park) {
   renderParkExtras(park, data[park.id]);
 }
 
-function pageName() {
-  const park = currentPark();
-  return park ? park.name : isRest() ? "Restaurant" : isDining() ? "Restaurants" : isShows() ? "Parades, shows & fireworks" : isPlanner() ? "Trip planner"
-    : isGo() ? "Should I go?" : isCalendar() ? "Crowd calendar" : "All parks";
-}
-function stamp() {
-  // While a refresh is running say so, even when earlier (saved) data is on screen.
-  $("updated").textContent = loading ? (fetchedAt ? `${pageName()} · updating (last ${clock(fetchedAt)})…` : "Updating…")
-    : fetchedAt ? `${pageName()} · updated ${clock(fetchedAt)}` : "Not updated";
-}
 function render() {
   leaveRetiredRoute();
   const park = currentPark(), dining = isDining(), shows = isShows(), rest = isRest();
-  const planner = isPlanner(), go = isGo(), calendar = isCalendar();
-  const localPage = planner || rest || go || calendar;
-  renderTabs(park);
+  const planner = isPlanner(), go = isGo(), calendar = isCalendar(), more = isMore(), about = isAbout();
+  const glance = isGlance();
+  renderChrome(park);
   $("detail").hidden = !park;
   $("dining").hidden = !dining;
   $("shows").hidden = !shows;
-  $("wx").hidden = !!park || dining || shows || localPage;
-  $("hours").hidden = !!park || dining || shows || localPage;
-  $("bestPark").hidden = $("hours").hidden;
+  $("wx").hidden = !glance;
+  $("hours").hidden = !glance;
+  $("bestPark").hidden = !glance;
+  document.body.dataset.route = routeKey();
   stamp();
   if (park) renderDetail(park);
   else if (rest) renderRestPage();
@@ -368,6 +348,7 @@ function render() {
   else if (planner) renderPlanner();
   else if (go) renderGo();
   else if (calendar) renderCalendar();
-  else { renderHours(); renderWeather(); renderGlance(); }
+  else if (more) renderMore();
+  else if (about) renderAbout();
+  else { renderWeather(); renderGlance(); }
 }
-
