@@ -18,7 +18,7 @@ const isAbout = () => location.hash === "#about";
 const isPlanner = () => location.hash === "#planner";
 const isGo = () => location.hash === "#go";
 // Pages that were removed (Challenges, Collections, Community, Food passport). An old bookmark or history entry to one
-// lands on At a glance, and the address is swapped for #glance so Back/Refresh don't keep pointing at a dead page.
+// lands on Today, and the address is swapped for #glance so Back/Refresh don't keep pointing at a dead page.
 const RETIRED_ROUTES = ["quests", "collections", "community", "food"];
 function leaveRetiredRoute() {
   if (!RETIRED_ROUTES.includes(location.hash.slice(1))) return;
