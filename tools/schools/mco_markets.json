@@ -1,0 +1,1181 @@
+{
+"source": "GOAA Orlando International - Top Domestic O&D Markets, 12 months ended March 2026",
+"markets": [
+{
+"rank": 1,
+"iata": "EWR",
+"market": "Newark",
+"state": "NJ",
+"miles": 939,
+"daily": 2355
+},
+{
+"rank": 2,
+"iata": "LGA",
+"market": "New York/LaGuardia",
+"state": "NY",
+"miles": 951,
+"daily": 2117
+},
+{
+"rank": 3,
+"iata": "PHL",
+"market": "Philadelphia",
+"state": "PA",
+"miles": 862,
+"daily": 2101
+},
+{
+"rank": 4,
+"iata": "ORD",
+"market": "Chicago/O'Hare",
+"state": "IL",
+"miles": 1006,
+"daily": 1988
+},
+{
+"rank": 5,
+"iata": "SJU",
+"market": "San Juan",
+"state": "PR",
+"miles": 1189,
+"daily": 1976
+},
+{
+"rank": 6,
+"iata": "BOS",
+"market": "Boston",
+"state": "MA",
+"miles": 1122,
+"daily": 1708
+},
+{
+"rank": 7,
+"iata": "DTW",
+"market": "Detroit",
+"state": "MI",
+"miles": 958,
+"daily": 1638
+},
+{
+"rank": 8,
+"iata": "ATL",
+"market": "Atlanta",
+"state": "GA",
+"miles": 404,
+"daily": 1553
+},
+{
+"rank": 9,
+"iata": "JFK",
+"market": "New York/Kennedy",
+"state": "NY",
+"miles": 945,
+"daily": 1496
+},
+{
+"rank": 10,
+"iata": "DFW",
+"market": "Dallas/Ft. Worth",
+"state": "TX",
+"miles": 984,
+"daily": 1354
+},
+{
+"rank": 11,
+"iata": "BWI",
+"market": "Baltimore",
+"state": "MD",
+"miles": 788,
+"daily": 1345
+},
+{
+"rank": 12,
+"iata": "DCA",
+"market": "Washington/National",
+"state": "VA",
+"miles": 760,
+"daily": 1336
+},
+{
+"rank": 13,
+"iata": "DEN",
+"market": "Denver",
+"state": "CO",
+"miles": 1545,
+"daily": 1322
+},
+{
+"rank": 14,
+"iata": "LAX",
+"market": "Los Angeles",
+"state": "CA",
+"miles": 2215,
+"daily": 1295
+},
+{
+"rank": 15,
+"iata": "MSP",
+"market": "Minneapolis/St. Paul",
+"state": "MN",
+"miles": 1311,
+"daily": 1165
+},
+{
+"rank": 16,
+"iata": "IAH",
+"market": "Houston/Intercontinental",
+"state": "TX",
+"miles": 853,
+"daily": 1020
+},
+{
+"rank": 17,
+"iata": "BNA",
+"market": "Nashville",
+"state": "TN",
+"miles": 617,
+"daily": 940
+},
+{
+"rank": 18,
+"iata": "RDU",
+"market": "Raleigh/Durham",
+"state": "NC",
+"miles": 535,
+"daily": 892
+},
+{
+"rank": 19,
+"iata": "MDW",
+"market": "Chicago/Midway",
+"state": "IL",
+"miles": 991,
+"daily": 834
+},
+{
+"rank": 20,
+"iata": "CLE",
+"market": "Cleveland",
+"state": "OH",
+"miles": 896,
+"daily": 826
+},
+{
+"rank": 21,
+"iata": "IND",
+"market": "Indianapolis",
+"state": "IN",
+"miles": 830,
+"daily": 822
+},
+{
+"rank": 22,
+"iata": "CLT",
+"market": "Charlotte",
+"state": "NC",
+"miles": 469,
+"daily": 818
+},
+{
+"rank": 23,
+"iata": "BDL",
+"market": "Hartford",
+"state": "CT",
+"miles": 1051,
+"daily": 800
+},
+{
+"rank": 24,
+"iata": "PIT",
+"market": "Pittsburgh",
+"state": "PA",
+"miles": 835,
+"daily": 786
+},
+{
+"rank": 25,
+"iata": "LAS",
+"market": "Las Vegas",
+"state": "NV",
+"miles": 2037,
+"daily": 784
+},
+{
+"rank": 26,
+"iata": "CVG",
+"market": "Cincinnati",
+"state": "OH",
+"miles": 758,
+"daily": 732
+},
+{
+"rank": 27,
+"iata": "STL",
+"market": "St. Louis",
+"state": "MO",
+"miles": 882,
+"daily": 722
+},
+{
+"rank": 28,
+"iata": "PVD",
+"market": "Providence",
+"state": "RI",
+"miles": 1073,
+"daily": 715
+},
+{
+"rank": 29,
+"iata": "CMH",
+"market": "Columbus",
+"state": "OH",
+"miles": 803,
+"daily": 715
+},
+{
+"rank": 30,
+"iata": "PHX",
+"market": "Phoenix",
+"state": "AZ",
+"miles": 1846,
+"daily": 710
+},
+{
+"rank": 31,
+"iata": "BUF",
+"market": "Buffalo",
+"state": "NY",
+"miles": 1012,
+"daily": 699
+},
+{
+"rank": 32,
+"iata": "AUS",
+"market": "Austin",
+"state": "TX",
+"miles": 993,
+"daily": 678
+},
+{
+"rank": 33,
+"iata": "SEA",
+"market": "Seattle",
+"state": "WA",
+"miles": 2552,
+"daily": 671
+},
+{
+"rank": 34,
+"iata": "MSY",
+"market": "New Orleans",
+"state": "LA",
+"miles": 550,
+"daily": 645
+},
+{
+"rank": 35,
+"iata": "IAD",
+"market": "Washington/Dulles",
+"state": "VA",
+"miles": 759,
+"daily": 643
+},
+{
+"rank": 36,
+"iata": "SLC",
+"market": "Salt Lake City",
+"state": "UT",
+"miles": 1929,
+"daily": 616
+},
+{
+"rank": 37,
+"iata": "SFO",
+"market": "San Francisco",
+"state": "CA",
+"miles": 2443,
+"daily": 602
+},
+{
+"rank": 38,
+"iata": "DAL",
+"market": "Dallas/Love Field",
+"state": "TX",
+"miles": 972,
+"daily": 583
+},
+{
+"rank": 39,
+"iata": "MCI",
+"market": "Kansas City",
+"state": "MO",
+"miles": 1073,
+"daily": 562
+},
+{
+"rank": 40,
+"iata": "ISP",
+"market": "Long Island/Islip",
+"state": "NY",
+"miles": 972,
+"daily": 556
+},
+{
+"rank": 41,
+"iata": "MKE",
+"market": "Milwaukee",
+"state": "WI",
+"miles": 1067,
+"daily": 520
+},
+{
+"rank": 42,
+"iata": "RIC",
+"market": "Richmond",
+"state": "VA",
+"miles": 668,
+"daily": 467
+},
+{
+"rank": 43,
+"iata": "HOU",
+"market": "Houston/Hobby",
+"state": "TX",
+"miles": 848,
+"daily": 454
+},
+{
+"rank": 44,
+"iata": "ALB",
+"market": "Albany",
+"state": "NY",
+"miles": 1074,
+"daily": 428
+},
+{
+"rank": 45,
+"iata": "SAN",
+"market": "San Diego",
+"state": "CA",
+"miles": 2146,
+"daily": 427
+},
+{
+"rank": 46,
+"iata": "SAT",
+"market": "San Antonio",
+"state": "TX",
+"miles": 1040,
+"daily": 417
+},
+{
+"rank": 47,
+"iata": "HPN",
+"market": "Westchester County",
+"state": "NY",
+"miles": 973,
+"daily": 414
+},
+{
+"rank": 48,
+"iata": "BQN",
+"market": "Aguadilla",
+"state": "PR",
+"miles": 1129,
+"daily": 362
+},
+{
+"rank": 49,
+"iata": "MHT",
+"market": "Manchester",
+"state": "NH",
+"miles": 1143,
+"daily": 357
+},
+{
+"rank": 50,
+"iata": "ORF",
+"market": "Norfolk",
+"state": "VA",
+"miles": 656,
+"daily": 323
+},
+{
+"rank": 51,
+"iata": "MEM",
+"market": "Memphis",
+"state": "TN",
+"miles": 684,
+"daily": 318
+},
+{
+"rank": 52,
+"iata": "SYR",
+"market": "Syracuse",
+"state": "NY",
+"miles": 1055,
+"daily": 317
+},
+{
+"rank": 53,
+"iata": "SDF",
+"market": "Louisville",
+"state": "KY",
+"miles": 720,
+"daily": 305
+},
+{
+"rank": 54,
+"iata": "PDX",
+"market": "Portland",
+"state": "OR",
+"miles": 2532,
+"daily": 304
+},
+{
+"rank": 55,
+"iata": "ACY",
+"market": "Atlantic City",
+"state": "NJ",
+"miles": 853,
+"daily": 268
+},
+{
+"rank": 56,
+"iata": "HVN",
+"market": "New Haven",
+"state": "CT",
+"miles": 1006,
+"daily": 266
+},
+{
+"rank": 57,
+"iata": "SMF",
+"market": "Sacramento",
+"state": "CA",
+"miles": 2405,
+"daily": 265
+},
+{
+"rank": 58,
+"iata": "ROC",
+"market": "Rochester",
+"state": "NY",
+"miles": 1034,
+"daily": 257
+},
+{
+"rank": 59,
+"iata": "BHM",
+"market": "Birmingham",
+"state": "AL",
+"miles": 479,
+"daily": 229
+},
+{
+"rank": 60,
+"iata": "TTN",
+"market": "Trenton",
+"state": "NJ",
+"miles": 897,
+"daily": 224
+},
+{
+"rank": 61,
+"iata": "GRR",
+"market": "Grand Rapids",
+"state": "MI",
+"miles": 1026,
+"daily": 223
+},
+{
+"rank": 62,
+"iata": "PSE",
+"market": "Ponce",
+"state": "PR",
+"miles": 1179,
+"daily": 221
+},
+{
+"rank": 63,
+"iata": "OMA",
+"market": "Omaha",
+"state": "NE",
+"miles": 1211,
+"daily": 219
+},
+{
+"rank": 64,
+"iata": "OKC",
+"market": "Oklahoma City",
+"state": "OK",
+"miles": 1068,
+"daily": 190
+},
+{
+"rank": 65,
+"iata": "PWM",
+"market": "Portland",
+"state": "ME",
+"miles": 1215,
+"daily": 183
+},
+{
+"rank": 66,
+"iata": "MIA",
+"market": "Miami",
+"state": "FL",
+"miles": 192,
+"daily": 179
+},
+{
+"rank": 67,
+"iata": "TUL",
+"market": "Tulsa",
+"state": "OK",
+"miles": 1005,
+"daily": 142
+},
+{
+"rank": 69,
+"iata": "ELP",
+"market": "El Paso",
+"state": "TX",
+"miles": 1514,
+"daily": 124
+},
+{
+"rank": 70,
+"iata": "ORH",
+"market": "Worcester",
+"state": "MA",
+"miles": 1092,
+"daily": 124
+},
+{
+"rank": 71,
+"iata": "ABQ",
+"market": "Albuquerque",
+"state": "NM",
+"miles": 1551,
+"daily": 122
+},
+{
+"rank": 72,
+"iata": "HSV",
+"market": "Huntsville/Decatur",
+"state": "AL",
+"miles": 536,
+"daily": 121
+},
+{
+"rank": 73,
+"iata": "PNS",
+"market": "Pensacola",
+"state": "FL",
+"miles": 381,
+"daily": 117
+},
+{
+"rank": 74,
+"iata": "CAK",
+"market": "Akron/Canton",
+"state": "OH",
+"miles": 863,
+"daily": 117
+},
+{
+"rank": 75,
+"iata": "HNL",
+"market": "Honolulu",
+"state": "HI",
+"miles": 4751,
+"daily": 114
+},
+{
+"rank": 76,
+"iata": "BOI",
+"market": "Boise",
+"state": "ID",
+"miles": 2193,
+"daily": 105
+},
+{
+"rank": 77,
+"iata": "TYS",
+"market": "Knoxville",
+"state": "TN",
+"miles": 533,
+"daily": 103
+},
+{
+"rank": 78,
+"iata": "MYR",
+"market": "Myrtle Beach",
+"state": "SC",
+"miles": 389,
+"daily": 103
+},
+{
+"rank": 79,
+"iata": "LBE",
+"market": "Latrobe",
+"state": "PA",
+"miles": 824,
+"daily": 102
+},
+{
+"rank": 80,
+"iata": "MSN",
+"market": "Madison",
+"state": "WI",
+"miles": 1110,
+"daily": 101
+},
+{
+"rank": 81,
+"iata": "ILM",
+"market": "Wilmington",
+"state": "NC",
+"miles": 451,
+"daily": 101
+},
+{
+"rank": 82,
+"iata": "ONT",
+"market": "Ontario",
+"state": "CA",
+"miles": 2168,
+"daily": 101
+},
+{
+"rank": 83,
+"iata": "FLL",
+"market": "Ft. Lauderdale",
+"state": "FL",
+"miles": 178,
+"daily": 98
+},
+{
+"rank": 84,
+"iata": "CHS",
+"market": "Charleston",
+"state": "SC",
+"miles": 318,
+"daily": 96
+},
+{
+"rank": 85,
+"iata": "SNA",
+"market": "Orange County",
+"state": "CA",
+"miles": 2184,
+"daily": 95
+},
+{
+"rank": 86,
+"iata": "SJC",
+"market": "San Jose",
+"state": "CA",
+"miles": 2418,
+"daily": 92
+},
+{
+"rank": 87,
+"iata": "MDT",
+"market": "Harrisburg",
+"state": "PA",
+"miles": 852,
+"daily": 91
+},
+{
+"rank": 88,
+"iata": "AVP",
+"market": "Wilkes-Barre/Scranton",
+"state": "PA",
+"miles": 946,
+"daily": 85
+},
+{
+"rank": 89,
+"iata": "LIT",
+"market": "Little Rock",
+"state": "AR",
+"miles": 775,
+"daily": 85
+},
+{
+"rank": 90,
+"iata": "GSP",
+"market": "Greenville/Spartanburg",
+"state": "SC",
+"miles": 450,
+"daily": 83
+},
+{
+"rank": 91,
+"iata": "DSM",
+"market": "Des Moines",
+"state": "IA",
+"miles": 1142,
+"daily": 82
+},
+{
+"rank": 92,
+"iata": "XNA",
+"market": "Fayetteville",
+"state": "AR",
+"miles": 931,
+"daily": 78
+},
+{
+"rank": 93,
+"iata": "ILG",
+"market": "Wilmington",
+"state": "DE",
+"miles": 843,
+"daily": 77
+},
+{
+"rank": 94,
+"iata": "BTV",
+"market": "Burlington",
+"state": "VT",
+"miles": 1195,
+"daily": 77
+},
+{
+"rank": 95,
+"iata": "GEG",
+"market": "Spokane",
+"state": "WA",
+"miles": 2344,
+"daily": 76
+},
+{
+"rank": 96,
+"iata": "RNO",
+"market": "Reno",
+"state": "NV",
+"miles": 2314,
+"daily": 74
+},
+{
+"rank": 97,
+"iata": "TUS",
+"market": "Tucson",
+"state": "AZ",
+"miles": 1782,
+"daily": 69
+},
+{
+"rank": 98,
+"iata": "GSO",
+"market": "Greensboro",
+"state": "NC",
+"miles": 536,
+"daily": 68
+},
+{
+"rank": 99,
+"iata": "ANC",
+"market": "Anchorage",
+"state": "AK",
+"miles": 3814,
+"daily": 65
+},
+{
+"rank": 100,
+"iata": "AVL",
+"market": "Asheville",
+"state": "NC",
+"miles": 489,
+"daily": 63
+},
+{
+"rank": 101,
+"iata": "COS",
+"market": "Colorado Springs",
+"state": "CO",
+"miles": 1519,
+"daily": 62
+},
+{
+"rank": 102,
+"iata": "ABE",
+"market": "Allentown/Lehigh",
+"state": "PA",
+"miles": 908,
+"daily": 57
+},
+{
+"rank": 103,
+"iata": "ICT",
+"market": "Wichita",
+"state": "KS",
+"miles": 1128,
+"daily": 56
+},
+{
+"rank": 104,
+"iata": "PVU",
+"market": "Provo",
+"state": "UT",
+"miles": 1905,
+"daily": 54
+},
+{
+"rank": 105,
+"iata": "CRW",
+"market": "Charleston",
+"state": "WV",
+"miles": 687,
+"daily": 54
+},
+{
+"rank": 106,
+"iata": "BZN",
+"market": "Bozeman",
+"state": "MT",
+"miles": 2015,
+"daily": 52
+},
+{
+"rank": 107,
+"iata": "SBN",
+"market": "South Bend",
+"state": "IN",
+"miles": 959,
+"daily": 52
+},
+{
+"rank": 108,
+"iata": "FAT",
+"market": "Fresno",
+"state": "CA",
+"miles": 2293,
+"daily": 50
+},
+{
+"rank": 109,
+"iata": "JAN",
+"market": "Jackson",
+"state": "MS",
+"miles": 587,
+"daily": 49
+},
+{
+"rank": 110,
+"iata": "MAF",
+"market": "Midland/Odessa",
+"state": "TX",
+"miles": 1270,
+"daily": 49
+},
+{
+"rank": 111,
+"iata": "OAK",
+"market": "Oakland",
+"state": "CA",
+"miles": 2434,
+"daily": 46
+},
+{
+"rank": 112,
+"iata": "BGR",
+"market": "Bangor",
+"state": "ME",
+"miles": 1323,
+"daily": 45
+},
+{
+"rank": 113,
+"iata": "CHA",
+"market": "Chattanooga",
+"state": "TN",
+"miles": 510,
+"daily": 44
+},
+{
+"rank": 114,
+"iata": "CID",
+"market": "Cedar Rapids",
+"state": "IA",
+"miles": 1098,
+"daily": 42
+},
+{
+"rank": 115,
+"iata": "SWF",
+"market": "New York/Stewart",
+"state": "NY",
+"miles": 990,
+"daily": 42
+},
+{
+"rank": 116,
+"iata": "EVV",
+"market": "Evansville",
+"state": "IN",
+"miles": 754,
+"daily": 42
+},
+{
+"rank": 117,
+"iata": "HRL",
+"market": "Harlingen",
+"state": "TX",
+"miles": 1014,
+"daily": 42
+},
+{
+"rank": 118,
+"iata": "LBB",
+"market": "Lubbock",
+"state": "TX",
+"miles": 1265,
+"daily": 40
+},
+{
+"rank": 119,
+"iata": "LAN",
+"market": "Lansing",
+"state": "MI",
+"miles": 1007,
+"daily": 40
+},
+{
+"rank": 120,
+"iata": "EYW",
+"market": "Key West",
+"state": "FL",
+"miles": 269,
+"daily": 39
+},
+{
+"rank": 121,
+"iata": "SGF",
+"market": "Springfield",
+"state": "MO",
+"miles": 927,
+"daily": 39
+},
+{
+"rank": 122,
+"iata": "FSD",
+"market": "Sioux Falls",
+"state": "SD",
+"miles": 1352,
+"daily": 38
+},
+{
+"rank": 123,
+"iata": "LEX",
+"market": "Lexington",
+"state": "KY",
+"miles": 690,
+"daily": 37
+},
+{
+"rank": 124,
+"iata": "LNS",
+"market": "Lancaster",
+"state": "PA",
+"miles": 857,
+"daily": 37
+},
+{
+"rank": 125,
+"iata": "ERI",
+"market": "Erie",
+"state": "PA",
+"miles": 945,
+"daily": 37
+},
+{
+"rank": 126,
+"iata": "LGB",
+"market": "Long Beach",
+"state": "CA",
+"miles": 2200,
+"daily": 36
+},
+{
+"rank": 127,
+"iata": "ATW",
+"market": "Appleton",
+"state": "WI",
+"miles": 1164,
+"daily": 36
+},
+{
+"rank": 128,
+"iata": "GPT",
+"market": "Gulfport/Biloxi",
+"state": "MS",
+"miles": 487,
+"daily": 34
+},
+{
+"rank": 129,
+"iata": "EWN",
+"market": "New Bern",
+"state": "NC",
+"miles": 523,
+"daily": 34
+},
+{
+"rank": 130,
+"iata": "FAR",
+"market": "Fargo",
+"state": "ND",
+"miles": 1527,
+"daily": 33
+},
+{
+"rank": 131,
+"iata": "DAY",
+"market": "Dayton",
+"state": "OH",
+"miles": 809,
+"daily": 31
+},
+{
+"rank": 132,
+"iata": "MFE",
+"market": "McAllen",
+"state": "TX",
+"miles": 1051,
+"daily": 31
+},
+{
+"rank": 133,
+"iata": "SHV",
+"market": "Shreveport",
+"state": "LA",
+"miles": 795,
+"daily": 29
+},
+{
+"rank": 134,
+"iata": "BUR",
+"market": "Burbank",
+"state": "CA",
+"miles": 2212,
+"daily": 29
+},
+{
+"rank": 136,
+"iata": "PSP",
+"market": "Palm Springs",
+"state": "CA",
+"miles": 2105,
+"daily": 27
+},
+{
+"rank": 137,
+"iata": "SPI",
+"market": "Springfield",
+"state": "IL",
+"miles": 921,
+"daily": 27
+},
+{
+"rank": 138,
+"iata": "AMA",
+"market": "Amarillo",
+"state": "TX",
+"miles": 1284,
+"daily": 26
+},
+{
+"rank": 139,
+"iata": "CAE",
+"market": "Columbia",
+"state": "SC",
+"miles": 381,
+"daily": 26
+},
+{
+"rank": 140,
+"iata": "OGG",
+"market": "Kahului",
+"state": "HI",
+"miles": 4674,
+"daily": 25
+},
+{
+"rank": 141,
+"iata": "GRB",
+"market": "Green Bay",
+"state": "WI",
+"miles": 1170,
+"daily": 25
+},
+{
+"rank": 142,
+"iata": "ROA",
+"market": "Roanoke",
+"state": "VA",
+"miles": 619,
+"daily": 24
+},
+{
+"rank": 143,
+"iata": "BIS",
+"market": "Bismarck",
+"state": "ND",
+"miles": 1645,
+"daily": 24
+},
+{
+"rank": 144,
+"iata": "TRI",
+"market": "Tri-Cities",
+"state": "TN",
+"miles": 560,
+"daily": 24
+},
+{
+"rank": 145,
+"iata": "RAP",
+"market": "Rapid City",
+"state": "SD",
+"miles": 1613,
+"daily": 24
+},
+{
+"rank": 146,
+"iata": "EUG",
+"market": "Eugene",
+"state": "OR",
+"miles": 2540,
+"daily": 23
+},
+{
+"rank": 147,
+"iata": "CRP",
+"market": "Corpus Christi",
+"state": "TX",
+"miles": 988,
+"daily": 23
+},
+{
+"rank": 148,
+"iata": "FWA",
+"market": "Fort Wayne",
+"state": "IN",
+"miles": 894,
+"daily": 23
+},
+{
+"rank": 150,
+"iata": "BIL",
+"market": "Billings",
+"state": "MT",
+"miles": 1906,
+"daily": 21
+}
+]
+}

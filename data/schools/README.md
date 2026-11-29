@@ -12,3 +12,15 @@ distance/propensity factor, Central Florida highest).
 
 Coverage (Nov 2026): 2026-27 about 96% of the weight; 2025-26 about 55% (Florida complete, other states thin because the aggregators only publish current/future years).
 Back-test (Aug 2025 - Nov 2026): no measurable change (within +-0.01 Spearman / within-1-level), so the shipped fitted model is unchanged; the nightly refit re-tests the feature as coverage grows and keeps it only if it helps. The feature should matter most for spring 2027, when districts break in different weeks.
+
+## Weights from real visitor-origin data (Nov 2026)
+District weight = enrollment x state propensity. The state propensity now comes from Orlando International's
+*Top Domestic O&D Markets* report (12 months to Mar 2026; `tools/schools/mco_markets.json`): daily air passengers by origin
+airport per student, pooled for NY/NJ/CT, MD/DC/VA and New England. Georgia, Alabama, South Carolina, Tennessee,
+Mississippi, North Carolina and Louisiana keep the higher of the air figure and the earlier estimate, because many of
+their visitors drive. NY and TX were scaled down (x0.66, x0.84) so the top-5 origin states match VISIT FLORIDA's 2025
+domestic origin shares (GA 8.1%, TX 8.1%, NY 7.7%, PA 5.2%, NC 4.9%): the model's shares now sit at 1.16-1.20x of those.
+Each state's 10k+ districts are scaled up to stand in for the whole state (`stateScale`). Rebuild: `python3 tools/schools/derive_weights.py <pdftotext of the PDF>` then `python3 tools/schools/build_school_share.py`.
+Context: Orlando had 76.7M visitors in 2025 (70.3M domestic); about 41% of Florida visitors fly (VISIT FLORIDA).
+The airport's monthly passenger seasonality (Mar highest ~5.3M, Sep lowest ~4.0M in 2025) agrees with the model's back-to-school lull.
+Back-test with the new weights: unchanged (neutral), so the shipped crowd model is unchanged.

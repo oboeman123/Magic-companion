@@ -1,0 +1,50 @@
+{
+ "stateFactor": {
+  "FL": 2.0,
+  "GA": 1.0,
+  "AL": 1.0,
+  "SC": 0.9,
+  "TN": 0.8,
+  "MS": 0.7,
+  "NC": 0.7,
+  "LA": 0.6,
+  "KY": 0.6,
+  "IN": 0.6,
+  "NJ": 0.65,
+  "NY": 0.6,
+  "PA": 0.6,
+  "CT": 0.6,
+  "DE": 0.6,
+  "MD": 0.6,
+  "OH": 0.6,
+  "MI": 0.55,
+  "VA": 0.6,
+  "WV": 0.55,
+  "MA": 0.55,
+  "RI": 0.55,
+  "NH": 0.5,
+  "VT": 0.45,
+  "ME": 0.45,
+  "DC": 0.5,
+  "IL": 0.5,
+  "WI": 0.45,
+  "MN": 0.45,
+  "TX": 0.4
+ },
+ "FL_core_counties": [
+  "Lake County",
+  "Orange County",
+  "Osceola County",
+  "Polk County",
+  "Seminole County"
+ ],
+ "FL_core_factor": 3.5,
+ "FL_ring_counties": [
+  "Brevard County",
+  "Hillsborough County",
+  "Pasco County",
+  "Pinellas County",
+  "Volusia County"
+ ],
+ "FL_ring_factor": 3.0
+}
