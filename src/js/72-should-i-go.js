@@ -42,7 +42,9 @@ function goFor(park, ds, now) {
   });
   week.forEach(f => { const w = MC.wx.dayInput(wxDay(f.date)); if (w) weekWeather[f.date] = w; });
   const weather = s ? weatherByPark[park.key] || null : null;
-  const v = MC.crowd.goVerdict({ park: park.key, today: fc, live, week, others, now, weather, weatherByPark, weekWeather, down });
+  let v = MC.crowd.goVerdict({ park: park.key, today: fc, live, week, others, now, weather, weatherByPark, weekWeather, down });
+  // hours are published around this day but none for this park: it is closed, not "no hours yet"
+  if (s === null && ds <= lastPublished(park)) v = Object.assign({}, v, { verdict: "SKIP", headline: `${park.name} is closed ${isToday ? "today" : "that day"}`, reasons: [], tips: [], altPark: null });
   return { v, park, ds, s, weather, fc };
 }
 // Today while any park still has 1.5 h or more (or hasn't opened); otherwise plan tomorrow.
@@ -110,7 +112,7 @@ function renderGo() {
   const list = el("ul", "list go-list");
   PARKS.filter(p => p !== park).forEach(p => {
     const li = el("li");
-    if (!schedFor(p, ds)) { const r0 = el("div", "row no-lead go-row closed"); r0.appendChild(rowBody(p.name, ["No hours posted"])); li.appendChild(r0); list.appendChild(li); return; }
+    if (!schedFor(p, ds)) { const r0 = el("div", "row no-lead go-row closed"); r0.appendChild(rowBody(p.name, [schedFor(p, ds) === null && ds <= lastPublished(p) ? "Closed" : "No hours posted"])); li.appendChild(r0); list.appendChild(li); return; }
     const x = goFor(p, ds, now), g = GO_GROUP[x.v.verdict] != null ? GO_GROUP[x.v.verdict] : 2;
     const row = el("button", "row go-row go-g" + g);
     row.type = "button"; row.onclick = () => { goPick = p.key; renderGo(); window.scrollTo(0, 0); };

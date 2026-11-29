@@ -34,6 +34,8 @@ function calStatus(park, ds) {
   return monthRec(park.id, ds) && monthRec(park.id, ds).err ? "estimate" : "loading";
 }
 function calBestPark(ds) {
+  // today (while a park still has time left): the same live, rest-of-day pick as Today's "Best park" card
+  if (ds === dateKey(new Date())) { const r = bestParkNow(); if (!r.planning) return r.bp && r.bp.pick ? parkByKey(r.bp.pick) : null; }
   const per = {}, weather = {}, day = wxDay(ds), w = day && !day.climo ? MC.wx.dayInput(day) : null;
   PARKS.forEach(p => { if (schedFor(p, ds)) { per[p.key] = { fc: crowdForecast(p, ds) }; if (w) weather[p.key] = w; } });
   if (Object.keys(per).length < 2) return null;
