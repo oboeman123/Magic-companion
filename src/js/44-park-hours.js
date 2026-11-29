@@ -13,7 +13,7 @@ function renderHours() {
     const c = el("a", "hcard");          // each park's hours box opens that park too
     c.href = "#" + p.slug;
     const pn = el("div", "pn", p.name);
-    const pill = crowdPill(p);   // tiny crowd index (same score as the main Crowd index card)
+    const pill = crowdPill(p);   // today’s crowd level 1-10 (MC.crowd, live-tuned while the park is open)
     if (pill) pn.appendChild(pill);
     c.appendChild(pn);
     const rec = monthRec(p.id, today);

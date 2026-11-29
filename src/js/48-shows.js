@@ -124,7 +124,7 @@ function renderDayHours() {
     if (!rec.days) { errs++; return; }
     const list = rec.days[key], h = hoursFor(list);
     const c = el("div", "hcard mini"), pn = el("div", "pn", p.name);
-    const pill = key === dateKey(new Date()) ? crowdPill(p) : null;   // the crowd index is live, so only on today
+    const pill = key >= dateKey(new Date()) ? crowdPill(p, key) : null;   // crowd level forecast (live-tuned today)
     if (pill) pn.appendChild(pill);
     c.appendChild(pn);
     c.appendChild(el("div", "hr", h.op ? rangeText(h.op) : list ? "Closed" : "No hours posted"));
@@ -233,7 +233,7 @@ function currentPark() {
 // Compact navigation: a park switcher and one "More" menu. They are built once and only their value is updated afterwards.
 // (A second script used to rebuild them on every render, which dropped keyboard focus and closed an open menu, after the
 // original code had built a rail of 12 hidden tab buttons and forced a layout to scroll it.)
-const MORE_ROUTES = [["Restaurants", "restaurants"], ["Shows & Entertainment", "shows"], ["Trip Planner", "planner"], ["Go today?", "go"]];
+const MORE_ROUTES = [["Crowd Calendar", "calendar"], ["Should I go?", "go"], ["Restaurants", "restaurants"], ["Shows & Entertainment", "shows"], ["Trip Planner", "planner"]];
 let parkSwitch = null, moreSwitch = null;
 function buildNav() {
   parkSwitch = el("select", "park-switch");

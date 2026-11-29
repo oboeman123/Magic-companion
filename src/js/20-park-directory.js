@@ -38,18 +38,13 @@ async function loadAll() {
     // Weather barely moves in 10 minutes, so a fresh copy is reused (Open-Meteo rate-limits busy shared networks such as park Wi-Fi).
     // Neither weather nor hours holds up the "updated" stamp or the Refresh button any more: the button used to keep spinning
     // for up to 15 s after the waits were on screen whenever the weather service was slow.
-    if (!wxBusy && !(wx && Date.now() - wxAt < WX_TTL)) wxBusy = fetchWeather().then(w => {
-        wx = w; wxErr = null; wxAt = Date.now();
-        try { localStorage.setItem(WX_KEY, JSON.stringify({ at: wxAt, wx })); } catch (e) { /* storage unavailable */ }
-      }).catch(e => {
-        // keep showing the last good reading if there is one; only report the error when there is nothing to show
-        wxErr = e.name === "AbortError" ? "the request timed out." : e instanceof TypeError ? "couldn’t reach the weather service." : e.message;
-        if (wx) wxErr = null;
-      })
-      .then(() => { wxBusy = null; if (isGlance()) renderWeather(); else if (isGo()) renderGo(); });
+    // The forecast is reused for 45 minutes (NWS updates about hourly; Open-Meteo, the fallback, rate-limits busy networks).
+    loadForecast().then(() => { predTouch(); if (isGlance()) { renderWeather(); renderGlance(); } else if (isGo()) renderGo(); else if (isCalendar()) renderCalendar(); });
     const todayKey = dateKey(new Date());
-    ensureMonths([todayKey, addDays(todayKey, 1)], true).then(() => {
-      if (isGlance()) renderHours(); else if (isShows()) { renderDayHours(); renderDay(); } else if (isGo()) renderGo();
+    // today, tomorrow and the coming week (Should I go? compares today with the next six days)
+    ensureMonths([todayKey, addDays(todayKey, 1), addDays(todayKey, 7)], true).then(() => {
+      predTouch();
+      if (isGlance()) { renderHours(); renderGlance(); } else if (isShows()) { renderDayHours(); renderDay(); } else if (isGo()) renderGo(); else if (isCalendar()) renderCalendar();
     });
     const res = await Promise.allSettled(PARKS.map(p => fetchLive(p.id)));
     let ok = 0, firstErr = null;
@@ -62,6 +57,7 @@ async function loadAll() {
         recordShows(id, shows);
         data[id] = { rides: mapRides(r.value, id), dining: mapDining(r.value), shows, err: null };
         trackDowns(PARKS[i], data[id].rides);
+        recordWaits(PARKS[i], data[id].rides);   // today's wait history: live crowd correction, ride trends, hourly bars
         ok++;
       } catch (e) {
         const msg = friendly(e);
@@ -70,7 +66,7 @@ async function loadAll() {
       }
     });
     saveLog();
-    if (ok) { fetchedAt = new Date(); saveLiveCache(); }
+    if (ok) { fetchedAt = new Date(); saveLiveCache(); saveWaitLog(); predTouch(); }
     allFailed = ok ? null : firstErr;
     // Live waits are on screen now. The trip planner doesn't use live data, so it is left alone and a refresh never
     // wipes a form you are filling in.

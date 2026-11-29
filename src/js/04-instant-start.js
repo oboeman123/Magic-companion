@@ -3,7 +3,6 @@
    the time they were fetched) while fresh data loads, instead of showing "Loading…" for several seconds on weak park signal.
    Only same-day data under 3 hours old is reused, and a failed refresh keeps showing it with a notice. */
 const LIVE_KEY = "magicCompanion.live.v1", LIVE_MAX_AGE = 3 * 3600e3;
-const WX_KEY = "magicCompanion.wx.v1", WX_TTL = 10 * 60e3;
 function saveLiveCache() {
   const snap = {};
   Object.keys(data).forEach(id => { const d = data[id]; if (d && !d.err) snap[id] = { rides: d.rides, dining: d.dining, shows: d.shows }; });
@@ -19,10 +18,6 @@ function loadStartupCache() {
       });
       if (Object.keys(data).length) fetchedAt = new Date(c.at);
     }
-  } catch (e) { /* no usable cache */ }
-  try {
-    const w = JSON.parse(localStorage.getItem(WX_KEY) || "null");
-    if (w && w.wx && Date.now() - w.at < 60 * 60e3) { wx = w.wx; wxAt = w.at; }
   } catch (e) { /* no usable cache */ }
 }
 
@@ -57,9 +52,20 @@ function mapRides(json, parkId) {
       ll: llInfo(e.queue && e.queue.RETURN_TIME),
       llp: llInfo(e.queue && e.queue.PAID_RETURN_TIME),  // Lightning Lane Single Pass (paid per ride), with its price
       upd: upd || null,                                  // when ThemeParks.wiki last saw this ride change
-      hrs: rideHours(e.operatingHours)                   // today's ride hours, including Early Entry
+      hrs: rideHours(e.operatingHours),                  // today's ride hours, including Early Entry
+      fc: tpwForecast(e.forecast)                        // ThemeParks.wiki's own hourly forecast for today, when it has one
     };
   });
+}
+// ThemeParks.wiki's undocumented /live "forecast" points ({time, waitTime}) -> [[park hour, wait]] for today only.
+function tpwForecast(list) {
+  if (!Array.isArray(list) || !list.length) return null;
+  const today = dateKey(new Date()), out = [];
+  list.forEach(f => {
+    const t = f && Date.parse(f.time);
+    if (t && typeof f.waitTime === "number" && dateKey(new Date(t)) === today) out.push([+hmOf(new Date(t)).slice(0, 2), f.waitTime]);
+  });
+  return out.length ? out : null;
 }
 // Lightning Lane return window: state is AVAILABLE, TEMPORARILY_FULL (sold out for now) or FINISHED (not offered / done for the day).
 function llInfo(q) {

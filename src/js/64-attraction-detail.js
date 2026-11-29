@@ -1,9 +1,6 @@
-/* ---------- Attraction detail + hourly historical wait chart ---------- */
-const hourLabels = ["8 AM","9 AM","10 AM","11 AM","12 PM","1 PM","2 PM","3 PM","4 PM","5 PM","6 PM","7 PM"];
-// Dates and hours are park time (Orlando), like the rest of the page. The old code used the viewer's own clock,
-// so anyone outside Eastern time saw every bar shifted by their offset and some hours missing.
+/* ---------- Attraction detail: hourly wait predictions (MC.rides) ---------- */
+// Dates and hours are park time (Orlando), like the rest of the page.
 const localDateOffset = off => addDays(dateKey(new Date()), off);
-const parkHour = d => +hmOf(d).slice(0, 2);
 // Reduce one entity's history to two plain number arrays (time, wait). A park-day response is huge; seven of them used to be
 // kept in memory as parsed JSON for the whole session. Only this compact form is kept now.
 function compactSamples(ent){
@@ -21,46 +18,62 @@ function compactSamples(ent){
   if(Array.isArray(hist)) for(let i=0;i<hist.length;i++) add(hist[i]);
   return {t,w};
 }
-// Shares the park-day download (and its cache) with the Shows calendar; see loadParkDay.
-const loadParkRideHistory = (park, date) => loadParkDay(park.id, date).then(x => x.ents);
-function makeHourlyAverages(entities, ride){
-  const totals=Array(12).fill(0),counts=Array(12).fill(0);
-  const rn=norm(ride.name), earliest=localDateOffset(-7), latest=localDateOffset(-1);
-  entities.forEach(ent=>{
-    const matches=(ride.id && (ent.id===ride.id || ent.mid===ride.id)) || ent.name===rn;
-    if(!matches) return;
-    for(let i=0;i<ent.t.length;i++){
-      const d=new Date(ent.t[i]), k=dateKey(d);
-      if(k<earliest || k>latest) continue;
-      const h=parkHour(d);
-      if(h>=8 && h<=19){totals[h-8]+=ent.w[i];counts[h-8]++;}
-    }
+const hourShort = h => { h = ((h % 24) + 24) % 24; return (h % 12 || 12) + (h < 12 ? "a" : "p"); };
+const PHASE_LABEL = { live: "Live-tuned", today: "Today’s estimate", plan: "Planning estimate" };
+// Opening-to-close bars: what was seen today (solid), predicted hours (light) with an 80% range, the best time in green,
+// a Ride now / Wait until … call and a Good / Fair / Rough confidence. No history downloads: baked curves + today's waits.
+function rideForecast(park, ride) {
+  const sec = el("section", "ride-forecast"); sec.setAttribute("aria-label", "Waits by hour");
+  const today = dateKey(new Date()), st = schedFor(park, today);
+  if (st === undefined) { sec.appendChild(el("p", "chart-loading", "Loading park hours…")); return sec; }
+  let ds = today;
+  if (!st || Date.now() >= st.closeMs - 30 * 60e3) ds = addDays(today, 1);
+  const r = ridePrediction(park, ride, ds);
+  const head = el("div", "rf-head");
+  head.appendChild(el("h3", "", ds === today ? "Today’s waits by hour" : `Tomorrow’s waits by hour`));
+  if (r) head.appendChild(el("span", "rf-phase ph-" + r.phase, PHASE_LABEL[r.phase]));
+  sec.appendChild(head);
+  if (!r) {
+    sec.appendChild(el("p", "note", schedFor(park, ds) === undefined ? "Loading park hours…" : !schedFor(park, ds) ? `${park.name} has no hours posted for ${ds === today ? "today" : "tomorrow"}.`
+      : "There isn’t enough recent history for this attraction to predict its waits yet. Predictions start once it has posted waits on at least three days."));
+    return sec;
+  }
+  const b = r.best;
+  if (b && b.call) {
+    const call = el("div", "rf-call call-" + b.code);
+    call.appendChild(el("b", "", b.call));
+    if (b.why) call.appendChild(el("span", "", b.why));
+    else if (b.code === "plan" && r.current == null && ds === today && ride.status !== "OPERATING") call.appendChild(el("span", "", statusText(ride.status) + " right now"));
+    sec.appendChild(call);
+  }
+  const actual = {}; r.actual.forEach(a => { actual[a.hour] = a.wait; });
+  const nowH = r.now, curHour = r.openNow ? Math.floor(nowH) : null, best = new Set((b && b.best || []).map(x => x.hour));
+  const vals = r.pred.map(p => Math.max(p.hi || 0, p.wait || 0, actual[p.hour % 24] || 0)).concat([r.current || 0]);
+  const max = Math.max(20, ...vals);
+  const chart = el("div", "rf-chart");
+  chart.style.setProperty("--n", r.pred.length);
+  let desc = [];
+  r.pred.forEach(p => {
+    const h = p.hour, past = nowH != null && h + 1 <= nowH, isNow = curHour === h % 24 && r.openNow;
+    const seen = isNow && r.current != null ? r.current : past ? actual[h % 24] : null;
+    const col = el("div", "rf-col" + (past ? " rf-past" : isNow ? " rf-now" : " rf-future") + (best.has(h) && !past ? " rf-best" : "") + (past && seen == null ? " rf-nodata" : ""));
+    const v = seen != null ? seen : p.wait;
+    col.appendChild(el("span", "rf-val", v == null ? "–" : String(v)));
+    const track = el("div", "rf-track");
+    if (!past && p.lo != null && p.hi != null && !isNow) { const bd = el("i", "rf-band"); bd.style.bottom = (p.lo / max * 100) + "%"; bd.style.height = Math.max(2, (p.hi - p.lo) / max * 100) + "%"; track.appendChild(bd); }
+    const bar = el("i", "rf-bar"); bar.style.height = (v == null ? 2 : Math.max(3, v / max * 100)) + "%"; track.appendChild(bar);
+    col.appendChild(track);
+    col.appendChild(el("span", "rf-hr", isNow ? "now" : hourShort(h)));
+    col.title = `${MC.rides.util.fmtHour(h)}: ${seen != null ? (isNow ? "posted now " : "seen ") + seen + " min" : v == null ? "no estimate" : "about " + p.wait + " min (likely " + p.lo + "–" + p.hi + ")"}`;
+    desc.push(col.title);
+    chart.appendChild(col);
   });
-  return totals.map((v,i)=>counts[i]?Math.round(v/counts[i]):null).map((v,i)=>({hour:hourLabels[i],value:v,count:counts[i]}));
-}
-// days = how many completed days the bars are built from; why = optional sentence explaining a shorter window
-function renderHourlyChart(container, points, ride, days, why){
-  container.innerHTML="";
-  days=days||7;
-  const valid=points.filter(x=>x.value!==null);
-  if(!valid.length){container.appendChild(el("div","chart-loading","No recorded standby wait readings were found for this attraction in the selected period."));return;}
-  const max=Math.max(30,...valid.map(x=>x.value));
-  const wrap=el("div","chart-wrap"),head=el("div","chart-head");
-  head.appendChild(el("strong","","Average posted wait by hour"));
-  head.appendChild(el("span","meta",`Past ${days} completed day${days===1?"":"s"}`));wrap.appendChild(head);
-  const bars=el("div","chart-bars");
-  points.forEach((p,i)=>{
-    const col=el("div","hour-col");
-    const val=el("span","hour-val",p.value===null?"–":`${p.value}m`);col.appendChild(val);
-    const bar=el("div","hour-bar"+(p.value===null?" empty":""));bar.style.height=(p.value===null?3:Math.max(5,(p.value/max)*118))+"px";
-    if(p.value!==null)bar.title=`${p.hour}: ${p.value} minute average from ${p.count} readings`;
-    col.appendChild(bar);col.appendChild(el("span","hour-label",p.hour.replace(" ","")));bars.appendChild(col);
-  });
-  wrap.appendChild(bars);
-  const total=points.reduce((a,p)=>a+p.count,0),overall=valid.length?Math.round(valid.reduce((a,p)=>a+p.value,0)/valid.length):null;
-  const foot=el("div","chart-foot");foot.appendChild(el("span","",`${total} recorded wait updates`));foot.appendChild(el("span","",overall===null?"No average available":`Average of hourly averages: ${overall} min`));wrap.appendChild(foot);
-  container.appendChild(wrap);
-  container.appendChild(el("p","note",`Each bar averages the historical standby wait observations recorded during that hour across the last ${days===7?"seven":days} completed park day${days===1?"":"s"}. Hours without recorded readings are left blank, not treated as zero. Historical patterns are estimates, not a prediction or current wait.`+(why?" "+why:"")));
+  chart.setAttribute("role", "img"); chart.setAttribute("aria-label", "Waits by hour. " + desc.join(". "));
+  sec.appendChild(chart);
+  sec.appendChild(el("div", "rf-legend", (r.openNow ? "Solid: seen today · " : "") + "Light: predicted · Thin bar: likely range · Green: best time"));
+  sec.appendChild(el("p", "rf-conf conf-" + r.conf.word.toLowerCase(), `Confidence: ${r.conf.word}. ${r.conf.note}.`));
+  sec.appendChild(el("p", "note rf-note", "Posted standby waits, rounded to 5 minutes. Predictions come from this ride’s waits over the last week on days with the same closing time, scaled by the crowd forecast" + (r.phase === "live" ? " and tuned to the waits seen today." : ".")));
+  return sec;
 }
 async function openRide(park, ride, opener){
   const body=$("sheetBody");body.innerHTML="";$("sheetTitle").textContent=ride.name;
@@ -70,28 +83,9 @@ async function openRide(park, ride, opener){
   const today=[llText(ride)&&"⚡ "+llText(ride),hoursText(park,ride)].filter(Boolean);
   if(today.length||ride.status==="DOWN"){const t=el("div","ride-today");today.forEach(x=>t.appendChild(el("div","",x)));if(ride.status==="DOWN")t.appendChild(watchBtn(park,ride));body.appendChild(t);}
   // (the current and single-rider waits are in the line under the title, so there is no separate stats box)
-  const section=el("section"),title=el("h3","","Typical wait pattern");section.appendChild(title);
-  const chart=el("div","chart-loading","Loading recent wait-time history…");section.appendChild(chart);body.appendChild(section);
+  body.appendChild(rideForecast(park,ride));
   const actions=el("div","acts");const map=actBtn("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(ride.name+" Walt Disney World "+park.name),"Show on the park map",`Where ${ride.name} is, and how far a walk from you`);map.removeAttribute("target");map.addEventListener("click",e=>{e.preventDefault();closeSheet(true);openMap(park,ride.id,opener);});actions.appendChild(map);body.appendChild(actions);
   showSheet(opener);
-  const token=++sheetSeq;   // a slow history load for a ride that was since closed or replaced must not draw over the newer sheet
-  try{
-    // Ask only for days the API will serve, and use every day that comes back. One refused or rate-limited day no longer
-    // throws away the others (this was the "outside the available API history window" error on every ride).
-    const floor=await historyEarliest();
-    const wanted=Array.from({length:7},(_,i)=>localDateOffset(-(i+1)));
-    const dates=wanted.filter(d=>d>=floor);
-    if(!dates.length) throw new Error("This connection can't read any history for the past week.");
-    const settled=await Promise.allSettled(dates.map(date=>loadParkRideHistory(park,date)));
-    const good=settled.filter(r=>r.status==="fulfilled").map(r=>r.value);
-    const failures=settled.filter(r=>r.status==="rejected").map(r=>r.reason);
-    if(!good.length) throw failures[0]||new Error("No hourly history is available for this period.");
-    const limit=await historyEarliest(), tooOld=wanted.filter(d=>d<limit).length, other=failures.filter(e=>!(e&&e.windowExceeded)).length;
-    const why=[tooOld?`Showing ${good.length} of the last 7 days because ThemeParks.wiki shares history only back to ${limit} without a higher-tier API key.`:"",
-      other?`${other} day${other===1?"":"s"} couldn’t be loaded right now (usually the hourly history limit), so this uses ${good.length}.`:""].filter(Boolean).join(" ");
-    if(token!==sheetSeq) return;
-    renderHourlyChart(chart,makeHourlyAverages(good.flat(),ride),ride,good.length,why);
-  }catch(err){if(token!==sheetSeq) return;chart.innerHTML="";chart.appendChild(el("p","note",err.message||"Could not load hourly wait history."));const retry=el("button","chart-retry","Try again");retry.type="button";retry.onclick=()=>openRide(park,ride,opener);chart.appendChild(retry);}
 }
 
 function parkTimeLabel(iso){
@@ -303,7 +297,7 @@ function renderRideList(park) {
   const ul = el("ul");
   list.forEach(r => {
     const li = el("li", "tap"), btn = el("button", "rowbtn");
-    btn.type = "button"; btn.setAttribute("aria-label", `${r.name}: ${!open(r) ? statusText(r.status) : r.wait === null ? "open, no wait posted" : r.wait + " minute wait"}. Photos, details and wait history`);
+    btn.type = "button"; btn.setAttribute("aria-label", `${r.name}: ${!open(r) ? statusText(r.status) : r.wait === null ? "open, no wait posted" : r.wait + " minute wait"}. Photos, details and waits by hour`);
     btn.addEventListener("click", () => openRide(park, r, btn));
     btn.appendChild(badge(r));
     const info = el("div", "info"), ri = rideInfo(r);
@@ -317,6 +311,13 @@ function renderRideList(park) {
     if (ht) bits.push(ht);
     if (bits.length) info.appendChild(el("div", "meta", bits.join(" · ")));
     if (lt) info.appendChild(el("div", "meta ll-line", "⚡ " + lt));
+    const vu = rideVsUsual(park, r), tr = rideTrend(park, r);
+    if ((vu && Math.abs(vu.delta) >= 5) || (tr && tr.dir !== "flat")) {
+      const line = el("div", "meta ride-signal");
+      if (vu && Math.abs(vu.delta) >= 5) line.appendChild(el("span", "vs-usual " + (vu.delta < 0 ? "better" : "worse"), `${vu.delta < 0 ? "−" : "+"}${Math.abs(vu.delta)} vs usual`));
+      if (tr && tr.dir !== "flat") line.appendChild(el("span", "trend t-" + tr.dir, tr.dir === "up" ? "↑ rising" : "↓ falling"));
+      info.appendChild(line);
+    }
     btn.appendChild(info);
     if (ri && ri.i.length) {
       const im = el("img", "ride-thumb"); im.src = disneyImg(ri.i[0], 160, 120); im.alt = ""; im.width = 64; im.height = 48;
@@ -340,7 +341,7 @@ function fillParkExtras(park) {
 function pageName() {
   const park = currentPark();
   return park ? park.name : isRest() ? "Restaurant" : isDining() ? "Restaurants" : isShows() ? "Parades, shows & fireworks" : isPlanner() ? "Trip planner"
-    : isGo() ? "Should I go?" : "All parks";
+    : isGo() ? "Should I go?" : isCalendar() ? "Crowd calendar" : "All parks";
 }
 function stamp() {
   // While a refresh is running say so, even when earlier (saved) data is on screen.
@@ -350,14 +351,15 @@ function stamp() {
 function render() {
   leaveRetiredRoute();
   const park = currentPark(), dining = isDining(), shows = isShows(), rest = isRest();
-  const planner = isPlanner(), go = isGo();
-  const localPage = planner || rest || go;
+  const planner = isPlanner(), go = isGo(), calendar = isCalendar();
+  const localPage = planner || rest || go || calendar;
   renderTabs(park);
   $("detail").hidden = !park;
   $("dining").hidden = !dining;
   $("shows").hidden = !shows;
   $("wx").hidden = !!park || dining || shows || localPage;
   $("hours").hidden = !!park || dining || shows || localPage;
+  $("bestPark").hidden = $("hours").hidden;
   stamp();
   if (park) renderDetail(park);
   else if (rest) renderRestPage();
@@ -365,6 +367,7 @@ function render() {
   else if (shows) renderShows();
   else if (planner) renderPlanner();
   else if (go) renderGo();
+  else if (calendar) renderCalendar();
   else { renderHours(); renderWeather(); renderGlance(); }
 }
 

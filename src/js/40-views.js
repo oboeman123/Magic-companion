@@ -12,7 +12,7 @@ const isDining = () => location.hash === "#restaurants";
 const isRest = () => location.hash.startsWith("#r/");
 const restHref = r => "#r/" + encodeURIComponent(r.id);
 const safeDecode = x => { try { return decodeURIComponent(x); } catch (e) { return ""; } };
-const isGlance = () => !currentPark() && !isRest() && !["restaurants", "shows", "planner", "go"].includes(location.hash.slice(1));
+const isGlance = () => !currentPark() && !isRest() && !["restaurants", "shows", "planner", "go", "calendar"].includes(location.hash.slice(1));
 const isPlanner = () => location.hash === "#planner";
 const isGo = () => location.hash === "#go";
 // Pages that were removed (Challenges, Collections, Community, Food passport). An old bookmark or history entry to one

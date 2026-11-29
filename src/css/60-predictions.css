@@ -1,0 +1,135 @@
+/* ---------- prediction engine: crowd levels, Best park, Crowd calendar, Should I go?, weather forecast, ride hours ----------
+   Functional styles on the existing tokens; the visual redesign replaces these. Level colours: .lv-0 (very quiet) .. .lv-4 (very busy). */
+.lv-0{--lv:#2e8b57}.lv-1{--lv:#6a9f2b}.lv-2{--lv:#a86f00}.lv-3{--lv:#d1661a}.lv-4{--lv:#c23b32}
+.crowd-lvl{display:inline-flex;align-items:center;gap:6px;font-weight:700;white-space:nowrap}
+.crowd-lvl .lvl-num{display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 6px;border-radius:99px;background:var(--lv);color:#fff;font:800 15px/1 var(--head)}
+.crowd-lvl.small .lvl-num{min-width:22px;height:22px;font-size:12px}
+.crowd-lvl .lvl-word{font-size:14px}
+.crowd-pill{margin-left:6px;vertical-align:1px}
+.conf-good{color:var(--low)}.conf-fair{color:var(--mid)}.conf-rough{color:var(--high)}
+.day-badges{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+#out li.day-badge,#sheet li.day-badge,#parkHero li.day-badge{display:block;font:700 11.5px/1 var(--body);padding:5px 8px;border-radius:99px;background:var(--off-bg);color:var(--ink)}
+#out li.day-badge.b-party,#sheet li.day-badge.b-party,#parkHero li.day-badge.b-party{background:#efe2fb;color:#5d2a8f}#out li.day-badge.b-ee,#sheet li.day-badge.b-ee,#parkHero li.day-badge.b-ee{background:#e2f0fb;color:#1f5a8a}#out li.day-badge.b-short,#sheet li.day-badge.b-short,#parkHero li.day-badge.b-short{background:#fdeedd;color:#8a4b12}#out li.day-badge.b-ext,#sheet li.day-badge.b-ext,#parkHero li.day-badge.b-ext{background:#e6f5ea;color:#1f6b3a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) li.day-badge{background:#2a3366;color:var(--ink)}}
+.reason{line-height:1.35}.reason .eff{color:var(--muted);font-weight:600}
+.reason.up .eff{color:var(--high)}.reason.down .eff{color:var(--low)}
+
+/* the app styles every <li> as a card; these lists are plain */
+:is(#out,#sheet,#wx,#parkHero,#bestPark) :is(.bp-reasons,.bp-ranking,.ct-rows,.cc-reasons,.day-badges,.go-reasons,.go-tips,.go-ahead,.cd-reasons,.cd-events-list,.wx-strip,.wx-days)>li,:is(#out,#sheet,#wx,#parkHero,#bestPark) :is(.bp-reasons,.bp-ranking,.ct-rows,.cc-reasons,.day-badges,.go-reasons,.go-tips,.go-ahead,.cd-reasons,.cd-events-list,.wx-strip,.wx-days)>li:hover{display:list-item;background:none;border:0;padding:0;margin:0;box-shadow:none;border-radius:0;transform:none;cursor:auto;gap:0}
+
+/* best park (main page hero) */
+.best-park{background:linear-gradient(135deg,var(--card),var(--card2,var(--card)));border:1px solid var(--line);border-radius:20px;padding:18px;margin:0 0 16px;box-shadow:var(--sh)}
+.bp-eyebrow{font:700 12px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.bp-name{margin:4px 0 8px;font:800 28px/1.1 var(--head)}.bp-name a{color:inherit;text-decoration:none}
+.bp-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}.bp-hours{color:var(--muted);font-size:14px}
+.bp-reasons{margin:12px 0 0;padding-left:20px;display:grid;gap:4px;font-size:14.5px}
+.bp-ranking{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+#bestPark li.bp-rank-row{display:block}.bp-rank-row a{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;padding:8px 10px;border-radius:12px;background:var(--bg);color:inherit;text-decoration:none;min-height:44px}
+.bp-rank-row.bp-pick a{outline:2px solid var(--accent)}
+.bp-r-name{font-weight:700}.bp-r-meta{grid-column:1/-1;color:var(--muted);font-size:12.5px}
+.bp-go,.ct-cal,.cc-links a,.go-alt,.go-cal{display:inline-block;margin-top:12px;font-weight:700;color:var(--accent);text-decoration:none;min-height:24px}
+.bp-sub{color:var(--muted);margin:6px 0 0}
+
+/* crowds today (main page) */
+.crowd-today{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 16px}
+.crowd-today h2{margin:0;font:800 20px var(--head)}.ct-sub{color:var(--muted);font-size:13px;margin:4px 0 10px}
+.ct-rows{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+#out li.ct-row{display:block}.ct-row a{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;color:inherit;text-decoration:none;padding:10px 12px;border-radius:12px;background:var(--bg);border-left:5px solid var(--lv,var(--line));min-height:44px}
+.ct-name{font-weight:700}.ct-meta,.ct-live,.ct-why{grid-column:1/-1;font-size:12.5px;color:var(--muted)}.ct-live{color:var(--ink);font-weight:600}
+
+/* park crowd card */
+.crowd-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 14px}
+.cc-top{display:flex;gap:14px;align-items:center}
+.crowd-dial{flex:none;width:76px;height:76px;border-radius:50%;border:6px solid var(--lv);display:grid;place-content:center;text-align:center}
+.crowd-dial b{font:800 28px/1 var(--head)}.crowd-dial small{font:700 11px var(--body);color:var(--muted)}
+.crowd-card h2{margin:0;font:800 20px var(--head)}.cc-word{font-weight:700;margin-top:2px}.cc-live{font-size:13.5px;margin-top:2px}.cc-conf{font-size:12.5px;font-weight:700;margin-top:3px}
+.cc-sub{color:var(--muted)}
+.cc-reasons{margin:10px 0 0;padding-left:20px;display:grid;gap:3px;font-size:13.5px}
+.cc-week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:12px}
+.cc-day{display:grid;justify-items:center;gap:2px;padding:6px 0;border-radius:10px;background:var(--bg);color:inherit;text-decoration:none;border-bottom:4px solid var(--lv);min-height:44px}
+.cc-day .d{font-size:11px;color:var(--muted)}.cc-day b{font:800 16px var(--head)}
+.cc-links{display:flex;gap:18px;flex-wrap:wrap}
+
+/* should I go */
+.go-when{margin:0;color:var(--muted);font-size:14px}
+.go-parks,.cal-parks{display:flex;flex-wrap:wrap;gap:6px}
+.go-chip{min-height:40px;padding:8px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 13.5px var(--body);cursor:pointer}
+.go-chip.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.go-verdict.small{padding:12px}.go-verdict.small .gs{width:44px;height:44px;font-size:22px}
+.go-head{margin:0;font:800 24px/1.15 var(--head)}
+.go-reasons,.go-tips{margin:8px 0 0;padding-left:20px;display:grid;gap:3px;font-size:14.5px}
+.go-tips{color:var(--muted)}
+.go-weather{margin:0;font-size:14px}
+.go-list{display:grid;gap:8px}.go-list-title{margin:6px 0 0;font:800 17px var(--head)}
+button.go-row{display:grid;gap:2px;text-align:left;width:100%;color:inherit;font:inherit;cursor:pointer;border-left:6px solid var(--c);min-height:44px}
+.go-row-head{font-size:14px;color:var(--muted)}.go-row.closed{color:var(--muted)}
+.go-ahead{margin:8px 0 0;padding-left:20px}
+
+/* crowd calendar */
+.cal-legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--muted);margin:2px 0 10px}
+.cal-key i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--lv);margin-right:4px;vertical-align:-1px}
+.cal-week,.cal-months,.cal-wx,.cal-accuracy{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.cal-week h3,.cal-months h3,.cal-wx h3,.cal-accuracy h3{margin:0 0 8px;font:800 18px var(--head)}
+.cw-day{padding:10px 0;border-top:1px solid var(--line)}
+.cw-head{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:6px}
+.cw-date{font-weight:700}.cw-wx{display:inline-flex;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
+.cw-parks{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.cw-best{font-size:12.5px;color:var(--muted);margin-top:5px}
+.cal-cell{position:relative;display:grid;justify-items:center;align-content:center;gap:1px;min-height:52px;padding:4px 2px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--lv) 14%,var(--card));color:var(--ink);font:inherit;cursor:pointer;border-bottom:4px solid var(--lv)}
+.cal-cell .cal-pk{font-size:10.5px;font-weight:700;color:var(--muted)}.cal-cell .cal-lvl{font:800 18px/1 var(--head)}.cal-cell .cal-word{font-size:9.5px;line-height:1.1;color:var(--muted)}
+.cal-cell.best{outline:2px solid var(--accent);outline-offset:1px}
+.cal-cell.st-estimate{border-style:dashed;background:var(--card)}.cal-cell.st-closed,.cal-cell.st-loading{background:var(--off-bg);border-bottom-color:var(--line)}
+.cal-marks{display:flex;gap:2px;position:absolute;top:4px;right:4px}.cal-mark{width:6px;height:6px;border-radius:50%;background:var(--muted)}
+.cal-mark.m-party{background:#8e44c9}.cal-mark.m-ee{background:#2d7fc1}.cal-mark.m-short{background:#d1661a}.cal-mark.m-ext{background:#2e8b57}
+.cal-month-name{margin:14px 0 6px;font:700 15px var(--head)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-dow{text-align:center;font-size:11px;color:var(--muted)}
+.cal-grid .cal-cell{min-height:46px}.cal-date{font-size:10px;color:var(--muted);position:absolute;top:3px;left:5px}
+.cal-grid .cal-cell.today{outline:2px solid var(--ink)}
+.cal-note{font-size:12.5px;color:var(--muted);margin:6px 0}
+.cal-accuracy p{font-size:13.5px;margin:6px 0}
+.cd-best{font-weight:700}
+.cd-park{border-left:5px solid var(--lv);padding:6px 0 6px 12px;margin:12px 0}
+.cd-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.cd-head h3{margin:0;font:800 17px var(--head)}
+.cd-hours,.cd-conf,.cd-reasons-none{font-size:13px;margin:4px 0}.cd-reasons{margin:6px 0;padding-left:18px;font-size:13.5px;display:grid;gap:2px}
+.cd-events-list{padding-left:18px;font-size:13.5px}.cd-live{font-size:13px;font-weight:600;margin:4px 0}
+
+/* weather: next 12 hours, alerts, 7-day outlook */
+.wx-headline{font-weight:700;margin-top:4px}
+.wx-hours{margin-top:12px}.wx-hours-title{margin:0 0 6px;font:700 14px var(--head)}
+.wx-strip{display:flex;gap:6px;overflow-x:auto;margin:0;padding:0 0 4px;list-style:none;scroll-snap-type:x proximity}
+#wx li.wx-hour{flex:none;display:grid;justify-items:center;gap:2px;min-width:52px;padding:8px 4px;border-radius:12px;background:var(--bg);font-size:12px;scroll-snap-align:start}
+#wx li.wx-hour.wet{background:color-mix(in srgb,#2d7fc1 14%,var(--bg))}#wx li.wx-hour.storm{background:color-mix(in srgb,#8e44c9 16%,var(--bg))}
+.wx-h-time{color:var(--muted);font-weight:700}.wx-h-temp{font:800 15px var(--head)}.wx-h-rain{color:#2d7fc1;font-weight:700}.wx-h-storm{color:#8e44c9;font-weight:700}
+.wx-ico{font-size:18px;line-height:1}
+.wx-src{font-size:11.5px;color:var(--muted);margin:8px 0 0}
+.wx-alert{border:2px solid var(--high);background:var(--high-bg);border-radius:14px;padding:10px 12px;margin:0 0 12px}
+.wx-alert summary{font-weight:800;cursor:pointer}.wx-alert p{margin:6px 0 0;font-size:13px}.wx-alert-src{color:var(--muted);font-size:11.5px}
+.wx-days{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+#out li.wx-day{display:grid;grid-template-columns:auto auto 1fr;gap:2px 10px;align-items:center;padding:10px;border-radius:12px;background:var(--bg)}
+.wx-d-name{font-weight:700}.wx-d-temp{font-size:13px}.wx-d-rain,.wx-d-head,.wx-d-comfort{grid-column:1/-1;font-size:12.5px;color:var(--muted)}.wx-d-head{color:var(--ink)}
+
+/* ride sheet: waits by hour */
+.ride-forecast{margin:12px 0}
+.rf-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.rf-head h3{margin:0}
+.rf-phase{font:700 11.5px var(--body);padding:4px 8px;border-radius:99px;background:var(--off-bg)}.rf-phase.ph-live{background:var(--low-bg);color:var(--low)}
+.rf-call{display:grid;gap:2px;margin:10px 0;padding:10px 12px;border-radius:12px;background:var(--bg);border-left:6px solid var(--accent)}
+.rf-call b{font:800 18px var(--head)}.rf-call span{font-size:13px;color:var(--muted)}
+.rf-call.call-now{border-left-color:var(--low)}.rf-call.call-wait{border-left-color:var(--mid)}
+.rf-chart{display:grid;grid-template-columns:repeat(var(--n,12),minmax(0,1fr));gap:3px;height:170px;padding:4px 0 20px;align-items:stretch}
+.rf-col{display:grid;grid-template-rows:auto 1fr;position:relative;min-width:0}
+.rf-val{font-size:9.5px;font-weight:700;text-align:center;color:var(--muted);white-space:nowrap}
+.rf-track{position:relative}
+.rf-bar{position:absolute;left:12%;right:12%;bottom:0;border-radius:5px 5px 2px 2px;background:color-mix(in srgb,#5266d8 40%,transparent)}
+.rf-col.rf-past .rf-bar{background:#5266d8}.rf-col.rf-past.rf-nodata .rf-bar{background:var(--off-bg)}
+.rf-col.rf-now .rf-bar{background:#5266d8;outline:2px solid var(--ink)}
+.rf-col.rf-best .rf-bar{background:color-mix(in srgb,var(--low) 55%,transparent)}
+.rf-band{position:absolute;left:46%;width:8%;min-width:2px;background:var(--muted);opacity:.55;border-radius:2px;z-index:1}
+.rf-hr{position:absolute;bottom:-17px;left:0;right:0;text-align:center;font-size:9.5px;color:var(--muted)}
+.rf-col.rf-now .rf-hr{font-weight:800;color:var(--ink)}
+.rf-legend{font-size:11.5px;color:var(--muted)}.rf-conf{font-size:13px;font-weight:600;margin:8px 0 0}.rf-note{margin-top:4px}
+
+/* park ride rows */
+.ride-signal{display:flex;gap:10px;flex-wrap:wrap}
+.vs-usual{font-weight:700}.vs-usual.better{color:var(--low)}.vs-usual.worse{color:var(--high)}
+.trend.t-up{color:var(--high)}.trend.t-down{color:var(--low)}

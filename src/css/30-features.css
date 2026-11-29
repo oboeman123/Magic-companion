@@ -95,7 +95,7 @@ body{padding-bottom:84px}
   padding:12px 14px;border-radius:14px;background:#16204f;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.3);font-weight:600;font-size:14px}
 .toast[hidden]{display:none}.toast span{flex:1}.toast a{color:#9fb0ff;font-weight:800}
 .toast button{border:0;background:none;color:#fff;font-size:16px;min-width:32px;min-height:32px;cursor:pointer}
-/* crowd index */
+/* legacy crowd index card styles (.ci*); the v2 crowd UI lives in 60-predictions.css */
 .ci{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 16px}
 .ci-top{display:flex;align-items:center;gap:16px}
 .ci-score{flex:none;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;text-align:center;border:7px solid var(--c,var(--line));font:800 30px/1 var(--head)}

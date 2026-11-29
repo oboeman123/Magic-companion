@@ -4,10 +4,10 @@ const API_KEY = "";
 const BASE = "https://api.themeparks.wiki/v1";
 
 const PARKS = [
-  { id: "75ea578a-adc8-4116-a54d-dccb60765ef9", name: "Magic Kingdom", slug: "magic-kingdom", icon: "🏰", theme: "castle", tagline: "Where the magic begins", history: "Opened in 1971, Magic Kingdom brought the classic Disney castle park experience to Florida and became the heart of Walt Disney World." },
-  { id: "47f90d2c-e191-4239-a466-5892ef59a88b", name: "EPCOT", slug: "epcot", icon: "🌐", theme: "world", tagline: "A world of discovery", history: "Opened in 1982, EPCOT began as a celebration of innovation and world cultures, blending future-focused attractions with an international showcase." },
-  { id: "288747d1-8b4f-4a64-867e-ea7c9b27bad8", name: "Hollywood Studios", slug: "hollywood-studios", icon: "🎬", theme: "studio", tagline: "Step into the stories", history: "Opened in 1989 as Disney-MGM Studios, this park evolved from a working-studio theme into a celebration of movies, stories and immersive worlds." },
-  { id: "1c84a229-8862-4648-9c71-378ddd2c7693", name: "Animal Kingdom", slug: "animal-kingdom", icon: "🌿", theme: "wild", tagline: "Adventure is out there", history: "Opened in 1998, Animal Kingdom combines a zoological park with immersive lands, conservation storytelling and attractions inspired by the natural world." }
+  { id: "75ea578a-adc8-4116-a54d-dccb60765ef9", name: "Magic Kingdom", slug: "magic-kingdom", key: "mk", code: "MK", icon: "🏰", theme: "castle", tagline: "Where the magic begins", history: "Opened in 1971, Magic Kingdom brought the classic Disney castle park experience to Florida and became the heart of Walt Disney World." },
+  { id: "47f90d2c-e191-4239-a466-5892ef59a88b", name: "EPCOT", slug: "epcot", key: "ep", code: "EP", icon: "🌐", theme: "world", tagline: "A world of discovery", history: "Opened in 1982, EPCOT began as a celebration of innovation and world cultures, blending future-focused attractions with an international showcase." },
+  { id: "288747d1-8b4f-4a64-867e-ea7c9b27bad8", name: "Hollywood Studios", slug: "hollywood-studios", key: "hs", code: "HS", icon: "🎬", theme: "studio", tagline: "Step into the stories", history: "Opened in 1989 as Disney-MGM Studios, this park evolved from a working-studio theme into a celebration of movies, stories and immersive worlds." },
+  { id: "1c84a229-8862-4648-9c71-378ddd2c7693", name: "Animal Kingdom", slug: "animal-kingdom", key: "ak", code: "AK", icon: "🌿", theme: "wild", tagline: "Adventure is out there", history: "Opened in 1998, Animal Kingdom combines a zoological park with immersive lands, conservation storytelling and attractions inspired by the natural world." }
 ];
 
 // Popularity: [keyword in the ride name, overall rank from the combined ranking, display name]
