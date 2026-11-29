@@ -10,7 +10,13 @@
  *
  * Model: log(value) = log(base[park]) + sum_f coef[park][f] * x_f   (+ calibration multiplier)
  *   coef = shipped judgement/TPW-derived priors (crowd_priors.json), or a prior-centred ridge refit
- *   learned by the pipeline from its own archive (fit()).  See CROWD_SPEC.md.
+ *   learned at build time (tools/pipeline/fit_crowd.mjs -> priors.fitted) on Queue-Times crowd-calendar history mapped
+ *   onto this scale (see tools/pipeline/CROWD_MODEL.md for the mapping and the backtest).
+ * History features (only when the pipeline supplies them; the browser never sees Queue-Times data):
+ *   ly   = z-score of the holiday-aligned "same weekday last year" day (lyDate()), re-ranked against its own year
+ *   lyw  = mean z of last year's same-weekday days around it (+-2 weeks, same party status), ly2w = the same 2 years back
+ * Ensemble: inputs.qtForecast = {z, w} blends Queue-Times' own forecast (re-ranked the same way) into the log value
+ *   with weight w (0 until the nightly scorecard has measured that the blend helps).
  */
 (function (root) {
   "use strict";
@@ -37,6 +43,20 @@
       l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451),
       mo = Math.floor((h + l - 7 * m + 114) / 31), da = ((h + l - 7 * m + 114) % 31) + 1;
     return ymd(y, mo, da);
+  }
+  // Holiday-aligned "same day last year" (years back): moving holidays keep their offset from the holiday, the
+  // Christmas-New Year fortnight and July 4th keep the calendar date, every other day keeps the weekday (-364 days).
+  function lyDate(ds, years) {
+    years = years || 1;
+    var n = dnum(ds), y = +ds.slice(0, 4), m = +ds.slice(5, 7), d = +ds.slice(8, 10), y0 = y - years;
+    if ((m === 12 && d >= 18) || (m === 1 && d <= 4)) return dstr(ymd(y0, m, d));
+    if (m === 7 && d >= 1 && d <= 7) return dstr(ymd(y0, 7, d));
+    var anchors = [function (Y) { return nthDow(Y, 11, 4, 4); }, easter, function (Y) { return nthDow(Y, 1, 1, 3); },
+      function (Y) { return nthDow(Y, 2, 1, 3); }, function (Y) { return nthDow(Y, 5, 1, -1); }, function (Y) { return nthDow(Y, 9, 1, 1); },
+      function (Y) { return nthDow(Y, 3, 1, 3); }];
+    var lim = [7, 10, 3, 6, 3, 3, 7];
+    for (var i = 0; i < anchors.length; i++) { var a = anchors[i](y); if (Math.abs(n - a) <= lim[i]) return dstr(anchors[i](y0) + (n - a)); }
+    return dstr(n - 364 * years);
   }
   function hhmm(t) { // "HH:MM" or ISO "YYYY-MM-DDTHH:MM:SS-05:00" (local wall time) -> decimal hour
     if (t == null) return null;
@@ -193,7 +213,14 @@
     tags.forEach(function (t) { x["tag_" + t.key] = 1; });
     var covered = tags.some(function (t) { return /spring|easter|presidents|thanks|xmas|nyTail|preXmas/.test(t.key); });
     if (!covered && (ev.flOut || ev.otherOut)) x.school = clamp(ev.flOut / 8 + ev.otherOut / 16, 0, 1);
-    if (inputs.lastYear && inputs.lastYear.value > 0 && inputs.lastYear.typical > 0) x.ly = clamp(Math.log(inputs.lastYear.value / inputs.lastYear.typical), -1.2, 1.2);
+    var ly = inputs.lastYear;
+    if (ly) {
+      if (ly.z != null) x.ly = clamp(ly.z, -2.5, 2.5);
+      else if (ly.value > 0 && ly.typical > 0) x.ly = clamp(Math.log(ly.value / ly.typical), -1.2, 1.2);
+      if (ly.zw != null) x.lyw = clamp(ly.zw, -2.5, 2.5);
+      if (ly.z2w != null) x.ly2w = clamp(ly.z2w, -2.5, 2.5);
+      for (var lk in { ly: 1, lyw: 1, ly2w: 1 }) if (x[lk] === 0) x[lk] = 1e-9; // keep a present-but-average feature visible to fit()
+    }
     return { x: x, meta: meta };
   }
 
@@ -243,7 +270,8 @@
     if (key === "thunder") return "Afternoon storms likely (" + Math.round(w.thunder * 100) + "%)";
     if (key === "heat") return "Very hot (feels like " + Math.round(w.feelsMax) + "°F)";
     if (key === "school") return (ev.flOut ? ev.flOut + " of 8 Florida school districts off" : "Out-of-state schools on break") + (ev.otherOut && ev.flOut ? " (+" + ev.otherOut + " other districts)" : "");
-    if (key === "ly") return "Same week last year was " + (fx.x.ly > 0 ? "busy" : "quiet");
+    if (key === "ly" || key === "lyw" || key === "ly2w") return (key === "ly2w" ? "The same weeks two years ago were " : key === "lyw" ? "The same weeks last year were " : "The same day last year was ") + (fx.c > 0 ? "busier" : "quieter") + " than usual";
+    if (key === "qt") return "Queue-Times.com forecast: " + (fx.c > 0 ? "busier" : "quieter") + " than our own model alone";
     if (key.indexOf("dow") === 0) return DOW[+key.slice(3)] + (fx.c > 0 ? "s run busier here" : "s run quieter here");
     if (key.indexOf("tag_") === 0) { var t = fx.meta.tags.filter(function (t) { return "tag_" + t.key === key; })[0]; return t ? t.label : key; }
     return key;
@@ -253,22 +281,37 @@
   // horizonDays: 0 = today. inputs: see features(). Returns forecast object (see CROWD_SPEC.md).
   function dayForecast(park, ds, inputs, priors) {
     var p = P(priors); inputs = inputs || {};
-    var fx = features(park, ds, inputs, p), cf = coefsFor(park, p), lv = cf.b, contrib = [];
+    var fx = features(park, ds, inputs, p), cf = coefsFor(park, p), lv = cf.b, contrib = [], bk = inputs.baked;
+    // inputs.baked = a nightly-pipeline forecast (data/forecast.json): {lv: log value without weather, src, r: reasons}.
+    // It already holds the history features and the Queue-Times blend; only the weather is added here.
+    if (bk && bk.lv != null) {
+      lv = bk.lv; cf = { b: lv, coef: cf.coef, source: bk.src || cf.source };
+      (bk.r || []).forEach(function (r) { contrib.push({ key: r[0], effect: Math.log(1 + r[2] / 100), text: r[1] }); });
+    }
     for (var k in fx.x) {
+      if (bk && bk.lv != null && k !== "rain" && k !== "thunder" && k !== "heat") continue;
       var c = cf.coef[k]; if (c == null || !fx.x[k]) continue;
       var v = c * fx.x[k]; lv += v;
       if (Math.abs(v) >= 0.025) contrib.push({ key: k, effect: v });
     }
-    var dt = dayType(park, ds, fx), cal = 1, calN = 0;
-    if (cf.source === "prior" && p.calibration && p.calibration[park] && p.calibration[park][dt]) { cal = p.calibration[park][dt].mult || 1; calN = p.calibration[park][dt].n || 0; }
+    var dt = dayType(park, ds, fx), cal = 1, calN = 0, C0 = p.calibration || {};
+    // calibration learned nightly against the model that issued the forecasts (C0.source; older files: prior only)
+    if ((C0.source || "prior") === cf.source && C0[park] && C0[park][dt]) { cal = C0[park][dt].mult || 1; calN = C0[park][dt].n || 0; }
+    var qf = inputs.qtForecast, qw = bk && bk.q || 0, lvOwn = bk && bk.lo != null ? bk.lo : lv;
+    if (!bk && qf && qf.z != null && qf.w > 0) {
+      var L0 = p.levels[park] || {}, qlv = Math.log(L0.median || p.parks[park].base) + p.parks[park].sigma * clamp(qf.z, -2.5, 2.5);
+      qw = clamp(qf.w, 0, 1); lv = (1 - qw) * lv + qw * qlv;
+      if (Math.abs(lv - lvOwn) >= 0.025) contrib.push({ key: "qt", effect: lv - lvOwn });
+    }
     var value = Math.exp(lv) * cal;
     var h = inputs.horizonDays != null ? inputs.horizonDays : (inputs.today ? dnum(ds) - dnum(inputs.today) : 1);
-    var acc = accuracyFor(h, p, cf.source), sig = p.parks[park].sigma;
+    var accKey = bk && bk.acc ? bk.acc : cf.source === "fitted" && !(fx.x.ly || fx.x.lyw || fx.x.ly2w) && p.accuracy && p.accuracy.fittedNoHist ? "fittedNoHist" : cf.source;
+    var acc = accuracyFor(h, p, accKey), sig = p.parks[park].sigma;
     var spread = Math.exp(1.2816 * acc.sdz * sig);
     contrib.sort(function (a, b) { return Math.abs(b.effect) - Math.abs(a.effect); });
     var reasons = contrib.slice(0, 3).map(function (r) {
       fx.c = r.effect;
-      return { key: r.key, text: reasonText(park, r.key, fx, ds, inputs), effectPct: Math.round((Math.exp(r.effect) - 1) * 100) };
+      return { key: r.key, text: r.text || reasonText(park, r.key, fx, ds, inputs), effectPct: Math.round((Math.exp(r.effect) - 1) * 100) };
     });
     var L = levelFor(park, value, p), sc = fx.meta.sched;
     return {
@@ -278,17 +321,17 @@
       confidence: { word: acc.word, hitWithin1: acc.hit1, bandAcc: acc.band, basis: acc.basis },
       reasons: reasons, dayType: dt,
       hours: { open: sc.open, close: sc.close, len: sc.len, party: !!fx.x.party, earlyClose: sc.earlyClose, extEvening: sc.extEvening, earlyEntry: sc.earlyEntry },
-      model: { source: cf.source, calibration: Math.round(cal * 1000) / 1000, calibrationN: calN, logValue: lv }
+      model: { source: cf.source, calibration: Math.round(cal * 1000) / 1000, calibrationN: calN, logValue: lv, ownLogValue: lvOwn, qtWeight: qw, baked: !!(bk && bk.lv != null), accKey: accKey }
     };
   }
 
   function accuracyFor(h, p, source) {
-    var A = (p.accuracy && p.accuracy[source === "fitted" ? "fitted" : "prior"]) || (p.accuracy && p.accuracy.prior) || [];
+    var A = (p.accuracy && p.accuracy[source]) || (p.accuracy && p.accuracy.prior) || [];
     var row = null;
     for (var i = 0; i < A.length; i++) if (h <= A[i].maxH) { row = A[i]; break; }
     if (!row) row = A.length ? A[A.length - 1] : { hit1: null, band: null, sdz: 1.0, basis: "none" };
     var word = row.hit1 == null ? "Rough" : row.hit1 >= 0.62 ? "Good" : row.hit1 >= 0.48 ? "Fair" : "Rough";
-    return { hit1: row.hit1, band: row.band, sdz: row.sdz || 1, word: word, basis: row.basis || "" };
+    return { hit1: row.hit1, band: row.band, spearman: row.spearman, sdz: row.sdz || 1, word: word, basis: row.basis || "", key: source };
   }
 
   /* ---------------- hourly profile ---------------- */
@@ -539,7 +582,9 @@
       if (rs.length < (opts.minRows || 14)) return;
       var pc = coefsFor(park, Object.assign({}, p, { fitted: null })), names = {}, last = 0;
       var X = rs.map(function (r) { var f = features(park, r.date, r.inputs, p).x; for (var k in f) names[k] = 1; last = Math.max(last, dnum(r.date)); return f; });
-      if (rs.filter(function (r) { return r.inputs && r.inputs.lastYear; }).length < (opts.minLyRows || 60)) delete names.ly;
+      if (rs.filter(function (r) { return r.inputs && r.inputs.lastYear; }).length < (opts.minLyRows || 60)) { delete names.ly; delete names.lyw; delete names.ly2w; }
+      Object.keys(names).forEach(function (k) { var c = 0; X.forEach(function (f) { if (f[k]) c++; }); if (c < (opts.minFeatRows || 8)) delete names[k]; });
+      (opts.exclude || []).forEach(function (k) { delete names[k]; });
       var keys = Object.keys(names).sort(), m = keys.length + 1;
       var A = [], bvec = [], i, j;
       for (i = 0; i < m; i++) { A.push(new Array(m).fill(0)); bvec.push(0); }
@@ -553,7 +598,7 @@
       var sol = solve(A, bvec); if (!sol) return;
       var coef = {}; keys.forEach(function (k, ix) { coef[k] = Math.round(sol[ix + 1] * 10000) / 10000; });
       for (var k in pc.coef) if (!(k in coef)) coef[k] = pc.coef[k];
-      out[park] = { b: sol[0], coef: coef, n: rs.length, lambda: lambda, through: dstr(last) };
+      out[park] = { b: Math.round(sol[0] * 10000) / 10000, coef: coef, n: rs.length, lambda: lambda, through: dstr(last) };
     });
     return out;
   }
@@ -573,6 +618,7 @@
   // scored: [{park, date, dayType, observed, predicted}] (predicted = the prior forecast made for that day).
   function learnCalibration(scored, opts) {
     opts = opts || {}; var k0 = opts.shrink || 10, cells = {};
+    var minAbs = opts.minEffect || 0;
     scored.forEach(function (s) {
       if (!(s.observed > 0 && s.predicted > 0)) return;
       var key = s.park + "|" + s.dayType; (cells[key] = cells[key] || []).push(Math.log(s.observed / s.predicted));
@@ -581,8 +627,10 @@
     Object.keys(cells).forEach(function (key) {
       var a = cells[key], pk = key.split("|")[0], dt = key.split("|")[1], m = a.reduce(function (x, y) { return x + y; }, 0) / a.length;
       var shr = a.length / (a.length + k0);
+      if (Math.abs(m * shr) < minAbs) return;
       (out[pk] = out[pk] || {})[dt] = { mult: Math.round(Math.exp(m * shr) * 1000) / 1000, n: a.length };
     });
+    if (opts.source) out.source = opts.source;
     return out;
   }
   // Level cut points (minutes) from a list of daily values (observed, or bootstrap draws).
@@ -619,7 +667,7 @@
   }
 
   var api = {
-    version: "2.0.0",
+    version: "2.1.0",
     PARKS: PARKS, PARK_NAME: PARK_NAME,
     setPriors: function (p) { _priors = p; return api; }, getPriors: function () { return _priors; },
     dayForecast: dayForecast, liveCorrect: liveCorrect, bestPark: bestPark, goVerdict: goVerdict,
@@ -627,6 +675,7 @@
     features: features, ruleTags: ruleTags, scheduleInfo: scheduleInfo, eventInfo: eventInfo, dayType: dayType, coefsFor: coefsFor,
     fit: fit, learnCalibration: learnCalibration, levelCuts: levelCuts, lognormalCuts: lognormalCuts, spearman: spearman,
     fromTpwSchedule: fromTpwSchedule, llMedian10: llMedian10, wxPenalty: wxPenalty,
+    lyDate: lyDate,
     util: { dnum: dnum, dstr: dstr, dowOf: dowOf, fmtHour: fmtHour, normCdf: normCdf, normInv: normInv, median: median, quantile: quantile, hhmm: hhmm, easter: easter, nthDow: nthDow }
   };
   root.MC = root.MC || {}; root.MC.crowd = api;

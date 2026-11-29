@@ -1,0 +1,96 @@
+/* Turning Queue-Times crowd-calendar history and ThemeParks.wiki schedules into MC.crowd training rows and inputs.
+ *
+ * MAPPING (Queue-Times % -> our scale). Queue-Times publishes a daily crowd % per park that ranks each day against
+ * every day since 2014, so it drifts down year after year (MK yearly mean 70 in 2022, 31 in 2026). We therefore use
+ * only its ORDER: each day is re-ranked against the trailing 365 days of actuals for that park (past only, so a row
+ * never sees the future):
+ *     r = (days below + half the ties + 0.5) / (window + 1)        (0..1, the day's percentile over the last year)
+ *     z = PhiInv(r)                                                   (normal score)
+ *     level 1-10 = ceil(10 r)                                         (this park's own deciles over the last year)
+ *     value (minutes) = levels[park].median * exp(parks[park].sigma * z)   (MC.crowd's ThemeParks.wiki-minute scale)
+ * The median/sigma pair is calibrated against ThemeParks.wiki day values (nightly, see calibrateScale in nightly.mjs).
+ * None of this leaves the pipeline as per-day data: only fitted coefficients, cut points and scores are committed. */
+import { createRequire } from "node:module";
+import path from "node:path";
+import { ROOT, PARK_KEYS } from "./util.mjs";
+const require = createRequire(import.meta.url);
+export const C = require(path.join(ROOT, "src/js/05-crowd-model.js"));
+const U = C.util;
+
+export const MIN_WINDOW = 120;
+// truth[park][date] = {pct, r, z, lvl}; uses actual (non-forecast) cells only
+export function buildTruth(cal) {
+  const truth = {};
+  for (const park of PARK_KEYS) {
+    truth[park] = {};
+    const cells = (cal && cal[park]) || {};
+    const days = Object.keys(cells).filter(d => !cells[d].f && cells[d].pct != null).sort();
+    const pct = new Map(days.map(d => [U.dnum(d), cells[d].pct]));
+    for (const d of days) {
+      const n = U.dnum(d), v = pct.get(n), w = [];
+      for (let k = n - 364; k <= n; k++) if (pct.has(k)) w.push(pct.get(k));
+      if (w.length < MIN_WINDOW) continue;
+      truth[park][d] = { pct: v, ...rankOf(v, w) };
+    }
+  }
+  return truth;
+}
+export function rankOf(v, window) {
+  let below = 0, eq = 0; for (const x of window) { if (x < v) below++; else if (x === v) eq++; }
+  const r = (below + eq / 2 + 0.5) / (window.length + 1);
+  return { r, z: U.normInv(r), lvl: Math.min(10, Math.max(1, Math.ceil(r * 10))) };
+}
+// Rank a Queue-Times FORECAST % against the 365 days of actuals before `asOf` (what we would know that night).
+export function rankForecast(cal, park, pctValue, asOf) {
+  const cells = (cal && cal[park]) || {}, n = U.dnum(asOf), w = [];
+  for (let k = n - 365; k < n; k++) { const c = cells[U.dstr(k)]; if (c && !c.f && c.pct != null) w.push(c.pct); }
+  return w.length >= MIN_WINDOW ? rankOf(pctValue, w) : null;
+}
+
+// Party / special-event status of a day (MK Christmas & Halloween parties), from the TPW schedule or QT periods.
+function isParty(park, d, sched, cal) {
+  const s = sched && sched[park] && sched[park][d];
+  if (s && s.op) return (s.ev || []).some(e => /special ticketed/i.test(e[1] || "") && +String(s.op[1]).slice(11, 13) <= 20);
+  const q = cal && cal[park] && cal[park][d];
+  if (q) { const reg = q.periods.find(p => !p[0]); return q.periods.some(p => /special ticketed/i.test(p[0] || "")) && reg && +reg[2].slice(0, 2) <= 20 && +reg[2].slice(0, 2) > 6; }
+  return false;
+}
+// History features for MC.crowd (z units): ly = aligned day last year, lyw = mean of last year's same-weekday days
+// within +-2 weeks with the same party status, z2w = the same two years back. asOf limits what may be used.
+export function lastYearInput(park, d, truth, sched, cal, asOf) {
+  const T = truth[park] || {}, known = x => T[x] && (!asOf || x < asOf);
+  const party = isParty(park, d, sched, cal);
+  const win = years => {
+    const a = C.lyDate(d, years), vals = [];
+    for (let k = -14; k <= 14; k += 7) { const x = U.dstr(U.dnum(a) + k); if (known(x) && isParty(park, x, sched, cal) === party) vals.push(T[x].z); }
+    return vals.length >= 2 ? vals.reduce((p, q) => p + q, 0) / vals.length : null;
+  };
+  const a1 = C.lyDate(d, 1), out = { z: known(a1) ? T[a1].z : null, zw: win(1), z2w: win(2) };
+  return out.z == null && out.zw == null && out.z2w == null ? null : out;
+}
+
+// Schedule input for MC.crowd: ThemeParks.wiki archive first, Queue-Times calendar periods as a fallback (older years).
+export function scheduleInput(park, d, sched, cal) {
+  const s = sched && sched[park] && sched[park][d];
+  if (s && s.op) return { open: s.op[0], close: s.op[1], events: (s.ev || []).filter(e => e[0] === "TICKETED_EVENT").map(e => ({ type: e[0], description: e[1], start: e[2], end: e[3] })) };
+  const q = cal && cal[park] && cal[park][d];
+  if (q && q.periods && q.periods.length) {
+    const reg = q.periods.find(p => !p[0]); if (!reg) return null;
+    return { open: reg[1], close: reg[2], events: q.periods.filter(p => p[0]).map(p => ({ type: "TICKETED_EVENT", description: p[0], start: p[1], end: p[2] })) };
+  }
+  return null;
+}
+export function priceMaps(sched) {
+  const out = {};
+  for (const park of PARK_KEYS) { out[park] = {}; for (const [d, r] of Object.entries((sched && sched[park]) || {})) if (r.multi != null) out[park][d] = r.multi; }
+  return out;
+}
+// Full MC.crowd inputs as knowable `h` days ahead (LL prices are posted ~22 days ahead).
+export function inputsFor(park, d, ctx, h, extra) {
+  const inp = { events: ctx.events || null, horizonDays: h };
+  const s = scheduleInput(park, d, ctx.sched, ctx.cal);
+  if (s) inp.schedule = s;
+  const r = ctx.sched && ctx.sched[park] && ctx.sched[park][d];
+  if (r && r.multi != null && h <= 22) { const med = C.llMedian10(ctx.prices[park], d); if (med) inp.ll = { multi: r.multi, median10: med }; }
+  return Object.assign(inp, extra || {});
+}
