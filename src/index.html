@@ -3,92 +3,126 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#eef3f8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0e1330" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5f6fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#060a18" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Magic Companion">
+<meta name="description" content="Live waits, crowd forecasts, best park today, hourly ride predictions and weather for Walt Disney World. Unofficial fan-made companion.">
 <title>Magic Companion | Walt Disney World</title>
+<script>
+/* Appearance (System / Light / Dark) and Sun mode are applied before the first paint so the page never flashes. */
+(function () {
+  try {
+    var a = JSON.parse(localStorage.getItem("mc-appearance") || "{}") || {}, r = document.documentElement;
+    if (a.sun) { r.setAttribute("data-theme", "light"); r.setAttribute("data-sun", ""); }
+    else if (a.theme === "light" || a.theme === "dark") r.setAttribute("data-theme", a.theme);
+  } catch (e) { /* storage blocked: follow the system */ }
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Fonts load without blocking first paint (important on weak park signal). The system font stack shows until they arrive. -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Hanken+Grotesk:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Hanken+Grotesk:wght@400;500;600&display=swap"></noscript>
+<!-- Fonts load without blocking first paint (important on weak park signal). The system font stack shows until they arrive.
+     Only the weights the stylesheet uses: Bricolage Grotesque 700/800 (display), Hanken Grotesk 400/500/600/700 (text). -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap"></noscript>
 <style>
 <!--@build:css-->
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div>
-      <h1>Magic Companion</h1>
-      <div class="sub" id="updated" role="status">Your Walt Disney World companion · live waits, park info, dining and trip plans.</div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar" id="topbar">
+  <div class="tb-row">
+    <button class="tb-back icon-btn" id="tbBack" type="button" aria-label="Back" data-icon="back" hidden></button>
+    <div class="tb-titles">
+      <h1 class="tb-title" id="pageTitle">Today</h1>
+      <div class="tb-fresh" id="fresh"><i class="fresh-dot" aria-hidden="true"></i><span id="updated" role="status">Loading live waits…</span></div>
     </div>
-    <button id="refresh" type="button" aria-label="Refresh wait times">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
-      <span class="rlabel">Refresh</span>
-    </button>
-  </header>
+    <button id="refresh" class="icon-btn tb-refresh" type="button" aria-label="Refresh wait times" data-icon="refresh"></button>
+  </div>
+  <nav class="seg park-seg" id="parkSeg" aria-label="Choose a park" hidden>
+    <a href="#magic-kingdom" data-park="magic-kingdom" aria-label="Magic Kingdom">MK</a>
+    <a href="#epcot" data-park="epcot" aria-label="EPCOT">EP</a>
+    <a href="#hollywood-studios" data-park="hollywood-studios" aria-label="Hollywood Studios">HS</a>
+    <a href="#animal-kingdom" data-park="animal-kingdom" aria-label="Animal Kingdom">AK</a>
+  </nav>
+</header>
 
-  <nav class="nav" aria-label="Main"><button class="tab home" id="homeTab" type="button">At a glance</button><span class="nav-sep" aria-hidden="true"></span><div class="tabs" id="tabs"></div></nav>
-
+<main class="wrap" id="main" tabindex="-1">
   <div class="detail" id="detail" hidden>
     <div id="parkHero"></div>
-    <div class="tools">
-      <input type="search" id="q" placeholder="Search rides" aria-label="Search rides">
-      <select id="sort" aria-label="Sort rides">
-        <option value="longest">Longest wait first</option>
-        <option value="shortest">Shortest wait first</option>
-        <option value="popular">Most popular first</option>
-        <option value="name">A to Z</option>
-      </select>
-      <label><input type="checkbox" id="hideClosed"> Hide closed</label>
+    <div class="tools ride-tools" role="search">
+      <label class="search"><span class="sr">Search rides</span><input type="search" id="q" placeholder="Search rides" enterkeyhint="search"></label>
+      <div class="tool-row">
+        <label class="select-pill"><span class="sr">Sort rides</span>
+          <select id="sort">
+            <option value="longest">Longest wait</option>
+            <option value="shortest">Shortest wait</option>
+            <option value="popular">Most popular</option>
+            <option value="name">A to Z</option>
+          </select>
+        </label>
+        <label class="toggle-chip"><input type="checkbox" id="hideClosed"><span>Hide closed</span></label>
+      </div>
     </div>
-    <div class="summary" id="summary"></div>
   </div>
   <div class="detail" id="dining" hidden>
-    <div class="tools">
-      <input type="search" id="dq" placeholder="Search restaurants" aria-label="Search restaurants">
-      <select id="party" aria-label="Party size">
-        <option value="1">Party of 1</option><option value="2" selected>Party of 2</option>
-        <option value="3">Party of 3</option><option value="4">Party of 4</option>
-        <option value="5">Party of 5</option><option value="6">Party of 6</option>
-        <option value="7">Party of 7</option><option value="8">Party of 8</option>
-      </select>
-      <select id="dsort" aria-label="Sort restaurants"><option value="best">Best bets first</option><option value="wait">Shortest wait first</option></select>
-      <label><input type="checkbox" id="walkOnly" checked> Walk-up times only</label>
+    <div class="tools" role="search">
+      <label class="search"><span class="sr">Search restaurants</span><input type="search" id="dq" placeholder="Search restaurants" enterkeyhint="search"></label>
+      <div class="tool-row">
+        <label class="select-pill"><span class="sr">Party size</span>
+          <select id="party">
+            <option value="1">Party of 1</option><option value="2" selected>Party of 2</option>
+            <option value="3">Party of 3</option><option value="4">Party of 4</option>
+            <option value="5">Party of 5</option><option value="6">Party of 6</option>
+            <option value="7">Party of 7</option><option value="8">Party of 8</option>
+          </select>
+        </label>
+        <label class="select-pill"><span class="sr">Sort restaurants</span>
+          <select id="dsort"><option value="best">Best bets</option><option value="wait">Shortest wait</option></select>
+        </label>
+        <label class="toggle-chip"><input type="checkbox" id="walkOnly" checked><span>Walk-up times</span></label>
+      </div>
     </div>
     <div class="summary" id="dsum"></div>
-    <p class="note">Walk-up wait is the posted wait for a table without a reservation. It changes quickly, so refresh before you head over. Tap a restaurant for its page with photos, menu and details, plus a button to open it in My Disney Experience (Disney’s site on iPhone), or tap <b>Menu</b> for its menu, waits by party size and rating.</p>
   </div>
-  <div class="detail" id="shows" hidden style="max-width:none">
+  <div class="detail" id="shows" hidden>
     <div class="swrap">
-      <div class="cal" id="cal" aria-label="Show calendar"></div>
+      <div class="cal card" id="cal" aria-label="Show calendar"></div>
       <div>
         <h2 class="daytitle" id="dayTitle" aria-live="polite"></h2>
         <div class="dayhours" id="dayHours"></div>
-        <div class="tools">
-          <input type="search" id="sq" placeholder="Search shows" aria-label="Search shows">
-          <select id="spark" aria-label="Filter by park">
-            <option value="all">All parks</option>
-            <option value="75ea578a-adc8-4116-a54d-dccb60765ef9">Magic Kingdom</option>
-            <option value="47f90d2c-e191-4239-a466-5892ef59a88b">EPCOT</option>
-            <option value="288747d1-8b4f-4a64-867e-ea7c9b27bad8">Hollywood Studios</option>
-            <option value="1c84a229-8862-4648-9c71-378ddd2c7693">Animal Kingdom</option>
-          </select>
-          <select id="stype" aria-label="Filter by type">
-            <option value="all">Parades, shows &amp; fireworks</option>
-            <option value="parade">Parades</option>
-            <option value="show">Shows</option>
-            <option value="fire">Fireworks</option>
-          </select>
-          <select id="ssort" aria-label="Sort showtimes">
-            <option value="time">Sort by time</option>
-            <option value="park">Sort by park, then time</option>
-            <option value="name">Sort A to Z</option>
-          </select>
-          <label id="doneLabel"><input type="checkbox" id="shideDone" checked> Hide finished</label>
+        <div class="tools" role="search">
+          <label class="search"><span class="sr">Search shows</span><input type="search" id="sq" placeholder="Search shows" enterkeyhint="search"></label>
+          <div class="tool-row">
+            <label class="select-pill"><span class="sr">Filter by park</span>
+              <select id="spark">
+                <option value="all">All parks</option>
+                <option value="75ea578a-adc8-4116-a54d-dccb60765ef9">Magic Kingdom</option>
+                <option value="47f90d2c-e191-4239-a466-5892ef59a88b">EPCOT</option>
+                <option value="288747d1-8b4f-4a64-867e-ea7c9b27bad8">Hollywood Studios</option>
+                <option value="1c84a229-8862-4648-9c71-378ddd2c7693">Animal Kingdom</option>
+              </select>
+            </label>
+            <label class="select-pill"><span class="sr">Filter by type</span>
+              <select id="stype">
+                <option value="all">Everything</option>
+                <option value="parade">Parades</option>
+                <option value="show">Shows</option>
+                <option value="fire">Fireworks</option>
+              </select>
+            </label>
+            <label class="select-pill"><span class="sr">Sort showtimes</span>
+              <select id="ssort">
+                <option value="time">By time</option>
+                <option value="park">By park</option>
+                <option value="name">A to Z</option>
+              </select>
+            </label>
+            <label class="toggle-chip" id="doneLabel"><input type="checkbox" id="shideDone" checked><span>Hide finished</span></label>
+          </div>
         </div>
         <div class="summary" id="ssum"></div>
         <p class="note" id="snote"></p>
@@ -98,42 +132,46 @@
   </div>
   <div class="hero-slot" id="bestPark" hidden></div>
   <div class="hours" id="hours" hidden></div>
-  <div class="wx" id="wx" hidden></div>
+  <div class="wx card" id="wx" hidden></div>
   <!-- No aria-live here: the whole region is redrawn on every refresh, which made screen readers read the entire page aloud. -->
   <div id="out"></div>
 
-  <button class="map-fab" id="mapFab" type="button" aria-haspopup="dialog"><span aria-hidden="true">🗺️</span> <span id="mapFabText">Park map</span></button>
-  <div class="map-sheet" id="mapSheet" role="dialog" aria-modal="true" aria-label="Park map" hidden>
-    <div class="map-head">
-      <select id="mapPark" aria-label="Park shown on the map"></select>
-      <button type="button" id="mapLocate" class="map-btn">📍 Find me</button>
-      <button type="button" id="mapClose" class="map-btn map-x" aria-label="Close map">✕</button>
-    </div>
-    <div class="map-filters" role="group" aria-label="Show on the map">
-      <button type="button" class="map-chip" data-k="A" aria-pressed="true">🎢 Rides</button>
-      <button type="button" class="map-chip" data-k="R" aria-pressed="true">🍴 Dining</button>
-      <button type="button" class="map-chip" data-k="S" aria-pressed="false">🎭 Shows</button>
-    </div>
-    <div class="map-canvas" id="mapCanvas"></div>
-    <div class="map-status" id="mapStatus" role="status"></div>
-    <div class="map-near" id="mapNear"></div>
-  </div>
-  <div class="sheet-back" id="sheetBack" hidden></div>
-  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
-    <button class="sheet-x" id="sheetClose" type="button" aria-label="Close">&times;</button>
-    <h2 id="sheetTitle"></h2>
-    <div class="ssub" id="sheetSub"></div>
-    <div id="sheetBody"></div>
-  </div>
-
-  <footer>
-    Park hours and showtimes come from the parks’ posted schedules and can change without notice. Showtimes for future dates are estimates until the park posts them.<br>
-    Waits are posted estimates and may be incomplete. Crowd levels, best-park picks and hourly ride predictions are forecasts from park schedules, a sourced event calendar, the weather and medians of recent posted waits; they are estimates, not official Disney data, and are re-scored as the app collects its own data. Comfort scores are estimates too.<br>
-    Restaurant ratings are <a href="https://touringplans.com/walt-disney-world/dining/ratings" target="_blank" rel="noopener">TouringPlans</a> reader surveys (share of thumbs-up), saved in this page in October 2026, and change over time.<br>
-    <a href="https://www.themeparks.wiki/" target="_blank" rel="noopener">Powered by ThemeParks.wiki</a> · Weather from the <a href="https://www.weather.gov/" target="_blank" rel="noopener">National Weather Service</a> (backup: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a>) · Climate normals from NOAA NCEI and Iowa Environmental Mesonet<br>
-    Trip plans are saved locally in this browser. They do not sync between devices.<br>
+  <footer class="foot" id="foot">
     Unofficial fan-made companion; not affiliated with or endorsed by The Walt Disney Company.
+    <a href="#about">About &amp; data sources</a>
   </footer>
+</main>
+
+<nav class="tabbar" id="tabbar" aria-label="Main">
+  <a class="tab" id="tabToday" href="#glance" data-icon="today"><span>Today</span></a>
+  <a class="tab" id="tabParks" href="#magic-kingdom" data-icon="parks"><span>Parks</span></a>
+  <a class="tab" id="tabCal" href="#calendar" data-icon="calendar"><span>Calendar</span></a>
+  <button class="tab" id="tabMap" type="button" data-icon="map" aria-haspopup="dialog"><span>Map</span></button>
+  <a class="tab" id="tabMore" href="#more" data-icon="more"><span>More</span></a>
+</nav>
+
+<div class="map-sheet" id="mapSheet" role="dialog" aria-modal="true" aria-label="Park map" hidden>
+  <div class="map-head">
+    <label class="select-pill map-park"><span class="sr">Park shown on the map</span><select id="mapPark"></select></label>
+    <button type="button" id="mapLocate" class="map-btn" data-icon="locate"><span>Find me</span></button>
+    <button type="button" id="mapClose" class="map-btn map-x icon-btn" aria-label="Close map" data-icon="x"></button>
+  </div>
+  <div class="map-filters" role="group" aria-label="Show on the map">
+    <button type="button" class="map-chip" data-k="A" aria-pressed="true">Rides</button>
+    <button type="button" class="map-chip" data-k="R" aria-pressed="true">Dining</button>
+    <button type="button" class="map-chip" data-k="S" aria-pressed="false">Shows</button>
+  </div>
+  <div class="map-canvas" id="mapCanvas"></div>
+  <div class="map-status" id="mapStatus" role="status"></div>
+  <div class="map-near" id="mapNear"></div>
+</div>
+<div class="sheet-back" id="sheetBack" hidden></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+  <div class="sheet-grab" id="sheetGrab" aria-hidden="true"><i></i></div>
+  <button class="sheet-x icon-btn" id="sheetClose" type="button" aria-label="Close" data-icon="x"></button>
+  <h2 id="sheetTitle"></h2>
+  <div class="ssub" id="sheetSub"></div>
+  <div id="sheetBody"></div>
 </div>
 
 <!--MENU-DATA-START--><script type="application/json" id="menuData"></script><!--MENU-DATA-END-->

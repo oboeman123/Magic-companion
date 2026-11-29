@@ -7,15 +7,9 @@ function tone(r) {
 const statusText = s => ({ OPERATING: "Open", DOWN: "Down", CLOSED: "Closed", REFURBISHMENT: "Refurb", STALE: "No current data" }[s] || "No data");
 
 function badge(r) {
-  const b = el("div", "wait " + (r ? tone(r) : "off"));
-  if (r && open(r) && r.wait !== null) {
-    b.appendChild(el("span", "n", String(r.wait)));
-    b.appendChild(el("span", "u", "min"));
-  } else {
-    b.classList.add("t");
-    b.textContent = r ? (open(r) ? "Open" : statusText(r.status)) : "No data";
-  }
-  return b;
+  if (r && open(r) && r.wait !== null) return waitPill(r.wait);
+  if (r && r.status === "DOWN") return textPill("Down", "down");
+  return textPill(r ? (open(r) ? "Open" : statusText(r.status)) : "No data");
 }
 
 const popPoints = rank => Math.max(0, 100 - (rank - 1) * 3);

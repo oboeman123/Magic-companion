@@ -1,0 +1,148 @@
+/* ==========================================================================
+   Magic Companion design tokens
+   "Sunlit utility" by day (crisp, high contrast, calm, readable one-handed in Florida sun),
+   a luminous night-park palette after dark, and a high-contrast Sun mode.
+   Every text/background pair below was checked for WCAG AA (ratios in the comments).
+
+   Type   7 sizes (--fs-1..7): 12 13 15 17 20 28 40 px. Bricolage Grotesque 700/800 for display,
+          Hanken Grotesk 400/500/600/700 for text. Waits and times use tabular figures.
+   Space  4-point scale (--s-1..--s-10).
+   Radius 4 values: --r-sm 8, --r-md 14, --r-lg 22, --r-pill.
+   Depth  2 elevations: --e-1 (resting cards), --e-2 (floating: sheets, bars, toasts).
+   Motion --dur-1 150 ms, --dur-2 240 ms, --ease, --spring; all off under prefers-reduced-motion.
+   ========================================================================== */
+:root {
+  color-scheme: light;
+  /* surfaces */
+  --bg: #f5f6fa;            /* page */
+  --surface: #ffffff;       /* cards, rows */
+  --surface-2: #eceff6;     /* insets, tracks, quiet buttons */
+  --surface-3: #e3e7f0;     /* pressed, closed/"off" pills */
+  --line: #dde2ec;          /* hairlines */
+  --line-strong: #c3cad9;
+  --scrim: rgba(6, 10, 28, .48);
+  --bar: rgba(250, 251, 253, .9);   /* translucent top/tab bars */
+  /* text: ink 18.4:1, ink-2 8.3:1, ink-3 5.6:1 on --surface (5.2:1 on --bg, 4.9:1 on --surface-2) */
+  --ink: #0b1230;
+  --ink-2: #454d6b;
+  --ink-3: #5f6785;
+  /* action: accent 7.1:1 on white; white on accent 7.1:1; accent on accent-soft 6.0:1 */
+  --accent: #3245d6;
+  --accent-ink: #ffffff;
+  --accent-soft: #e7eaff;
+  /* status text on --surface: good 5.4, bad 5.9, warn 5.9 */
+  --good: #1d7a3a; --good-soft: #e3f4e8;
+  --bad: #c0262d;  --bad-soft: #fde8e8;
+  --warn: #8a5a00; --warn-soft: #fdf1d6;
+  --info: #1f5fa8; --info-soft: #e4effb;
+  /* crowd level / wait scale (teal, green, amber, orange, magenta), always shown with its number and word.
+     Fill + on-fill text: 5.1, 5.1, 9.7, 4.7, 6.4 : 1.  Text-on-surface variant (--lv-text): 5.1, 5.1, 5.9, 4.7, 6.4 : 1 */
+  --lv0: #0b7a83; --lv0-on: #ffffff; --lv0-text: #0b7a83;
+  --lv1: #2d7d32; --lv1-on: #ffffff; --lv1-text: #2d7d32;
+  --lv2: #f4b324; --lv2-on: #1d1600; --lv2-text: #8a5a00;
+  --lv3: #c2500a; --lv3-on: #ffffff; --lv3-text: #c2500a;
+  --lv4: #b8135a; --lv4-on: #ffffff; --lv4-text: #b8135a;
+  --off: #e3e7f0; --off-on: #454d6b;           /* closed / no wait: 6.7:1 */
+  /* parks (text-safe on white: 6.7, 4.8, 5.7, 5.3 : 1) */
+  --mk: #5a3fd6; --ep: #007f86; --hs: #c2255c; --ak: #2b7a3d;
+  /* hero glow (decorative only) */
+  --glow-a: rgba(91, 108, 255, .16);
+  --glow-b: rgba(255, 140, 90, .16);
+  --glow-c: rgba(0, 170, 170, .10);
+  /* map tokens for the map module */
+  --map-land: #eef0e6; --map-water: #bfdcf2; --map-path: #ffffff; --map-building: #dfe1e8; --map-green: #d3e8c8;
+  --map-pin-ring: #ffffff; --map-me: #2563eb;
+
+  /* type */
+  --font-display: "Bricolage Grotesque", ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-text: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fs-1: 12px;  /* caption, labels */
+  --fs-2: 13px;  /* footnote, meta */
+  --fs-3: 15px;  /* secondary body */
+  --fs-4: 17px;  /* body, row titles */
+  --fs-5: 20px;  /* section titles, top bar */
+  --fs-6: 28px;  /* hero titles */
+  --fs-7: 40px;  /* big numbers */
+  --lh-tight: 1.15; --lh: 1.4;
+  --w-reg: 400; --w-med: 500; --w-semi: 600; --w-bold: 700; --w-heavy: 800;
+
+  /* space (4 pt) */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px; --s-6: 24px; --s-8: 32px; --s-10: 40px;
+  --gutter: 16px;
+  /* radius */
+  --r-sm: 8px; --r-md: 14px; --r-lg: 22px; --r-pill: 999px;
+  /* elevation */
+  --e-1: 0 1px 2px rgba(11, 18, 48, .05), 0 2px 8px rgba(11, 18, 48, .04);
+  --e-2: 0 10px 30px rgba(11, 18, 48, .14), 0 2px 6px rgba(11, 18, 48, .08);
+  /* motion */
+  --dur-1: 150ms; --dur-2: 240ms;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --spring: cubic-bezier(.32, .72, 0, 1);
+  /* chrome sizes */
+  --topbar-h: 56px;
+  --tabbar-h: 58px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+  --tap: 44px;
+}
+
+/* ---------- Night park (dark): luminous, deep navy-black ---------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #060a18; --surface: #0e1430; --surface-2: #161d3f; --surface-3: #1d2550;
+    --line: #232b52; --line-strong: #323c6c; --scrim: rgba(0, 0, 0, .6); --bar: rgba(9, 13, 32, .88);
+    /* ink 16.1, ink-2 8.7, ink-3 5.8 : 1 on --surface */
+    --ink: #eef1ff; --ink-2: #aab2d8; --ink-3: #8890b8;
+    /* accent 7.2:1 on surface; accent-ink on accent 7.8:1 */
+    --accent: #8f9cff; --accent-ink: #070b1c; --accent-soft: #1c2456;
+    --good: #5fd38a; --good-soft: #10301f; --bad: #ff7a7f; --bad-soft: #3a1520; --warn: #ffc845; --warn-soft: #332810; --info: #7cb6ff; --info-soft: #132a4a;
+    /* dark-on-fill: 9.2, 10.1, 12.3, 8.4, 7.1 : 1; as text on surface: 8.7, 9.5, 11.7, 8.0, 6.7 : 1 */
+    --lv0: #3cc5cf; --lv0-on: #06101f; --lv0-text: #3cc5cf;
+    --lv1: #62d36f; --lv1-on: #06101f; --lv1-text: #62d36f;
+    --lv2: #ffc845; --lv2-on: #06101f; --lv2-text: #ffc845;
+    --lv3: #ff8f52; --lv3-on: #06101f; --lv3-text: #ff8f52;
+    --lv4: #ff6b9a; --lv4-on: #06101f; --lv4-text: #ff6b9a;
+    --off: #1d2550; --off-on: #aab2d8;
+    --mk: #a594ff; --ep: #4fd1d6; --hs: #ff7aa8; --ak: #72d68a;
+    --glow-a: rgba(110, 96, 255, .30); --glow-b: rgba(255, 120, 170, .16); --glow-c: rgba(40, 200, 210, .14);
+    --map-land: #10162e; --map-water: #0b2a44; --map-path: #2a3360; --map-building: #1a2142; --map-green: #10291f;
+    --map-pin-ring: #0e1430; --map-me: #7cb6ff;
+    --e-1: 0 1px 0 rgba(255, 255, 255, .03) inset, 0 0 0 1px rgba(255, 255, 255, .02);
+    --e-2: 0 16px 40px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 255, 255, .05);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #060a18; --surface: #0e1430; --surface-2: #161d3f; --surface-3: #1d2550;
+  --line: #232b52; --line-strong: #323c6c; --scrim: rgba(0, 0, 0, .6); --bar: rgba(9, 13, 32, .88);
+  --ink: #eef1ff; --ink-2: #aab2d8; --ink-3: #8890b8;
+  --accent: #8f9cff; --accent-ink: #070b1c; --accent-soft: #1c2456;
+  --good: #5fd38a; --good-soft: #10301f; --bad: #ff7a7f; --bad-soft: #3a1520; --warn: #ffc845; --warn-soft: #332810; --info: #7cb6ff; --info-soft: #132a4a;
+  --lv0: #3cc5cf; --lv0-on: #06101f; --lv0-text: #3cc5cf;
+  --lv1: #62d36f; --lv1-on: #06101f; --lv1-text: #62d36f;
+  --lv2: #ffc845; --lv2-on: #06101f; --lv2-text: #ffc845;
+  --lv3: #ff8f52; --lv3-on: #06101f; --lv3-text: #ff8f52;
+  --lv4: #ff6b9a; --lv4-on: #06101f; --lv4-text: #ff6b9a;
+  --off: #1d2550; --off-on: #aab2d8;
+  --mk: #a594ff; --ep: #4fd1d6; --hs: #ff7aa8; --ak: #72d68a;
+  --glow-a: rgba(110, 96, 255, .30); --glow-b: rgba(255, 120, 170, .16); --glow-c: rgba(40, 200, 210, .14);
+  --map-land: #10162e; --map-water: #0b2a44; --map-path: #2a3360; --map-building: #1a2142; --map-green: #10291f;
+  --map-pin-ring: #0e1430; --map-me: #7cb6ff;
+  --e-1: 0 1px 0 rgba(255, 255, 255, .03) inset, 0 0 0 1px rgba(255, 255, 255, .02);
+  --e-2: 0 16px 40px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 255, 255, .05);
+}
+
+/* ---------- Sun mode: maximum contrast for bright sunlight (always light) ----------
+   Pure white page, near-black ink (20:1), darker secondary text (14.9:1 / 11.8:1), heavier hairlines,
+   no translucency, no decorative glow, slightly larger small text. */
+:root[data-sun] {
+  color-scheme: light;
+  --bg: #ffffff; --surface: #ffffff; --surface-2: #eef0f5; --surface-3: #dfe3ec;
+  --line: #9aa3b8; --line-strong: #5f6785; --bar: #ffffff;
+  --ink: #000814; --ink-2: #1f2640; --ink-3: #2f3654;
+  --accent: #1f2fb8; --accent-ink: #ffffff; --accent-soft: #e2e6ff;
+  --glow-a: transparent; --glow-b: transparent; --glow-c: transparent;
+  --fs-1: 13px; --fs-2: 14px; --fs-3: 16px;
+  --e-1: 0 0 0 1.5px #5f6785; --e-2: 0 0 0 2px #000814;
+}

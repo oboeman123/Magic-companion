@@ -92,23 +92,23 @@ async function autoLocate() {
 const locErr = e => e && e.code === 1 ? "Location is off for this site. Allow it in your browser settings to see where you are."
   : e && e.code === 3 ? "Your phone didn’t find your location in time. Tap Find me to try again."
   : (e && e.message) || "Your location isn’t available right now.";
+// The Map tab shows a green dot while you're inside a park (location already allowed), and is the current tab while the map is open.
 function updateFab() {
-  const fab = $("mapFab"), hp = herePark();
-  fab.hidden = mapOpen;
-  fab.classList.toggle("here", !!hp);
-  $("mapFabText").textContent = hp ? `You’re in ${hp.name}` : "Park map";
-  fab.setAttribute("aria-label", hp ? `You’re in ${hp.name}. Open the park map` : "Open the park map");
+  const t = $("tabMap"), hp = herePark();
+  t.classList.toggle("here", !!hp);
+  t.setAttribute("aria-label", hp ? `Park map. You’re in ${hp.name}` : "Park map");
+  syncTabs();
 }
 // The "You're in …" banner on the main page and that park's page.
 function hereBanner(park) {
   const hp = herePark();
   if (!hp || (park && park.id !== hp.id)) return null;
   const box = el("section", "here-banner"), t = el("div");
-  t.appendChild(el("b", "", `📍 You’re in ${hp.name}`));
+  const tb = el("b"); tb.appendChild(icon("pin")); tb.appendChild(document.createTextNode(` You’re in ${hp.name}`)); t.appendChild(tb);
   const best = bestFromHere(hp, 1)[0];
   if (!geo[hp.id]) ensureGeo(hp).then(() => { if (!mapOpen && herePark() === hp && (isGlance() || currentPark() === hp)) render(); }).catch(() => {});
   t.appendChild(el("small", "", best ? `Best next ride from here: ${best.r.name} · ${best.walk} min walk + ${best.r.wait} min wait` : "Open the map to see what’s around you."));
-  const b = el("button", "", "Open map"); b.type = "button"; b.onclick = () => openMap(hp, null, b);
+  const b = el("button", "btn", "Open map"); b.type = "button"; b.onclick = () => openMap(hp, null, b);
   box.append(t, b);
   return box;
 }
@@ -301,7 +301,7 @@ function renderNear(park, force) {
     bestFromHere(park, 6).forEach((x, i) => {
       const b = go(x.r.id, `${x.r.name}: ${x.walk} minute walk, ${x.r.wait} minute wait`);
       if (i === 0) b.classList.add("best");
-      b.append(el("b", "", x.r.name), el("span", "", `🚶 ${x.walk} min · ⏱ ${x.r.wait} min`));
+      b.append(el("b", "", x.r.name), el("span", "", `${x.walk} min walk · ${x.r.wait} min wait`));
       box.appendChild(b);
     });
     const g = geo[park.id], me = [here.lat, here.lon];
@@ -311,7 +311,7 @@ function renderNear(park, force) {
       food.forEach(x => {
         const w = typeof x.r.avail[2] === "number" ? ` · walk-up ${x.r.avail[2]} min` : "";
         const b = go(x.r.id, `${x.r.name}: ${walkMin(x.m)} minute walk`);
-        b.append(el("b", "", x.r.name), el("span", "", `🚶 ${walkMin(x.m)} min${w}`));
+        b.append(el("b", "", x.r.name), el("span", "", `${walkMin(x.m)} min walk${w}`));
         box.appendChild(b);
       });
     }
@@ -320,7 +320,7 @@ function renderNear(park, force) {
     box.appendChild(el("h3", "", "Shortest waits right now"));
     d.rides.filter(r => r.status === "OPERATING" && typeof r.wait === "number").sort((a, z) => a.wait - z.wait || (a.rank || 999) - (z.rank || 999)).slice(0, 6).forEach(r => {
       const b = go(r.id, `${r.name}: ${r.wait} minute wait`);
-      b.append(el("b", "", r.name), el("span", "", `⏱ ${r.wait} min`));
+      b.append(el("b", "", r.name), el("span", "", `${r.wait} min wait`));
       box.appendChild(b);
     });
     box.appendChild(el("p", "note", here ? "Once you’re inside the park, this list ranks rides by walking time from you plus the wait."
@@ -341,7 +341,6 @@ function closeMap(fromNav) {
 PARKS.forEach(p => $("mapPark").appendChild(new Option(p.name, p.id)));
 $("mapPark").addEventListener("change", () => { const p = PARKS.find(x => x.id === $("mapPark").value); mapFocus = null; followMe = herePark() === p; if (lmap) drawPark(p); else renderNear(p); });
 $("mapClose").onclick = () => closeMap();
-$("mapFab").onclick = () => openMap(null, null, $("mapFab"));
 $("mapLocate").onclick = () => {
   setMapStatus("Finding you…");
   locateOnce().then(() => {
@@ -387,10 +386,13 @@ const scrollAt = {};   // last scroll position of each page, so Back from a rest
 window.addEventListener("hashchange", e => {
   const from = new URL(e.oldURL).hash, to = location.hash;
   scrollAt[from] = window.scrollY;
+  prevRoute = routeKeyOf(from);
   acClose(); if (sheetOpen) closeSheet(true); closeMap(true);
   render();
   window.scrollTo(0, from.startsWith("#r/") && scrollAt[to] ? scrollAt[to] : 0);
+  const m = $("main"); m.classList.remove("page-in"); void m.offsetWidth; m.classList.add("page-in");
 });
+$("main").addEventListener("animationend", e => { if (e.target === $("main")) $("main").classList.remove("page-in"); });
 
 // Text boxes redraw on "input" (after a short pause while typing); menus and checkboxes redraw on "change".
 // Listening to both for everything meant each change drew the page twice, and each keystroke redrew it immediately.
