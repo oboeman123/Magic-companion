@@ -1,0 +1,57 @@
+# Build the site and publish it to GitHub Pages. Runs when someone pushes app changes to main, on demand, and from the
+# nightly workflow (workflow_call) after it commits fresh data. Pushes made by the nightly job itself use GITHUB_TOKEN,
+# which never triggers other workflows, so there is no double deploy.
+name: deploy
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "data/notes/**"
+      - "**.md"
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the latest main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build the site
+        run: python3 tools/build.py --site dist
+
+      - name: Upload the Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

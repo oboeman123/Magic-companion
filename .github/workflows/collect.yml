@@ -1,0 +1,80 @@
+# Every 15 minutes while the parks are open (about 7 AM to 1 AM Eastern in both EST and EDT: 11:00-06:59 UTC),
+# snapshot live waits from ThemeParks.wiki and Queue-Times (and the NWS observation once an hour).
+#
+# Storage: the GitHub Actions cache, never the repository. Raw responses (2 days) and compact 15-minute samples
+# (35 days) are restored, extended and saved again as a new cache entry each run; older entries are deleted.
+# Why not a data branch: ThemeParks.wiki's free terms do not allow republishing its data "as data", and per-ride
+# 15-minute waits in a public branch would be exactly that (the same goes for Queue-Times' feed). Actions caches of a
+# public repository cannot be downloaded by the public (only workflow runs can restore them), and 96 commits a day
+# would bury the history. The nightly job turns the samples into DERIVED daily aggregates and commits those.
+name: collect
+
+on:
+  schedule:
+    - cron: "7,22,37,52 0-6,11-23 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write          # delete old cache entries; re-enable the nightly workflow (60-day inactivity guard)
+
+concurrency:
+  group: collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Check out the pipeline code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            tools/pipeline
+            src/js
+
+      - name: Set up Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Restore the collector store
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/collector
+          key: collector-${{ github.run_id }}
+          restore-keys: |
+            collector-
+
+      - name: Take a snapshot
+        env:
+          PIPELINE_CONTACT: ${{ github.server_url }}/${{ github.repository }}
+        run: |
+          for attempt in 1 2; do
+            node tools/pipeline/collect.mjs && exit 0
+            echo "collect failed (attempt $attempt), retrying in 20 s"; sleep 20
+          done
+          exit 1
+
+      - name: Save the collector store
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .cache/collector
+          key: collector-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Delete older collector cache entries (keep the newest 4)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh cache list --repo "$GITHUB_REPOSITORY" --key collector- --sort created_at --order desc --limit 100 --json id --jq '.[4:][].id' \
+            | while read -r id; do gh cache delete "$id" --repo "$GITHUB_REPOSITORY" >/dev/null || true; done
+
+      - name: Keep the nightly workflow enabled
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/nightly.yml/enable" >/dev/null || echo "could not re-enable nightly.yml (not fatal)"

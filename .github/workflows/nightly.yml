@@ -1,0 +1,180 @@
+# Nightly learning run, ~3:35 AM Eastern (08:35 UTC = 3:35 AM EST / 4:35 AM EDT), after every park has closed.
+# Scores yesterday's forecasts, recalibrates, refits monthly, rebuilds ride curves, writes the next 70 days of
+# forecasts and the maintainer notes (data/notes/), commits the DERIVED outputs, then deploys GitHub Pages and
+# (optionally) Netlify. On Sundays it also refreshes the dining data and the park maps.
+# Raw downloads (ThemeParks.wiki history, Queue-Times calendar pages) stay in the Actions cache, never in git.
+name: nightly
+
+on:
+  schedule:
+    - cron: "35 8 * * *"
+  workflow_dispatch:
+    inputs:
+      refit:
+        description: "Refit the crowd model tonight (the backtest still decides whether it ships)"
+        type: boolean
+        default: false
+      weekly:
+        description: "Also run the weekly dining + park map refresh"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write         # commit the derived data
+  actions: write          # cache entries; re-enable workflows (60-day inactivity guard)
+  pages: write            # deploy job (via deploy.yml)
+  id-token: write
+
+concurrency:
+  group: nightly
+  cancel-in-progress: false
+
+jobs:
+  learn:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      weekly: ${{ steps.when.outputs.weekly }}
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Set up Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Is this the weekly run?
+        id: when
+        run: |
+          if [ "$(date -u +%u)" = "7" ] || [ "${{ inputs.weekly }}" = "true" ]; then echo "weekly=true" >> "$GITHUB_OUTPUT"; else echo "weekly=false" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Restore the pipeline store (raw history, calendar pages)
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            .cache/qt
+            .cache/tpw
+            .cache/park_maps
+          key: pipeline-${{ github.run_id }}
+          restore-keys: |
+            pipeline-
+
+      - name: Restore the collector samples (read only)
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/collector
+          key: collector-${{ github.run_id }}
+          restore-keys: |
+            collector-
+
+      - name: Learn (score, recalibrate, forecast, notes)
+        id: learn
+        continue-on-error: true
+        env:
+          TPW_API_KEY: ${{ secrets.TPW_API_KEY }}
+          PIPELINE_CONTACT: ${{ github.server_url }}/${{ github.repository }}
+        run: node tools/pipeline/nightly.mjs ${{ inputs.refit && '--refit' || '' }}
+
+      - name: Weekly dining refresh (about 15 minutes)
+        if: steps.when.outputs.weekly == 'true'
+        continue-on-error: true
+        timeout-minutes: 30
+        run: python3 tools/dining_refresh.py || echo "dining refresh failed; keeping the saved data"
+
+      - name: Weekly park maps (into a scratch folder; copied only when all four parks build)
+        if: steps.when.outputs.weekly == 'true'
+        continue-on-error: true
+        timeout-minutes: 15
+        run: |
+          mkdir -p .cache/maps_new
+          if python3 -I tools/build_park_maps.py --out .cache/maps_new && [ "$(ls .cache/maps_new/park_*.json 2>/dev/null | wc -l)" = "4" ]; then
+            cp .cache/maps_new/park_*.json data/maps/ && { [ ! -f .cache/maps_new/README.txt ] || cp .cache/maps_new/README.txt data/maps/; }
+          else
+            echo "park map build incomplete; keeping the saved maps"
+          fi
+
+      - name: Never commit a broken data file
+        run: |
+          for f in $(git ls-files -m -o --exclude-standard data | grep '\.json$'); do
+            if ! node -e "JSON.parse(require('fs').readFileSync(process.argv[1],'utf8'))" "$f" 2>/dev/null; then
+              echo "::warning::$f is not valid JSON; restoring the committed copy"
+              git checkout -- "$f" 2>/dev/null || rm -f "$f"
+            fi
+          done
+
+      - name: Build check (both outputs)
+        run: python3 tools/build.py --site dist --single /tmp/MagicCompanion.html
+
+      - name: Save the pipeline store
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            .cache/qt
+            .cache/tpw
+            .cache/park_maps
+          key: pipeline-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Commit the derived data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -q -m "Nightly data $(TZ=America/New_York date +%F)"
+          for i in 1 2 3; do
+            git push && exit 0
+            echo "push rejected, rebasing (attempt $i)"; git pull --rebase -q origin main || { git rebase --abort; exit 1; }
+          done
+          exit 1
+
+      - name: Clean up older pipeline cache entries (keep the newest 3)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh cache list --repo "$GITHUB_REPOSITORY" --key pipeline- --sort created_at --order desc --limit 50 --json id --jq '.[3:][].id' \
+            | while read -r id; do gh cache delete "$id" --repo "$GITHUB_REPOSITORY" >/dev/null || true; done
+
+      - name: Keep the scheduled workflows enabled (GitHub disables them after 60 days without activity)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for wf in collect.yml nightly.yml; do
+            gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/$wf/enable" >/dev/null || echo "could not re-enable $wf (not fatal)"
+          done
+
+      - name: Trigger the Netlify build hook (weekly by default; daily if NETLIFY_HOOK_SCHEDULE=daily)
+        env:
+          HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+          SCHEDULE: ${{ vars.NETLIFY_HOOK_SCHEDULE }}
+          WEEKLY: ${{ steps.when.outputs.weekly }}
+        run: |
+          if [ -z "$HOOK" ]; then echo "NETLIFY_BUILD_HOOK not set: skipping Netlify"; exit 0; fi
+          if [ "$SCHEDULE" != "daily" ] && [ "$WEEKLY" != "true" ]; then echo "Netlify deploys weekly (each production deploy costs 15 of the free plan's 300 monthly credits)"; exit 0; fi
+          curl -fsS -X POST -d '{}' "$HOOK" >/dev/null && echo "Netlify build started" || echo "::warning::Netlify build hook failed"
+
+      - name: Fail the run if tonight's forecast could not be made
+        if: steps.learn.outcome == 'failure'
+        run: |
+          echo "::error::nightly.mjs failed; see data/notes/ and the log above. Yesterday's forecast stays published."
+          exit 1
+
+  deploy:
+    needs: learn
+    if: always() && needs.learn.result != 'cancelled'
+    uses: ./.github/workflows/deploy.yml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
