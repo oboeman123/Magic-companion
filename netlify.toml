@@ -1,16 +1,22 @@
-# Netlify settings for Magic Companion.
-# Every deploy runs tools/dining_refresh.py first, so the published page has today's Disney menus and checked links
-# (it rewrites data/menus.json, data/restaurants.json, data/dining.json and, for pages over a week old, data/rides.json).
-# If Disney can't be reached, the "||" part lets the deploy go ahead with the data already saved in data/.
-# tools/build.py then assembles src/ + data/ into dist/, with the big menu data in separate hashed files so phones
-# load the page much faster.
+# Netlify settings for Magic Companion (optional second host; GitHub Pages is the primary one).
+# The data is refreshed by GitHub Actions (nightly crowd forecasts, weekly menus and park maps) and committed, so a
+# Netlify build only assembles src/ + data/ into dist/ (about 10 seconds).
+#
+# Credits: the free plan has a hard cap of 300 credits a month and every production deploy costs 15. The nightly bot
+# commits every day, so builds for the bot's own commits are SKIPPED below; the nightly workflow starts a Netlify build
+# through the build hook (secret NETLIFY_BUILD_HOOK) once a week by default (repository variable
+# NETLIFY_HOOK_SCHEDULE=daily makes it daily: about 450 credits a month, which needs a paid plan).
+# Your own pushes to main still deploy as usual.
 [build]
-  command = "python3 tools/dining_refresh.py || echo 'Menu refresh skipped: publishing the data already saved in data/'; python3 tools/build.py --site dist"
+  command = "python3 tools/build.py --site dist"
   publish = "dist"
   functions = "netlify/functions"
+  # exit 0 = skip this build: a push by the nightly bot that did not come from the build hook
+  ignore = "if [ -n \"$INCOMING_HOOK_URL\" ]; then exit 1; fi; git log -1 --format=%ae | grep -q 'github-actions\\[bot\\]' && exit 0 || exit 1"
 
 [build.environment]
   PYTHON_VERSION = "3.12"
+  NODE_VERSION = "20"
 
 # The data files have a content hash in their names, so browsers can keep them for a year.
 [[headers]]
