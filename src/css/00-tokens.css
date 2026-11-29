@@ -55,6 +55,7 @@
   /* map tokens for the map module */
   --map-land: #eef0e6; --map-water: #bfdcf2; --map-path: #ffffff; --map-building: #dfe1e8; --map-green: #d3e8c8;
   --map-pin-ring: #ffffff; --map-me: #2563eb;
+  --map-case: #d6dacb; --map-road: #e3e5da; --map-rail: #a9b0c0; --map-outline: #b5bccb; --map-foot: #d2d7e2; --map-land-alpha: .09;
 
   /* type */
   --font-display: "Bricolage Grotesque", ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -111,6 +112,7 @@
     --glow-a: rgba(110, 96, 255, .30); --glow-b: rgba(255, 120, 170, .16); --glow-c: rgba(40, 200, 210, .14);
     --map-land: #10162e; --map-water: #0b2a44; --map-path: #2a3360; --map-building: #1a2142; --map-green: #10291f;
     --map-pin-ring: #0e1430; --map-me: #7cb6ff;
+    --map-case: #0b1024; --map-road: #171e3d; --map-rail: #3b4677; --map-outline: #313c70; --map-foot: #232c58; --map-land-alpha: .14;
     --e-1: 0 1px 0 rgba(255, 255, 255, .03) inset, 0 0 0 1px rgba(255, 255, 255, .02);
     --e-2: 0 16px 40px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 255, 255, .05);
   }
@@ -132,6 +134,7 @@
   --glow-a: rgba(110, 96, 255, .30); --glow-b: rgba(255, 120, 170, .16); --glow-c: rgba(40, 200, 210, .14);
   --map-land: #10162e; --map-water: #0b2a44; --map-path: #2a3360; --map-building: #1a2142; --map-green: #10291f;
   --map-pin-ring: #0e1430; --map-me: #7cb6ff;
+  --map-case: #0b1024; --map-road: #171e3d; --map-rail: #3b4677; --map-outline: #313c70; --map-foot: #232c58; --map-land-alpha: .14;
   --e-1: 0 1px 0 rgba(255, 255, 255, .03) inset, 0 0 0 1px rgba(255, 255, 255, .02);
   --e-2: 0 16px 40px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 255, 255, .05);
 }
@@ -148,4 +151,7 @@
   --glow-a: transparent; --glow-b: transparent; --glow-c: transparent;
   --fs-1: 13px; --fs-2: 14px; --fs-3: 16px;
   --e-1: 0 0 0 1.5px #5f6785; --e-2: 0 0 0 2px #000814;
+  /* map: crisper paths and outlines, no tint haze */
+  --map-land: #f3f4ee; --map-path: #ffffff; --map-case: #8f98ad; --map-building: #d8dce5; --map-foot: #c3c9d8;
+  --map-outline: #5f6785; --map-water: #a9d0ee; --map-green: #cfe6c2; --map-land-alpha: .1; --map-pin-ring: #ffffff; --map-me: #1d4ed8;
 }

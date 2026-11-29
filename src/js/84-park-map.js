@@ -1,10 +1,11 @@
-/* ---------- in-park map ----------
-   A full-screen map (Leaflet + OpenStreetMap, loaded only when the map opens) with live wait pins for rides, restaurants
-   and shows, your position, and a "from here" list ranked by walking time plus wait.
-   Location stays on the phone: it is never sent anywhere. The app reads it only after you open the map or tap Find me,
-   or on start-up if you already allowed it before (then the button and a banner say which park you're in). */
-const LEAFLET = { css: "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css", js: "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js",
-  cssSri: "sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=", jsSri: "sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" };
+/* ---------- in-park map: app glue ----------
+   The Map tab opens MC.map (83-map-ui.js) full screen in #mapSheet: a themed vector map of the park, live wait pins,
+   walking routes computed on the phone over the park's footpaths (data/maps/park_<k>.json, © OpenStreetMap contributors,
+   ODbL), lenses for restrooms, water, first aid, food and shows, and "best next rides from here".
+   Location stays on the phone: it is never sent anywhere. The app reads it only after you open the map or tap the locate
+   button, or on start-up if you already allowed it before (then the Map tab and a banner say which park you're in).
+   This file keeps the functions the rest of the app calls: openMap, closeMap, refreshMapPins, updateFab, herePark,
+   hereBanner, bestFromHere, ensureGeo/storeGeo (ride positions from ThemeParks.wiki, the fallback when a park file fails). */
 // south, west, north, east: each park's attractions, shows and restaurants plus about 130 m (ThemeParks.wiki locations, Nov 2026)
 const PARK_BOX = {
   [PARKS[0].id]: [28.4153, -81.5864, 28.4226, -81.5767],
@@ -23,7 +24,7 @@ function distM(a, b) {   // metres between two [lat, lon] points
   const h = Math.sin(dLa / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(dLo / 2) ** 2;
   return 2 * R * Math.asin(Math.sqrt(h));
 }
-const walkMin = m => Math.max(1, Math.round(m * 1.35 / 75));   // park paths wind (~1.35× a straight line) at an easy 75 m a minute
+const walkMin = m => Math.max(1, Math.round(m * 1.35 / 75));   // fallback only: paths wind (~1.35× a straight line) at 75 m a minute
 function storeGeo(park, json) {
   const pts = {};
   ((json && json.children) || []).forEach(e => {
@@ -48,20 +49,123 @@ function ensureGeo(park) {
     .finally(() => { delete geoWait[park.id]; });
   return geoWait[park.id];
 }
-let leafletWait = null;
-function loadLeaflet() {
-  if (window.L && window.L.map) return Promise.resolve(window.L);
-  if (!leafletWait) leafletWait = new Promise((res, rej) => {
-    const css = document.createElement("link");
-    css.rel = "stylesheet"; css.href = LEAFLET.css; css.integrity = LEAFLET.cssSri; css.crossOrigin = "";
-    document.head.appendChild(css);
-    const js = document.createElement("script");
-    js.src = LEAFLET.js; js.integrity = LEAFLET.jsSri; js.crossOrigin = "";
-    js.onload = () => res(window.L);
-    js.onerror = () => { js.remove(); leafletWait = null; rej(new Error("The map couldn’t load. Check your connection and try again.")); };
-    document.head.appendChild(js);
+
+// ----- park map files (data/maps/park_<k>.json)
+// tools/build.py fills this in: the site build lists hashed file names ("data/maps/park_mk.<hash>.json", fetched when the
+// map opens and kept in the Cache Storage for offline use); the single-file build embeds each file gzipped as base64.
+const MAP_FILES = /*MAP-FILES-START*/null/*MAP-FILES-END*/;
+const MAP_CACHE = "mc-park-maps-v1";
+async function gunzipB64(b64) {
+  if (typeof DecompressionStream !== "function") throw new Error("This browser can’t unpack the park map.");
+  const bin = atob(b64), u = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+  return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
+}
+async function fetchMapFile(url, key) {
+  let cache = null;
+  try { if (window.caches && location.protocol !== "file:") cache = await caches.open(MAP_CACHE); } catch (e) { cache = null; }
+  if (cache) { try { const hit = await cache.match(url); if (hit) return await hit.json(); } catch (e) { /* fall through to the network */ } }
+  try {
+    const r = await fetch(url);
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    if (cache) {   // keep only this version of the park's file
+      try { await cache.put(url, r.clone()); (await cache.keys()).forEach(q => { if (q.url.includes(`park_${key}.`) && !q.url.endsWith(url)) cache.delete(q); }); } catch (e) { /* storage full */ }
+    }
+    return await r.json();
+  } catch (err) {
+    if (cache) {   // offline after a new version shipped: an older copy of the same park still beats none
+      try { const old = (await cache.keys()).find(q => q.url.includes(`park_${key}.`)); if (old) return await (await cache.match(old)).json(); } catch (e) { /* none */ }
+    }
+    throw err;
+  }
+}
+async function loadParkDoc(key) {
+  const f = MAP_FILES && MAP_FILES[key];
+  if (f && f.gz) return JSON.parse(await gunzipB64(f.gz));
+  return fetchMapFile(typeof f === "string" ? f : `data/maps/park_${key}.json`, key);
+}
+// No park file: pins at ThemeParks.wiki's positions and straight-line walking times, as before.
+function fallbackPark(key) {
+  const park = PARKS.find(p => p.key === key);
+  return ensureGeo(park).then(pts => (pts && Object.keys(pts).length ? MC.mapcore.synth(key, pts, PARK_BOX[park.id]) : null));
+}
+
+// ----- predictions for the map (52-predictions.js), memoised for a minute: cards, ranking and the detail chart share them
+const parkOfKey = key => PARKS.find(p => p.key === key);
+const liveRide = (park, id) => park && data[park.id] ? data[park.id].rides.find(r => r.id === id) || null : null;
+const mapPredMemo = new Map();
+function mapPrediction(park, ride) {
+  const k = `${ride.id}|${ride.status}|${ride.wait}|${Math.floor(Date.now() / 60e3)}`;
+  if (mapPredMemo.has(k)) return mapPredMemo.get(k);
+  if (mapPredMemo.size > 400) mapPredMemo.clear();
+  let pr = null;
+  try { pr = ridePrediction(park, ride); } catch (e) { pr = null; }
+  mapPredMemo.set(k, pr);
+  return pr;
+}
+// predicted wait at a (fractional) park hour, reading each hourly value at the middle of its hour
+function predAt(pred, h) {
+  const pts = pred.filter(p => p.wait != null).map(p => [p.hour + 0.5, p.raw != null ? p.raw : p.wait]);
+  if (!pts.length) return null;
+  if (h <= pts[0][0]) return pts[0][1];
+  for (let i = 1; i < pts.length; i++) if (h <= pts[i][0]) { const [a, va] = pts[i - 1], [b, vb] = pts[i]; return va + (vb - va) * (h - a) / (b - a); }
+  return pts[pts.length - 1][1];
+}
+// The wait you'd expect on arrival: the posted wait moved by the prediction's trend over the walk (at most ±50%).
+function arrivalWait(park, ride, walk) {
+  if (ride.status !== "OPERATING" || typeof ride.wait !== "number") return null;
+  const pr = mapPrediction(park, ride);
+  if (!pr || !pr.openNow || pr.now == null) return null;
+  const a = predAt(pr.pred, pr.now), b = predAt(pr.pred, pr.now + walk / 60);
+  if (a == null || b == null) return null;
+  const lim = ride.wait * 0.5;
+  return ride.wait + Math.max(-lim, Math.min(lim, b - a));
+}
+function rideMapMeta(park, ride) {
+  const out = {};
+  try { out.vs = rideVsUsual(park, ride); } catch (e) { /* no curve */ }
+  try { const t = rideTrend(park, ride); if (t && t.dir !== "flat") out.trend = t.dir; } catch (e) { /* no samples */ }
+  const pr = ride.status === "OPERATING" ? mapPrediction(park, ride) : null, b = pr && pr.best;
+  if (b && b.best && b.best.length) {
+    const fh = MC.crowd.util.fmtHour;
+    out.best = b.code === "now" ? "Today’s low: now" : b.code === "wait" ? `Shorter ~${fh(b.until)} (${b.bestWait} min)` : `Best ${b.span} (~${b.bestWait} min)`;
+  }
+  return out;
+}
+function rideMapForecast(park, ride) {
+  const pr = mapPrediction(park, ride);
+  if (!pr || !pr.pred.length) return null;
+  const best = new Set((pr.best && pr.best.best || []).map(x => x.hour)), nowH = pr.openNow && pr.now != null ? Math.floor(pr.now) : null;
+  const bars = pr.pred.filter(p => p.wait != null).map(p => ({ label: hourShort(p.hour), wait: p.wait, now: nowH !== null && p.hour === nowH, best: best.has(p.hour) }));
+  if (bars.length < 3) return null;
+  const b = pr.best;
+  return { bars, text: `${PHASE_LABEL[pr.phase]} by the hour${b && b.call ? `. ${b.call}${b.why ? ": " + b.why : ""}` : ""}.` };
+}
+
+// ----- the map view
+let mapViewReady = false;
+function initMapView() {
+  if (mapViewReady) return;
+  mapViewReady = true;
+  MC.map.init({
+    container: $("mapSheet"), autoLocate: false, loadPark: loadParkDoc, parkFallback: fallbackPark,
+    onLocate: () => { startWatch(); locateOnce().catch(e => { if (mapOpen) toast(locErr(e)); }); },
+    getRideInfo: id => {
+      const ri = RIDES.byId[id]; if (!ri) return null;
+      return { img: ri.i && ri.i.length ? disneyImg(ri.i[0], 240, 260) : null, hero: ri.i && ri.i.length ? disneyImg(ri.i[0], 800, 340) : null,
+        desc: ri.d || null, height: ri.h ? "Height " + ri.h.replace(/(\d)in/, "$1 in").replace(/(\d)cm/, "$1 cm") : null };
+    },
+    getForecast: (key, id) => { const p = parkOfKey(key), r = liveRide(p, id); return r ? rideMapForecast(p, r) : null; },
+    rideMeta: (key, ride) => rideMapMeta(parkOfKey(key), ride),
+    rideAdjust: (key, ride, walk) => arrivalWait(parkOfKey(key), ride, walk),
+    decorateDetail: (acts, it, key) => {
+      const p = parkOfKey(key), r = it.kind === "ride" ? liveRide(p, it.id) : null;
+      if (r && r.status === "DOWN") acts.appendChild(watchBtn(p, r, "watch-btn"));
+    },
+    onOpenRide: (id, btn) => { const p = parkOfKey(MC.map.state().park), r = liveRide(p, id); if (r) openRide(p, r, btn); },
+    onOpenRestaurant: id => { location.hash = restHref({ id }).slice(1); },
+    onClose: () => { if (mapOpen) closeMap(); },
   });
-  return leafletWait;
 }
 
 // ----- where am I
@@ -72,7 +176,7 @@ function setHere(pos) {
   lastHerePark = hp;
   updateFab();
   if (changed && !mapOpen && (isGlance() || currentPark())) render();   // show or remove the "You're in …" banner
-  if (mapOpen) onMapMove();
+  if (mapOpen) MC.map.setPosition({ lat: here.lat, lon: here.lon, acc: here.acc, at: here.at });
   return here;
 }
 function locateOnce() {
@@ -90,7 +194,7 @@ async function autoLocate() {
   } catch (e) { /* no permission API or no fix: stay quiet */ }
 }
 const locErr = e => e && e.code === 1 ? "Location is off for this site. Allow it in your browser settings to see where you are."
-  : e && e.code === 3 ? "Your phone didn’t find your location in time. Tap Find me to try again."
+  : e && e.code === 3 ? "Your phone didn’t find your location in time. Tap the locate button to try again."
   : (e && e.message) || "Your location isn’t available right now.";
 // The Map tab shows a green dot while you're inside a park (location already allowed), and is the current tab while the map is open.
 function updateFab() {
@@ -112,256 +216,70 @@ function hereBanner(park) {
   box.append(t, b);
   return box;
 }
-// Open rides ranked by walking time from here plus the posted wait.
+// Open rides ranked by real walking time from here (the park's footpaths) plus the wait expected on arrival.
+// Until the park file is in (it loads in the background), straight-line × 1.35 from ThemeParks.wiki positions.
 function bestFromHere(park, n) {
-  const g = geo[park.id], d = data[park.id];
-  if (!here || !g || !d) return [];
+  const d = data[park.id];
+  if (!here || !d) return [];
   const me = [here.lat, here.lon];
+  initMapView();
+  const dp = MC.map.parkData(park.key);
+  if (dp) {
+    const F = MC.mapcore.field(dp, me);
+    if (F) return MC.mapcore.rankRides(dp, d.rides, F, { limit: n, adjust: (r, w) => arrivalWait(park, r, w) })
+      .map(x => ({ r: x.ride, m: x.walk.metres, walk: x.walk.minutes, score: x.score }));
+  }
+  MC.map.loadPark(park.key).then(() => { if (!mapOpen && herePark() === park && (isGlance() || currentPark() === park)) render(); }).catch(() => {});
+  const g = geo[park.id];
+  if (!g) return [];
   return d.rides.filter(r => r.status === "OPERATING" && typeof r.wait === "number" && g.pts[r.id])
     .map(r => { const m = distM(me, g.pts[r.id]); return { r, m, walk: walkMin(m), score: walkMin(m) + r.wait }; })
     .sort((a, z) => a.score - z.score || a.m - z.m).slice(0, n);
 }
 
-// ----- the map sheet
-let mapOpen = false, lmap = null, pinLayer = null, meDot = null, meRing = null, watchId = null, mapPark = null, mapOpener = null;
-let mapFocus = null, pinById = {}, followMe = true, nearAt = 0, nearPos = null;
-const mapShow = { A: true, R: true, S: false };
+// ----- open / close
+let mapOpen = false, watchId = null, mapOpener = null;
+const liveAt = () => (fetchedAt ? fetchedAt.getTime() : Date.now());
 async function openMap(park, focusId, opener) {
   park = park || herePark() || currentPark() || (isRest() && findRest(safeDecode(location.hash.slice(3))) || {}).park || PARKS[0];
   mapOpener = opener || document.activeElement;
-  mapFocus = focusId || null; followMe = !focusId;
   if (!mapOpen) { try { if (history.state && history.state.sheet && !sheetOpen) history.replaceState({ map: 1 }, ""); else history.pushState({ map: 1 }, ""); } catch (e) { /* not available */ } }
   mapOpen = true;
   $("mapSheet").hidden = false;
   document.body.style.overflow = "hidden";
   updateFab();
-  $("mapPark").value = park.id;
-  $("mapClose").focus();
-  setMapStatus("Loading the map…");
-  let Lf;
-  try { Lf = await loadLeaflet(); }
-  catch (e) {
-    setMapStatus(e.message + " ", gmapsLink(park.name));
-    renderNear(park);
-    return;
-  }
-  if (!mapOpen) return;
-  if (!lmap) {
-    lmap = Lf.map($("mapCanvas"), { zoomControl: true, attributionControl: true, maxZoom: 19 });
-    Lf.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>" }).addTo(lmap);
-    pinLayer = Lf.layerGroup().addTo(lmap);
-    lmap.on("dragstart", () => { followMe = false; });
-  }
-  lmap.invalidateSize();
-  await drawPark(park);
+  initMapView();
+  MC.map.refresh(data, null, liveAt());
+  if (here) MC.map.setPosition({ lat: here.lat, lon: here.lon, acc: here.acc, at: here.at });
   startWatch();
-}
-function setMapStatus(text, link) {
-  const s = $("mapStatus"); s.textContent = text;
-  if (link) s.appendChild(link);
-}
-const gmapsLink = (label, lat, lon) => {
-  const a = el("a", "", lat ? "Walking directions in Google Maps" : "Open Google Maps instead");
-  a.href = lat ? `https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}&travelmode=walking`
-    : "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Walt Disney World " + label);
-  a.target = "_blank"; a.rel = "noopener";
-  return a;
-};
-async function drawPark(park) {
-  mapPark = park;
-  const b = PARK_BOX[park.id];
-  // A brand-new map has no view yet, so it always gets one here (Leaflet can't add pins or zoom to "you" without it).
-  if (!lmap._loaded || !(mapFocus || (followMe && herePark() === park))) lmap.fitBounds([[b[0], b[1]], [b[2], b[3]]]);
-  let pts = {};
-  try { pts = await ensureGeo(park); setMapStatus(""); }
-  catch (e) { setMapStatus("Couldn’t load ride locations right now. Pull to refresh or try again in a minute."); }
-  if (!mapOpen || mapPark !== park) return;   // closed or switched parks while loading
-  drawPins(park, pts || {});
-  placeMe();
-  renderNear(park, true);
-}
-function pinIcon(cls, text) {
-  return window.L.divIcon({ className: "", html: `<div class="pin ${cls}">${text}</div>`, iconSize: [34, 24], iconAnchor: [17, 12], popupAnchor: [0, -12] });
-}
-function drawPins(park, pts) {
-  const Lf = window.L, d = data[park.id] || { rides: [], dining: [], shows: [] };
-  pinLayer.clearLayers(); pinById = {};
-  const add = (id, pt, cls, text, label, pop) => {
-    const m = Lf.marker([pt[0], pt[1]], { icon: pinIcon(cls, text), title: label, alt: label, keyboard: true, riseOnHover: true });
-    m.bindPopup(pop, { maxWidth: 260, autoPanPadding: [20, 20] });
-    m.addTo(pinLayer); pinById[id] = m;
-  };
-  if (mapShow.A) d.rides.forEach(r => {
-    const pt = pts[r.id]; if (!pt) return;
-    const up = r.status === "OPERATING", w = up && typeof r.wait === "number" ? r.wait : null;
-    const cls = !up ? "off" : w === null ? "na" : w <= 20 ? "w0" : w <= 45 ? "w1" : "w2";
-    add(r.id, pt, cls, !up ? "–" : w === null ? "✓" : String(w), `${r.name}: ${!up ? statusText(r.status) : w === null ? "open, no wait posted" : w + " minute wait"}`, () => ridePop(park, r, pt));
-  });
-  if (mapShow.R) {
-    const live = new Map(d.dining.map(r => [r.id, r]));
-    Object.keys(pts).forEach(id => {
-      const pt = pts[id]; if (pt[2] !== "R") return;
-      const r = live.get(id) || { id, name: pt[3], status: "", avail: {} };
-      add(id, pt, "food", "🍴", r.name, () => foodPop(park, r, pt));
-    });
-  }
-  if (mapShow.S) {
-    const times = new Map(d.shows.map(x => [x.id || norm(x.name), x]));
-    Object.keys(pts).forEach(id => {
-      const pt = pts[id]; if (pt[2] !== "S") return;
-      const sh = times.get(id) || times.get(norm(pt[3]));
-      add(id, pt, "show", "🎭", pt[3], () => showPop(pt, sh));
-    });
-  }
-  if (mapFocus && pinById[mapFocus]) {
-    const m = pinById[mapFocus];
-    lmap.setView(m.getLatLng(), 18);
-    m.openPopup();
-    const ic = m.getElement(); if (ic && ic.firstChild) ic.firstChild.classList.add("focus");
-  }
-}
-function popBox(title, meta) {
-  const box = el("div", "map-pop");
-  box.appendChild(el("b", "", title));
-  if (meta) box.appendChild(el("div", "mp-meta", meta));
-  const acts = el("div", "mp-acts"); box.appendChild(acts);
-  return [box, acts];
-}
-function walkText(pt) {
-  if (!here) return "";
-  const m = distM([here.lat, here.lon], pt);
-  return m > 3000 ? ` · ${(m / 1609).toFixed(1)} mi away` : ` · ${walkMin(m)} min walk`;
-}
-function ridePop(park, r, pt) {
-  const up = r.status === "OPERATING";
-  const bits = [!up ? statusText(r.status) : typeof r.wait === "number" ? `${r.wait} min wait` : "Open, no wait posted"];
-  if (up && r.single !== null && r.single !== undefined) bits.push(`single rider ${r.single} min`);
-  if (r.status === "DOWN") bits[0] = downText(r);
-  const lt = llText(r), ht = hoursText(park, r);
-  if (lt) bits.push("⚡ " + lt);
-  if (ht) bits.push(ht);
-  const [box, acts] = popBox(r.name, bits.join(" · ") + walkText(pt));
-  if (up && r.upd && minsAgo(r.upd) >= 60) box.appendChild(el("div", "mp-meta", `Wait last changed ${durText(minsAgo(r.upd))} ago`));
-  if (r.status === "DOWN") acts.appendChild(watchBtn(park, r, ""));
-  const hist = el("button", "", "Wait history"); hist.type = "button";
-  hist.onclick = () => openRide(park, r, hist);
-  acts.append(hist, gmapsLink(r.name, pt[0], pt[1]));
-  return box;
-}
-function foodPop(park, r, pt) {
-  const w = r.avail && typeof r.avail[2] === "number" ? r.avail[2] : null;
-  const meta = (r.status === "OPERATING" ? (w !== null ? `Walk-up wait ${w} min for 2` : "Open") : r.status ? statusText(r.status) : "Restaurant") + walkText(pt);
-  const [box, acts] = popBox(r.name, meta);
-  const pg = el("a", "", "Photos, menu & details"); pg.href = restHref(r);
-  acts.append(pg, gmapsLink(r.name, pt[0], pt[1]));
-  return box;
-}
-function showPop(pt, sh) {
-  const now = Date.now(), next = sh ? sh.times.map(t => new Date(t)).filter(t => t.getTime() > now - 5 * 60e3).slice(0, 3) : [];
-  const [box, acts] = popBox(pt[3], (next.length ? "Next: " + next.map(parkTime).join(", ") : "No more times posted today") + walkText(pt));
-  acts.appendChild(gmapsLink(pt[3], pt[0], pt[1]));
-  return box;
-}
-function placeMe() {
-  if (!lmap || !here) return;
-  const Lf = window.L, ll = [here.lat, here.lon];
-  if (!meDot) {
-    meRing = Lf.circle(ll, { radius: here.acc, color: "#2b7bff", weight: 1, fillOpacity: .12, interactive: false }).addTo(lmap);
-    meDot = Lf.circleMarker(ll, { radius: 8, color: "#fff", weight: 3, fillColor: "#2b7bff", fillOpacity: 1 }).addTo(lmap).bindTooltip("You are here");
-  } else { meDot.setLatLng(ll); meRing.setLatLng(ll).setRadius(here.acc); }
-  const hp = herePark();
-  if (hp && mapPark && hp.id !== mapPark.id && !mapFocus) { setMapStatus(`You’re in ${hp.name}. `); const sw = el("a", "", "Show that park"); sw.href = "#"; sw.onclick = e => { e.preventDefault(); $("mapPark").value = hp.id; followMe = true; drawPark(hp); }; $("mapStatus").appendChild(sw); }
-  else if (!hp && mapPark) {
-    const b = PARK_BOX[mapPark.id], m = distM(ll, [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2]);
-    setMapStatus(`You’re about ${(m / 1609).toFixed(1)} miles from ${mapPark.name}. Waits are sorted by length until you’re inside.`);
-  }
-  if (followMe && hp && mapPark && hp.id === mapPark.id) lmap.setView(ll, lmap._loaded ? Math.max(lmap.getZoom(), 17) : 17);
+  const done = MC.map.open(park.key, focusId || null);
+  const x = $("mapSheet").querySelector(".mcm-close"); if (x) x.focus({ preventScroll: true });
+  await done;
 }
 function startWatch() {
   if (watchId !== null || !navigator.geolocation) return;
-  watchId = navigator.geolocation.watchPosition(p => setHere(p), e => { if (mapOpen) setMapStatus(locErr(e)); },
+  watchId = navigator.geolocation.watchPosition(p => setHere(p), e => { if (mapOpen && e && e.code === 1) { stopWatch(); toast(locErr(e)); } },
     { enableHighAccuracy: true, timeout: 20000, maximumAge: 15000 });
 }
 function stopWatch() { if (watchId !== null) { navigator.geolocation.clearWatch(watchId); watchId = null; } }
-function onMapMove() {
-  placeMe();
-  // the list re-ranks after you've walked 25 m or every 30 s, not on every GPS jitter
-  const pos = [here.lat, here.lon];
-  if (!nearPos || distM(nearPos, pos) > 25 || Date.now() - nearAt > 30000) renderNear(mapPark);
-}
-function renderNear(park, force) {
-  const box = $("mapNear"); if (!park) return;
-  nearAt = Date.now(); nearPos = here ? [here.lat, here.lon] : null;
-  box.innerHTML = "";
-  const d = data[park.id], inside = herePark() === park;
-  if (!d || !d.rides.some(r => r.status === "OPERATING")) { box.appendChild(el("p", "note", `${park.name} isn’t posting ride waits right now.`)); return; }
-  const go = (id, label) => { const b = el("button", "near"); b.type = "button"; b.onclick = () => { const m = pinById[id]; if (m && lmap) { followMe = false; lmap.setView(m.getLatLng(), 18); m.openPopup(); } }; b.setAttribute("aria-label", label); return b; };
-  if (inside && geo[park.id]) {
-    box.appendChild(el("h3", "", "Best next rides from here"));
-    bestFromHere(park, 6).forEach((x, i) => {
-      const b = go(x.r.id, `${x.r.name}: ${x.walk} minute walk, ${x.r.wait} minute wait`);
-      if (i === 0) b.classList.add("best");
-      b.append(el("b", "", x.r.name), el("span", "", `${x.walk} min walk · ${x.r.wait} min wait`));
-      box.appendChild(b);
-    });
-    const g = geo[park.id], me = [here.lat, here.lon];
-    const food = d.dining.filter(r => r.status === "OPERATING" && g.pts[r.id]).map(r => ({ r, m: distM(me, g.pts[r.id]) })).sort((a, z) => a.m - z.m).slice(0, 3);
-    if (food.length) {
-      box.appendChild(el("h3", "", "Food nearby"));
-      food.forEach(x => {
-        const w = typeof x.r.avail[2] === "number" ? ` · walk-up ${x.r.avail[2]} min` : "";
-        const b = go(x.r.id, `${x.r.name}: ${walkMin(x.m)} minute walk`);
-        b.append(el("b", "", x.r.name), el("span", "", `${walkMin(x.m)} min walk${w}`));
-        box.appendChild(b);
-      });
-    }
-    box.appendChild(el("p", "note", "Ranked by walking time plus the posted wait. Walking times are estimates."));
-  } else {
-    box.appendChild(el("h3", "", "Shortest waits right now"));
-    d.rides.filter(r => r.status === "OPERATING" && typeof r.wait === "number").sort((a, z) => a.wait - z.wait || (a.rank || 999) - (z.rank || 999)).slice(0, 6).forEach(r => {
-      const b = go(r.id, `${r.name}: ${r.wait} minute wait`);
-      b.append(el("b", "", r.name), el("span", "", `${r.wait} min wait`));
-      box.appendChild(b);
-    });
-    box.appendChild(el("p", "note", here ? "Once you’re inside the park, this list ranks rides by walking time from you plus the wait."
-      : "Tap Find me at the park and this list ranks rides by walking time from you plus the wait. Your location stays on your phone."));
-  }
-}
 function closeMap(fromNav) {
   if (!mapOpen) return;
   mapOpen = false;
   stopWatch();
-  if (lmap) lmap.closePopup();
+  if (mapViewReady) MC.map.close();
   $("mapSheet").hidden = true;
   if (!sheetOpen) document.body.style.overflow = "";
   updateFab();
   if (!fromNav && history.state && history.state.map) { try { history.back(); } catch (e) { /* ignore */ } }
   if (!fromNav && mapOpener && document.contains(mapOpener)) mapOpener.focus();
 }
-PARKS.forEach(p => $("mapPark").appendChild(new Option(p.name, p.id)));
-$("mapPark").addEventListener("change", () => { const p = PARKS.find(x => x.id === $("mapPark").value); mapFocus = null; followMe = herePark() === p; if (lmap) drawPark(p); else renderNear(p); });
-$("mapClose").onclick = () => closeMap();
-$("mapLocate").onclick = () => {
-  setMapStatus("Finding you…");
-  locateOnce().then(() => {
-    const hp = herePark();
-    followMe = true; mapFocus = null;
-    if (hp && mapPark && hp.id !== mapPark.id) { $("mapPark").value = hp.id; drawPark(hp); }
-    else { setMapStatus(""); placeMe(); renderNear(mapPark); if (lmap && !hp) lmap.setView([here.lat, here.lon], 15); }
-    startWatch();
-  }).catch(e => setMapStatus(locErr(e)));
-};
-document.querySelectorAll(".map-chip").forEach(c => c.addEventListener("click", () => {
-  mapShow[c.dataset.k] = !mapShow[c.dataset.k];
-  c.setAttribute("aria-pressed", String(mapShow[c.dataset.k]));
-  if (mapPark && geo[mapPark.id] && lmap) drawPins(mapPark, geo[mapPark.id].pts);
-}));
 // Back button: a ride sheet opened from the map closes first, then the map.
 window.addEventListener("popstate", () => { if (mapOpen && !sheetOpen && !(history.state && history.state.map)) closeMap(true); });
 // capture phase: runs before the ride sheet's own Escape handler, so Escape closes only the top layer
-window.addEventListener("keydown", e => { if (e.key === "Escape" && mapOpen && !sheetOpen) closeMap(); }, true);
-// Live waits refreshed while the map is open: recolor the pins.
-function refreshMapPins() { if (mapOpen && lmap && mapPark && geo[mapPark.id]) { drawPins(mapPark, geo[mapPark.id].pts); renderNear(mapPark); } }
+// (inside the map: the park menu, walking options or a detail card first, then the map)
+window.addEventListener("keydown", e => { if (e.key === "Escape" && mapOpen && !sheetOpen && !MC.map.escape()) closeMap(); }, true);
+// Live waits refreshed while the map is open: recolour the pins and re-rank.
+function refreshMapPins() { if (mapViewReady) MC.map.refresh(data, null, liveAt()); }
 updateFab();
 autoLocate();
 

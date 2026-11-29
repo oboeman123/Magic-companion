@@ -18,6 +18,10 @@ The app is written as plain files and assembled here (Python standard library on
                       events.json       -> const EVENTS        (dated events: school breaks, parties, holidays; slimmed)
                       climo.json        -> const CLIMO         (Orlando weather climatology)
                       ride_curves.json  -> const RIDE_CURVES   (per-ride hourly median waits, derived only)
+                    and by tools/build_park_maps.py (OpenStreetMap, ODbL; see data/maps/README.txt):
+                      maps/park_<k>.json -> const MAP_FILES (MAP-FILES markers in src/js/84-park-map.js)
+                         single file: each park gzipped + base64 inline (the app unpacks it with DecompressionStream)
+                         site:        data/maps/park_<k>.<hash>.json, fetched only when the map opens
 
 Usage
   python3 tools/build.py --single MagicCompanion.html   one self-contained file, all data inline (works from file://)
@@ -28,7 +32,7 @@ The site build moves the two big blocks (menus, restaurant pages) into dist/data
 <script ... data-src="data/<name>.<hash>.json"> tag; the app fetches them only when a restaurant is opened.
 The hash is of the file contents, so the files can be cached for a year and a refresh is never stale.
 """
-import glob, hashlib, json, os, re, shutil, sys
+import base64, glob, gzip, hashlib, json, os, re, shutil, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -42,6 +46,9 @@ CONSTS = (("RIDES", "rides.json", "/*RIDE-DATA-START*/", "/*RIDE-DATA-END*/"),
           ("EVENTS", "events.json", "/*EVENTS-START*/", "/*EVENTS-END*/"),
           ("CLIMO", "climo.json", "/*CLIMO-START*/", "/*CLIMO-END*/"),
           ("RIDE_CURVES", "ride_curves.json", "/*RIDE-CURVES-START*/", "/*RIDE-CURVES-END*/"))
+
+MAP_PARKS = ("mk", "ep", "hs", "ak")
+MAP_MARKERS = ("/*MAP-FILES-START*/", "/*MAP-FILES-END*/")
 
 # Fields of data/events.json the app uses (the file keeps the research notes and every source for the pipeline).
 EVENT_FIELDS = ("start", "end", "type", "name", "parks", "effect", "strength", "source")
@@ -115,13 +122,43 @@ def fill_marker_line(page, marker, content):
     return page.replace(line, content)
 
 
-def assemble(root=ROOT):
-    """The single-file app: shell + styles + scripts + all data inline."""
+def map_bytes(key, root=ROOT):
+    """A park map file as compact JSON bytes (re-serialised so the published copy has no stray whitespace)."""
+    with open(os.path.join(root, "data", "maps", f"park_{key}.json"), encoding="utf-8") as f:
+        return dumps(json.load(f)).encode("utf-8")
+
+
+def map_files_inline(root=ROOT):
+    """Single-file build: every park map gzipped (deterministic: mtime 0) and base64-encoded."""
+    return {k: {"gz": base64.b64encode(gzip.compress(map_bytes(k, root), 9, mtime=0)).decode("ascii")} for k in MAP_PARKS}
+
+
+def map_files_site(out_dir, root=ROOT, log=print):
+    """Site build: data/maps/park_<k>.<hash>.json next to the page (plus the ODbL README); returns {key: relative path}."""
+    os.makedirs(os.path.join(out_dir, "data", "maps"), exist_ok=True)
+    names = {}
+    for k in MAP_PARKS:
+        body = map_bytes(k, root)
+        rel = f"data/maps/park_{k}.{hashlib.sha256(body).hexdigest()[:10]}.json"
+        with open(os.path.join(out_dir, rel), "wb") as f:
+            f.write(body)
+        names[k] = rel
+        log(f"  {rel}: {len(body) / 1024:.0f} KB ({len(gzip.compress(body, 6)) / 1024:.0f} KB gzipped)")
+    readme = os.path.join(root, "data", "maps", "README.txt")
+    if os.path.exists(readme):
+        shutil.copy(readme, os.path.join(out_dir, "data", "maps", "README.txt"))
+    return names
+
+
+def assemble(root=ROOT, maps=None):
+    """The single-file app: shell + styles + scripts + all data inline.
+    maps: the MAP_FILES value (None = park maps embedded inline, as the single file needs)."""
     with open(os.path.join(root, "src", "index.html"), encoding="utf-8") as f:
         page = f.read()
     js = read_js(root)
     for const, fname, start, end in CONSTS:
         js = put(js, start, end, f"const {const} = " + html_safe(dumps(slim(const, read_json(fname, root)))) + ";")
+    js = put(js, MAP_MARKERS[0], MAP_MARKERS[1], html_safe(dumps(maps if maps is not None else map_files_inline(root))))
     if "</script" in js.lower():
         sys.exit("A script contains </script, which would end the page's <script> block early.")
     page = fill_marker_line(page, "<!--@build:css-->", read_parts(root, "css", ".css"))
@@ -177,7 +214,10 @@ def clean_dir(out_dir, root=ROOT):
     data_dir = os.path.join(out, "data")
     stray = names - SITE_FILES
     if os.path.isdir(data_dir):
-        stray |= {"data/" + n for n in os.listdir(data_dir) if not n.endswith(".json")}
+        stray |= {"data/" + n for n in os.listdir(data_dir) if not n.endswith(".json") and n != "maps"}
+        maps_dir = os.path.join(data_dir, "maps")
+        if os.path.isdir(maps_dir):
+            stray |= {"data/maps/" + n for n in os.listdir(maps_dir) if not (n.endswith(".json") or n == "README.txt")}
     if stray:
         sys.exit(f"Refusing to empty {out_dir}: it holds files a site build doesn't write ({', '.join(sorted(stray)[:5])}).")
     shutil.rmtree(out)
@@ -196,15 +236,16 @@ def main(argv):
             sys.exit(__doc__)
     if not single and not site:
         sys.exit(__doc__)
-    page = assemble()
     if single:
+        page = assemble()
         with open(single, "w", encoding="utf-8") as f:
             f.write(page)
         print(f"Single file: {single} ({len(page) / 1024:.0f} KB)")
     if site:
         clean_dir(site)
         print(f"Site: {site}/")
-        split_page(page, site, os.path.join(ROOT, "src", "sw.js"))
+        maps = map_files_site(site)
+        split_page(assemble(maps=maps), site, os.path.join(ROOT, "src", "sw.js"))
 
 
 if __name__ == "__main__":
