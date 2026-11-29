@@ -88,9 +88,18 @@ export function priceMaps(sched) {
 // Full MC.crowd inputs as knowable `h` days ahead (LL prices are posted ~22 days ahead).
 export function inputsFor(park, d, ctx, h, extra) {
   const inp = { events: ctx.events || null, horizonDays: h };
+  const sh = schoolInput(ctx.share, d); if (sh) inp.school = sh;
   const s = scheduleInput(park, d, ctx.sched, ctx.cal);
   if (s) inp.schedule = s;
   const r = ctx.sched && ctx.sched[park] && ctx.sched[park][d];
   if (r && r.multi != null && h <= 22) { const med = C.llMedian10(ctx.prices[park], d); if (med) inp.ll = { multi: r.multi, median10: med }; }
   return Object.assign(inp, extra || {});
+}
+
+// Daily weighted share of likely visitors on school break (data/schools/school_share.json; calendars are published months ahead, so it is knowable at any horizon).
+export function schoolInput(share, d) {
+  if (!share) return null;
+  const i = U.dnum(d) - U.dnum(share.from);
+  if (i < 0 || i >= share.days || share.fl[i] == null) return null;
+  return { fl: share.fl[i], oth: share.oth[i], cov: share.othCov[i] };
 }

@@ -212,7 +212,12 @@
     var tags = ruleTags(ds); meta.tags = tags;
     tags.forEach(function (t) { x["tag_" + t.key] = 1; });
     var covered = tags.some(function (t) { return /spring|easter|presidents|thanks|xmas|nyTail|preXmas/.test(t.key); });
-    if (!covered && (ev.flOut || ev.otherOut)) x.school = clamp(ev.flOut / 8 + ev.otherOut / 16, 0, 1);
+    // Weighted share of likely visitors whose school is on break (data/schools/school_share.json); replaces the old event-count proxy where known
+    var sh = inputs.school;
+    if (sh && sh.fl != null) {
+      x.schoolFL = clamp(sh.fl, 0, 1);
+      if (sh.oth != null && sh.cov >= 0.15) x.schoolOth = clamp(sh.oth, 0, 1);
+    } else if (!covered && (ev.flOut || ev.otherOut)) x.school = clamp(ev.flOut / 8 + ev.otherOut / 16, 0, 1);
     var ly = inputs.lastYear;
     if (ly) {
       if (ly.z != null) x.ly = clamp(ly.z, -2.5, 2.5);

@@ -1,0 +1,6056 @@
+{
+ "1201440": {
+  "name": "ORANGE",
+  "state": "FL",
+  "years": {
+   "2025-26": {
+    "first": "2025-08-11",
+    "last": "2026-05-27",
+    "off": [
+     {
+      "start": "2025-09-01",
+      "end": "2025-09-01",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2025-10-13",
+      "end": "2025-10-13",
+      "type": "other",
+      "label": "Teacher Workday/Student Holiday"
+     },
+     {
+      "start": "2025-11-24",
+      "end": "2025-11-28",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Break"
+     },
+     {
+      "start": "2025-12-22",
+      "end": "2026-01-02",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2026-01-05",
+      "end": "2026-01-05",
+      "type": "other",
+      "label": "Teacher Workday/Student Holiday"
+     },
+     {
+      "start": "2026-01-19",
+      "end": "2026-01-19",
+      "type": "holiday",
+      "label": "MLK Day"
+     },
+     {
+      "start": "2026-02-16",
+      "end": "2026-02-16",
+      "type": "holiday",
+      "label": "Presidents' Day"
+     },
+     {
+      "start": "2026-03-13",
+      "end": "2026-03-13",
+      "type": "other",
+      "label": "Teacher Workday/Student Holiday"
+     },
+     {
+      "start": "2026-03-16",
+      "end": "2026-03-20",
+      "type": "spring",
+      "label": "Spring Break"
+     },
+     {
+      "start": "2026-04-24",
+      "end": "2026-04-24",
+      "type": "other",
+      "label": "Student Holiday/Teacher Non-Workday"
+     }
+    ],
+    "source": "https://files.smartsites.parentsquare.com/6888/2025-2026_school_calendar.pdf",
+    "verified": true
+   },
+   "2026-27": {
+    "first": "2026-08-11",
+    "last": "2027-05-26",
+    "off": [
+     {
+      "start": "2026-09-07",
+      "end": "2026-09-07",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2026-10-12",
+      "end": "2026-10-12",
+      "type": "other",
+      "label": "Teacher Workday/Student Holiday"
+     },
+     {
+      "start": "2026-11-23",
+      "end": "2026-11-27",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Break"
+     },
+     {
+      "start": "2026-12-21",
+      "end": "2027-01-01",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2027-01-04",
+      "end": "2027-01-04",
+      "type": "other",
+      "label": "Teacher Workday/Student Holiday"
+     },
+     {
+      "start": "2027-01-18",
+      "end": "2027-01-18",
+      "type": "holiday",
+      "label": "MLK Day"
+     },
+     {
+      "start": "2027-02-15",
+      "end": "2027-02-15",
+      "type": "holiday",
+      "label": "Presidents' Day"
+     },
+     {
+      "start": "2027-03-12",
+      "end": "2027-03-12",
+      "type": "other",
+      "label": "Teacher Workday/Student Holiday"
+     },
+     {
+      "start": "2027-03-15",
+      "end": "2027-03-19",
+      "type": "spring",
+      "label": "Spring Break"
+     },
+     {
+      "start": "2027-04-23",
+      "end": "2027-04-23",
+      "type": "other",
+      "label": "Student Holiday/Teacher Non-Workday"
+     }
+    ],
+    "source": "https://www.ocps.net/110680_3 (2026-27 School Calendar PDF)",
+    "verified": true
+   }
+  }
+ },
+ "1200390": {
+  "name": "MIAMI-DADE",
+  "state": "FL",
+  "years": {
+   "2025-26": {
+    "first": "2025-08-14",
+    "last": "2026-06-04",
+    "off": [
+     {
+      "start": "2025-09-01",
+      "end": "2025-09-01",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2025-09-23",
+      "end": "2025-09-23",
+      "type": "other",
+      "label": "Teacher planning day (no students)"
+     },
+     {
+      "start": "2025-10-02",
+      "end": "2025-10-02",
+      "type": "other",
+      "label": "Teacher planning day (no students)"
+     },
+     {
+      "start": "2025-11-03",
+      "end": "2025-11-03",
+      "type": "other",
+      "label": "District-wide PL day (no students)"
+     },
+     {
+      "start": "2025-11-11",
+      "end": "2025-11-11",
+      "type": "holiday",
+      "label": "Veterans Day"
+     },
+     {
+      "start": "2025-11-24",
+      "end": "2025-11-28",
+      "type": "thanksgiving",
+      "label": "Recess days + Thanksgiving"
+     },
+     {
+      "start": "2025-12-22",
+      "end": "2026-01-02",
+      "type": "winter",
+      "label": "Winter recess"
+     },
+     {
+      "start": "2026-01-16",
+      "end": "2026-01-16",
+      "type": "other",
+      "label": "Teacher planning day (no students)"
+     },
+     {
+      "start": "2026-01-19",
+      "end": "2026-01-19",
+      "type": "holiday",
+      "label": "MLK Day"
+     },
+     {
+      "start": "2026-02-16",
+      "end": "2026-02-16",
+      "type": "holiday",
+      "label": "Presidents Day"
+     },
+     {
+      "start": "2026-03-20",
+      "end": "2026-03-20",
+      "type": "other",
+      "label": "Teacher planning day (no students)"
+     },
+     {
+      "start": "2026-03-23",
+      "end": "2026-03-27",
+      "type": "spring",
+      "label": "Spring recess"
+     },
+     {
+      "start": "2026-04-03",
+      "end": "2026-04-03",
+      "type": "other",
+      "label": "Teacher planning day (no students)"
+     },
+     {
+      "start": "2026-05-25",
+      "end": "2026-05-25",
+      "type": "holiday",
+      "label": "Memorial Day"
+     }
+    ],
+    "source": "https://api.dadeschools.net/WMSFiles/392/calendars/25-26/School-Calendars-2025-2026-Elementary.pdf",
+    "verified": true
+   },
+   "2026-27": {
+    "first": "2026-08-13",
+    "last": "2027-06-03",
+    "off": [
+     {
+      "start": "2026-09-07",
+      "end": "2026-09-07",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2026-09-21",
+      "end": "2026-09-21",
+      "type": "other",
+      "label": "Teacher planning day (no students)"
+     },
+     {
+      "start": "2026-11-03",
+      "end": "2026-11-03",
+      "type": "other",
+      "label": "District-wide PL day (no students)"
+     },
+     {
+      "start": "2026-11-11",
+      "end": "2026-11-11",
+      "type": "holiday",
+      "label": "Veterans Day"
+     },
+     {
+      "start": "2026-11-23",
+      "end": "2026-11-27",
+      "type": "thanksgiving",
+      "label": "Recess days + Thanksgiving"
+     },
+     {
+      "start": "2026-12-18",
+      "end": "2026-12-18",
+      "type": "other",
+      "label": "Teacher planning day (no students)"
+     },
+     {
+      "start": "2026-12-21",
+      "end": "2027-01-01",
+      "type": "winter",
+      "label": "Winter recess"
+     },
+     {
+      "start": "2027-01-15",
+      "end": "2027-01-15",
+      "type": "other",
+      "label": "Teacher planning day (no students)"
+     },
+     {
+      "start": "2027-01-18",
+      "end": "2027-01-18",
+      "type": "holiday",
+      "label": "MLK Day"
+     },
+     {
+      "start": "2027-02-15",
+      "end": "2027-02-15",
+      "type": "holiday",
+      "label": "Presidents Day"
+     },
+     {
+      "start": "2027-03-10",
+      "end": "2027-03-10",
+      "type": "other",
+      "label": "Teacher planning day (no students)"
+     },
+     {
+      "start": "2027-03-22",
+      "end": "2027-03-26",
+      "type": "spring",
+      "label": "Spring recess"
+     },
+     {
+      "start": "2027-03-29",
+      "end": "2027-03-29",
+      "type": "other",
+      "label": "Teacher planning day (no students)"
+     },
+     {
+      "start": "2027-05-31",
+      "end": "2027-05-31",
+      "type": "holiday",
+      "label": "Memorial Day"
+     }
+    ],
+    "source": "https://api.dadeschools.net/WMSFiles/392/calendars/25-26/School-Calendars-2026-2027-Elementary.pdf",
+    "verified": true
+   }
+  }
+ },
+ "1200870": {
+  "name": "HILLSBOROUGH",
+  "state": "FL",
+  "years": {
+   "2025-26": {
+    "first": "2025-08-11",
+    "last": "2026-05-29",
+    "off": [
+     {
+      "start": "2025-09-01",
+      "end": "2025-09-01",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2025-11-11",
+      "end": "2025-11-11",
+      "type": "holiday",
+      "label": "Veterans Day"
+     },
+     {
+      "start": "2025-11-24",
+      "end": "2025-11-28",
+      "type": "thanksgiving",
+      "label": "Fall Break"
+     },
+     {
+      "start": "2025-12-22",
+      "end": "2026-01-02",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2026-01-05",
+      "end": "2026-01-05",
+      "type": "other",
+      "label": "Non-Student Day"
+     },
+     {
+      "start": "2026-01-19",
+      "end": "2026-01-19",
+      "type": "holiday",
+      "label": "MLK Day"
+     },
+     {
+      "start": "2026-02-13",
+      "end": "2026-02-13",
+      "type": "other",
+      "label": "Florida State Fair Day"
+     },
+     {
+      "start": "2026-02-16",
+      "end": "2026-02-16",
+      "type": "holiday",
+      "label": "Presidents Day"
+     },
+     {
+      "start": "2026-03-02",
+      "end": "2026-03-02",
+      "type": "other",
+      "label": "Strawberry Festival Day"
+     },
+     {
+      "start": "2026-03-16",
+      "end": "2026-03-20",
+      "type": "spring",
+      "label": "Spring Break"
+     },
+     {
+      "start": "2026-03-23",
+      "end": "2026-03-23",
+      "type": "other",
+      "label": "Non-Student Day"
+     },
+     {
+      "start": "2026-04-03",
+      "end": "2026-04-03",
+      "type": "other",
+      "label": "Non-Student Day"
+     },
+     {
+      "start": "2026-05-25",
+      "end": "2026-05-25",
+      "type": "holiday",
+      "label": "Memorial Day"
+     }
+    ],
+    "source": "https://5il.co/3lluj (HCPS 25-26 Student Academic Calendar PDF, via hillsboroughschools.org/article/2305326)",
+    "verified": true
+   },
+   "2026-27": {
+    "first": "2026-08-10",
+    "last": "2027-05-28",
+    "off": [
+     {
+      "start": "2026-09-07",
+      "end": "2026-09-07",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2026-10-12",
+      "end": "2026-10-12",
+      "type": "other",
+      "label": "Non-Student Day"
+     },
+     {
+      "start": "2026-11-11",
+      "end": "2026-11-11",
+      "type": "holiday",
+      "label": "Veterans Day"
+     },
+     {
+      "start": "2026-11-23",
+      "end": "2026-11-27",
+      "type": "thanksgiving",
+      "label": "Fall Break"
+     },
+     {
+      "start": "2026-12-21",
+      "end": "2027-01-01",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2027-01-04",
+      "end": "2027-01-04",
+      "type": "other",
+      "label": "Non-Student Day"
+     },
+     {
+      "start": "2027-01-18",
+      "end": "2027-01-18",
+      "type": "holiday",
+      "label": "MLK Day"
+     },
+     {
+      "start": "2027-02-12",
+      "end": "2027-02-12",
+      "type": "other",
+      "label": "Florida State Fair Day"
+     },
+     {
+      "start": "2027-02-15",
+      "end": "2027-02-15",
+      "type": "holiday",
+      "label": "Presidents Day"
+     },
+     {
+      "start": "2027-03-08",
+      "end": "2027-03-08",
+      "type": "other",
+      "label": "Strawberry Festival Day"
+     },
+     {
+      "start": "2027-03-22",
+      "end": "2027-03-26",
+      "type": "spring",
+      "label": "Spring Break"
+     },
+     {
+      "start": "2027-03-29",
+      "end": "2027-03-29",
+      "type": "other",
+      "label": "Non-Student Day"
+     },
+     {
+      "start": "2027-04-16",
+      "end": "2027-04-16",
+      "type": "other",
+      "label": "Non-Student Day"
+     }
+    ],
+    "source": "https://www.hillsboroughschools.org/page/calendar26-27 (Board approved 6/17/2025, updated 3/24/26)",
+    "verified": true
+   }
+  }
+ },
+ "1200180": {
+  "name": "BROWARD",
+  "state": "FL",
+  "years": {
+   "2025-26": {
+    "first": "2025-08-11",
+    "last": "2026-06-03",
+    "off": [
+     {
+      "start": "2025-09-01",
+      "end": "2025-09-01",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2025-09-23",
+      "end": "2025-09-23",
+      "type": "holiday",
+      "label": "Schools closed (Rosh Hashanah)"
+     },
+     {
+      "start": "2025-10-02",
+      "end": "2025-10-02",
+      "type": "holiday",
+      "label": "Schools closed (Yom Kippur)"
+     },
+     {
+      "start": "2025-10-13",
+      "end": "2025-10-13",
+      "type": "other",
+      "label": "Employee planning day"
+     },
+     {
+      "start": "2025-10-20",
+      "end": "2025-10-20",
+      "type": "other",
+      "label": "Schools closed"
+     },
+     {
+      "start": "2025-11-11",
+      "end": "2025-11-11",
+      "type": "holiday",
+      "label": "Veterans Day"
+     },
+     {
+      "start": "2025-11-24",
+      "end": "2025-11-28",
+      "type": "thanksgiving",
+      "label": "Thanksgiving break"
+     },
+     {
+      "start": "2025-12-22",
+      "end": "2026-01-02",
+      "type": "winter",
+      "label": "Winter break"
+     },
+     {
+      "start": "2026-01-05",
+      "end": "2026-01-05",
+      "type": "other",
+      "label": "Employee planning day"
+     },
+     {
+      "start": "2026-01-19",
+      "end": "2026-01-19",
+      "type": "holiday",
+      "label": "MLK Day"
+     },
+     {
+      "start": "2026-02-16",
+      "end": "2026-02-16",
+      "type": "holiday",
+      "label": "Presidents Day"
+     },
+     {
+      "start": "2026-03-13",
+      "end": "2026-03-13",
+      "type": "other",
+      "label": "Employee planning day"
+     },
+     {
+      "start": "2026-03-16",
+      "end": "2026-03-20",
+      "type": "spring",
+      "label": "Spring break"
+     },
+     {
+      "start": "2026-04-03",
+      "end": "2026-04-03",
+      "type": "holiday",
+      "label": "Schools closed (Good Friday)"
+     },
+     {
+      "start": "2026-04-06",
+      "end": "2026-04-06",
+      "type": "other",
+      "label": "Employee planning day"
+     },
+     {
+      "start": "2026-05-25",
+      "end": "2026-05-25",
+      "type": "holiday",
+      "label": "Memorial Day"
+     }
+    ],
+    "source": "https://resources.finalsite.net/images/v1751296692/browardschoolscom/d8mhxca8rc8zsmnfwmkk/2025-26SchoolCalendarColor.pdf (color-coded grid, read from rendered image)",
+    "verified": true
+   },
+   "2026-27": {
+    "first": "2026-08-10",
+    "last": "2027-05-28",
+    "off": [
+     {
+      "start": "2026-09-07",
+      "end": "2026-09-07",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2026-09-21",
+      "end": "2026-09-21",
+      "type": "holiday",
+      "label": "Schools closed (Yom Kippur)"
+     },
+     {
+      "start": "2026-10-12",
+      "end": "2026-10-12",
+      "type": "other",
+      "label": "Employee planning day"
+     },
+     {
+      "start": "2026-11-03",
+      "end": "2026-11-03",
+      "type": "other",
+      "label": "Employee planning day"
+     },
+     {
+      "start": "2026-11-11",
+      "end": "2026-11-11",
+      "type": "holiday",
+      "label": "Veterans Day"
+     },
+     {
+      "start": "2026-11-23",
+      "end": "2026-11-27",
+      "type": "thanksgiving",
+      "label": "Schools closed (Thanksgiving)"
+     },
+     {
+      "start": "2026-12-21",
+      "end": "2027-01-01",
+      "type": "winter",
+      "label": "Schools closed (Winter)"
+     },
+     {
+      "start": "2027-01-04",
+      "end": "2027-01-04",
+      "type": "other",
+      "label": "Employee planning day"
+     },
+     {
+      "start": "2027-01-18",
+      "end": "2027-01-18",
+      "type": "holiday",
+      "label": "MLK Day"
+     },
+     {
+      "start": "2027-02-15",
+      "end": "2027-02-15",
+      "type": "holiday",
+      "label": "Presidents Day"
+     },
+     {
+      "start": "2027-03-10",
+      "end": "2027-03-10",
+      "type": "holiday",
+      "label": "Schools closed (Eid al-Fitr)"
+     },
+     {
+      "start": "2027-03-19",
+      "end": "2027-03-19",
+      "type": "other",
+      "label": "Employee planning day"
+     },
+     {
+      "start": "2027-03-22",
+      "end": "2027-03-26",
+      "type": "spring",
+      "label": "Schools closed (Spring)"
+     }
+    ],
+    "source": "https://www.browardschools.com/bcps-departments/office-of-communications/accessible-school-year-calendar/202627-school-calendar",
+    "verified": true
+   }
+  }
+ },
+ "1201590": {
+  "name": "POLK",
+  "state": "FL",
+  "years": {
+   "2025-26": {
+    "first": "2025-08-11",
+    "last": "2026-05-28",
+    "off": [
+     {
+      "start": "2025-09-01",
+      "end": "2025-09-01",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2025-10-13",
+      "end": "2025-10-13",
+      "type": "other",
+      "label": "No school for students"
+     },
+     {
+      "start": "2025-11-11",
+      "end": "2025-11-11",
+      "type": "holiday",
+      "label": "Veterans Day"
+     },
+     {
+      "start": "2025-11-24",
+      "end": "2025-11-28",
+      "type": "thanksgiving",
+      "label": "Fall Break"
+     },
+     {
+      "start": "2025-12-22",
+      "end": "2026-01-02",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2026-01-05",
+      "end": "2026-01-06",
+      "type": "other",
+      "label": "No school for students (teacher days)"
+     },
+     {
+      "start": "2026-01-19",
+      "end": "2026-01-19",
+      "type": "holiday",
+      "label": "MLK Day"
+     },
+     {
+      "start": "2026-02-16",
+      "end": "2026-02-16",
+      "type": "holiday",
+      "label": "Presidents Day"
+     },
+     {
+      "start": "2026-03-16",
+      "end": "2026-03-20",
+      "type": "spring",
+      "label": "Spring Break"
+     },
+     {
+      "start": "2026-04-03",
+      "end": "2026-04-03",
+      "type": "other",
+      "label": "No school"
+     },
+     {
+      "start": "2026-05-25",
+      "end": "2026-05-25",
+      "type": "holiday",
+      "label": "Memorial Day"
+     }
+    ],
+    "source": "https://www.polkschoolsfl.com/UserFiles/Servers/Server_3007318/File/Community/Calendars/English%202025-2026%20School%20Calendar%2010-22-24%20Board%20Approval%20REV%208.1.25.pdf",
+    "verified": true
+   },
+   "2026-27": {
+    "first": "2026-08-11",
+    "last": "2027-05-27",
+    "off": [
+     {
+      "start": "2026-09-07",
+      "end": "2026-09-07",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2026-10-16",
+      "end": "2026-10-16",
+      "type": "other",
+      "label": "No school for students"
+     },
+     {
+      "start": "2026-11-11",
+      "end": "2026-11-11",
+      "type": "holiday",
+      "label": "Veterans Day"
+     },
+     {
+      "start": "2026-11-23",
+      "end": "2026-11-27",
+      "type": "thanksgiving",
+      "label": "Fall Break"
+     },
+     {
+      "start": "2026-12-21",
+      "end": "2027-01-01",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2027-01-04",
+      "end": "2027-01-05",
+      "type": "other",
+      "label": "No school for students (teacher days)"
+     },
+     {
+      "start": "2027-01-18",
+      "end": "2027-01-18",
+      "type": "holiday",
+      "label": "MLK Day"
+     },
+     {
+      "start": "2027-02-15",
+      "end": "2027-02-15",
+      "type": "holiday",
+      "label": "Presidents Day"
+     },
+     {
+      "start": "2027-03-15",
+      "end": "2027-03-19",
+      "type": "spring",
+      "label": "Spring Break"
+     },
+     {
+      "start": "2027-03-26",
+      "end": "2027-03-26",
+      "type": "other",
+      "label": "No school"
+     }
+    ],
+    "source": "https://www.polkschoolsfl.com/UserFiles/Servers/Server_3007318/File/Community/Calendars/2026-2027 English School Calendar.pdf (revised, presented for 2/24/2026 board approval)",
+    "verified": true
+   }
+  }
+ },
+ "1201500": {
+  "name": "PALM BEACH",
+  "state": "FL",
+  "years": {
+   "2025-26": {
+    "first": "2025-08-11",
+    "last": "2026-05-29",
+    "off": [
+     {
+      "start": "2025-09-01",
+      "end": "2025-09-01",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2025-09-23",
+      "end": "2025-09-23",
+      "type": "holiday",
+      "label": "Fall Holiday"
+     },
+     {
+      "start": "2025-10-02",
+      "end": "2025-10-02",
+      "type": "holiday",
+      "label": "Fall Holiday"
+     },
+     {
+      "start": "2025-10-17",
+      "end": "2025-10-17",
+      "type": "other",
+      "label": "Duty/PDD no school"
+     },
+     {
+      "start": "2025-11-11",
+      "end": "2025-11-11",
+      "type": "other",
+      "label": "Duty/PDD no school (Veterans Day)"
+     },
+     {
+      "start": "2025-11-24",
+      "end": "2025-11-28",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Break"
+     },
+     {
+      "start": "2025-12-22",
+      "end": "2026-01-02",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2026-01-05",
+      "end": "2026-01-05",
+      "type": "other",
+      "label": "Duty/PDD no school"
+     },
+     {
+      "start": "2026-01-19",
+      "end": "2026-01-19",
+      "type": "holiday",
+      "label": "MLK Day"
+     },
+     {
+      "start": "2026-02-18",
+      "end": "2026-02-18",
+      "type": "other",
+      "label": "Duty/PDD no school"
+     },
+     {
+      "start": "2026-03-16",
+      "end": "2026-03-20",
+      "type": "spring",
+      "label": "Spring Break"
+     },
+     {
+      "start": "2026-03-23",
+      "end": "2026-03-23",
+      "type": "other",
+      "label": "Duty/PDD no school"
+     },
+     {
+      "start": "2026-04-03",
+      "end": "2026-04-03",
+      "type": "holiday",
+      "label": "Spring Holiday"
+     },
+     {
+      "start": "2026-05-25",
+      "end": "2026-05-25",
+      "type": "holiday",
+      "label": "Memorial Day"
+     }
+    ],
+    "source": "https://resources.finalsite.net/images/v1728590977/palmbeachschoolsorg/z7qrulfhy1mq5btwtzzs/FY26_SchoolCalendar.pdf (Board approved 10/02/2024)",
+    "verified": true
+   },
+   "2026-27": {
+    "first": "2026-08-10",
+    "last": "2027-05-27",
+    "off": [
+     {
+      "start": "2026-09-07",
+      "end": "2026-09-07",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2026-09-21",
+      "end": "2026-09-21",
+      "type": "holiday",
+      "label": "Fall Holiday"
+     },
+     {
+      "start": "2026-10-12",
+      "end": "2026-10-12",
+      "type": "other",
+      "label": "Duty/PDD no school"
+     },
+     {
+      "start": "2026-11-03",
+      "end": "2026-11-03",
+      "type": "other",
+      "label": "Duty/PDD no school"
+     },
+     {
+      "start": "2026-11-11",
+      "end": "2026-11-11",
+      "type": "holiday",
+      "label": "Veterans Day"
+     },
+     {
+      "start": "2026-11-23",
+      "end": "2026-11-27",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Break"
+     },
+     {
+      "start": "2026-12-21",
+      "end": "2027-01-01",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2027-01-04",
+      "end": "2027-01-04",
+      "type": "other",
+      "label": "Duty/PDD no school"
+     },
+     {
+      "start": "2027-01-18",
+      "end": "2027-01-18",
+      "type": "holiday",
+      "label": "MLK Day"
+     },
+     {
+      "start": "2027-02-15",
+      "end": "2027-02-15",
+      "type": "other",
+      "label": "Duty/PDD no school (Presidents Day)"
+     },
+     {
+      "start": "2027-03-10",
+      "end": "2027-03-10",
+      "type": "holiday",
+      "label": "Spring Holiday"
+     },
+     {
+      "start": "2027-03-22",
+      "end": "2027-03-26",
+      "type": "spring",
+      "label": "Spring Break"
+     },
+     {
+      "start": "2027-03-29",
+      "end": "2027-03-29",
+      "type": "other",
+      "label": "Duty/PDD no school"
+     }
+    ],
+    "source": "https://resources.finalsite.net/images/v1785265459/palmbeachschoolsorg/zo0acyutpogdfkqpkzkq/FY27_SchoolCalendar.pdf (Board approved 4/15/2026)",
+    "verified": true
+   }
+  }
+ },
+ "1201560": {
+  "name": "PINELLAS",
+  "state": "FL",
+  "years": {
+   "2025-26": {
+    "first": "2025-08-11",
+    "last": "2026-05-28",
+    "off": [
+     {
+      "start": "2025-09-01",
+      "end": "2025-09-01",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2025-09-19",
+      "end": "2025-09-19",
+      "type": "other",
+      "label": "Teacher planning day"
+     },
+     {
+      "start": "2025-10-13",
+      "end": "2025-10-13",
+      "type": "other",
+      "label": "Teacher planning day"
+     },
+     {
+      "start": "2025-11-24",
+      "end": "2025-11-28",
+      "type": "thanksgiving",
+      "label": "Thanksgiving holidays"
+     },
+     {
+      "start": "2025-12-22",
+      "end": "2026-01-02",
+      "type": "winter",
+      "label": "Winter holidays"
+     },
+     {
+      "start": "2026-01-19",
+      "end": "2026-01-19",
+      "type": "holiday",
+      "label": "MLK Day"
+     },
+     {
+      "start": "2026-02-13",
+      "end": "2026-02-13",
+      "type": "other",
+      "label": "Teacher planning day"
+     },
+     {
+      "start": "2026-02-16",
+      "end": "2026-02-16",
+      "type": "other",
+      "label": "Presidents Day / district PD day"
+     },
+     {
+      "start": "2026-03-16",
+      "end": "2026-03-20",
+      "type": "spring",
+      "label": "Spring holidays"
+     },
+     {
+      "start": "2026-04-03",
+      "end": "2026-04-03",
+      "type": "other",
+      "label": "Holiday (no students)"
+     },
+     {
+      "start": "2026-04-27",
+      "end": "2026-04-27",
+      "type": "other",
+      "label": "Teacher planning day"
+     },
+     {
+      "start": "2026-05-25",
+      "end": "2026-05-25",
+      "type": "holiday",
+      "label": "Memorial Day"
+     }
+    ],
+    "source": "https://resources.finalsite.net/images/v1760053222/pcsborg/d0x2sabdl6drsvnijwjr/Staff_Calendars_2025-2026_Revised_072925.pdf",
+    "verified": true
+   },
+   "2026-27": {
+    "first": "2026-08-11",
+    "last": "2027-05-27",
+    "off": [
+     {
+      "start": "2026-09-07",
+      "end": "2026-09-07",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2026-10-12",
+      "end": "2026-10-12",
+      "type": "other",
+      "label": "Teacher planning day"
+     },
+     {
+      "start": "2026-11-11",
+      "end": "2026-11-11",
+      "type": "other",
+      "label": "Veterans Day / teacher planning day"
+     },
+     {
+      "start": "2026-11-23",
+      "end": "2026-11-27",
+      "type": "thanksgiving",
+      "label": "Thanksgiving holidays"
+     },
+     {
+      "start": "2026-12-21",
+      "end": "2027-01-01",
+      "type": "winter",
+      "label": "Winter holidays"
+     },
+     {
+      "start": "2027-01-04",
+      "end": "2027-01-04",
+      "type": "other",
+      "label": "Teacher planning day"
+     },
+     {
+      "start": "2027-01-18",
+      "end": "2027-01-18",
+      "type": "holiday",
+      "label": "MLK Day"
+     },
+     {
+      "start": "2027-02-15",
+      "end": "2027-02-15",
+      "type": "other",
+      "label": "Presidents Day / district PD day"
+     },
+     {
+      "start": "2027-03-15",
+      "end": "2027-03-19",
+      "type": "spring",
+      "label": "Spring holidays"
+     },
+     {
+      "start": "2027-03-26",
+      "end": "2027-03-26",
+      "type": "other",
+      "label": "Holiday (no students)"
+     },
+     {
+      "start": "2027-04-23",
+      "end": "2027-04-23",
+      "type": "other",
+      "label": "Teacher planning day"
+     }
+    ],
+    "source": "https://resources.finalsite.net/images/v1784657393/pcsborg/t1va5j873jqzkser5hxx/SchoolBoardApprovedCalendars2026-27051926.pdf (board approved 5/19/2026)",
+    "verified": true
+   }
+  }
+ },
+ "1201470": {
+  "name": "OSCEOLA",
+  "state": "FL",
+  "years": {
+   "2025-26": {
+    "first": "2025-08-11",
+    "last": "2026-05-28",
+    "off": [
+     {
+      "start": "2025-09-01",
+      "end": "2025-09-01",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2025-11-11",
+      "end": "2025-11-11",
+      "type": "holiday",
+      "label": "Veterans Day"
+     },
+     {
+      "start": "2025-11-24",
+      "end": "2025-11-28",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Break"
+     },
+     {
+      "start": "2025-12-22",
+      "end": "2026-01-02",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2026-01-19",
+      "end": "2026-01-19",
+      "type": "holiday",
+      "label": "Martin Luther King Jr. Day"
+     },
+     {
+      "start": "2026-02-16",
+      "end": "2026-02-16",
+      "type": "holiday",
+      "label": "Presidents' Day"
+     },
+     {
+      "start": "2026-03-16",
+      "end": "2026-03-20",
+      "type": "spring",
+      "label": "Spring Break"
+     },
+     {
+      "start": "2026-05-25",
+      "end": "2026-05-25",
+      "type": "holiday",
+      "label": "Memorial Day"
+     }
+    ],
+    "source": "https://www.floridaschoolcalendar.com/osceola/2025-2026/",
+    "verified": "aggregator"
+   },
+   "2026-27": {
+    "first": "2026-08-10",
+    "last": "2027-05-26",
+    "off": [
+     {
+      "start": "2026-09-07",
+      "end": "2026-09-07",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2026-09-25",
+      "end": "2026-09-25",
+      "type": "other",
+      "label": "Professional learning/student holiday"
+     },
+     {
+      "start": "2026-10-12",
+      "end": "2026-10-12",
+      "type": "other",
+      "label": "Teacher workday/student holiday"
+     },
+     {
+      "start": "2026-11-11",
+      "end": "2026-11-11",
+      "type": "holiday",
+      "label": "Veterans Day"
+     },
+     {
+      "start": "2026-11-23",
+      "end": "2026-11-27",
+      "type": "thanksgiving",
+      "label": "Thanksgiving break"
+     },
+     {
+      "start": "2026-12-21",
+      "end": "2027-01-01",
+      "type": "winter",
+      "label": "Winter break"
+     },
+     {
+      "start": "2027-01-08",
+      "end": "2027-01-08",
+      "type": "other",
+      "label": "Teacher workday/student holiday"
+     },
+     {
+      "start": "2027-01-18",
+      "end": "2027-01-18",
+      "type": "holiday",
+      "label": "MLK Day"
+     },
+     {
+      "start": "2027-02-19",
+      "end": "2027-02-19",
+      "type": "other",
+      "label": "Rodeo Day"
+     },
+     {
+      "start": "2027-03-12",
+      "end": "2027-03-12",
+      "type": "other",
+      "label": "Teacher workday/student holiday"
+     },
+     {
+      "start": "2027-03-15",
+      "end": "2027-03-19",
+      "type": "spring",
+      "label": "Spring break"
+     }
+    ],
+    "source": "https://files.smartsites.parentsquare.com/5825/2026-27_academic_calendar_-_revisions_83126_1.pdf",
+    "verified": true
+   }
+  }
+ },
+ "1200480": {
+  "name": "DUVAL",
+  "state": "FL",
+  "years": {
+   "2025-26": {
+    "first": "2025-08-11",
+    "last": "2026-05-28",
+    "off": [
+     {
+      "start": "2025-09-01",
+      "end": "2025-09-01",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2025-10-13",
+      "end": "2025-10-13",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2025-10-14",
+      "end": "2025-10-14",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2025-11-11",
+      "end": "2025-11-11",
+      "type": "holiday",
+      "label": "Veterans Day"
+     },
+     {
+      "start": "2025-11-26",
+      "end": "2025-11-28",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Break"
+     },
+     {
+      "start": "2025-12-22",
+      "end": "2026-01-02",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2026-01-05",
+      "end": "2026-01-05",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-01-06",
+      "end": "2026-01-06",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-01-19",
+      "end": "2026-01-19",
+      "type": "holiday",
+      "label": "Martin Luther King Jr. Day"
+     },
+     {
+      "start": "2026-02-16",
+      "end": "2026-02-16",
+      "type": "holiday",
+      "label": "Presidents' Day"
+     },
+     {
+      "start": "2026-03-16",
+      "end": "2026-03-20",
+      "type": "spring",
+      "label": "Spring Break"
+     },
+     {
+      "start": "2026-03-23",
+      "end": "2026-03-23",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-04-03",
+      "end": "2026-04-03",
+      "type": "holiday",
+      "label": "Good Friday"
+     },
+     {
+      "start": "2026-04-07",
+      "end": "2026-04-07",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-05-25",
+      "end": "2026-05-25",
+      "type": "holiday",
+      "label": "Memorial Day"
+     }
+    ],
+    "source": "https://www.duvalschools.org/page/calendar2526/",
+    "verified": true,
+    "note": "official page read; matches floridaschoolcalendar.com"
+   },
+   "2026-27": {
+    "first": "2026-08-10",
+    "last": "2027-05-28",
+    "off": [
+     {
+      "start": "2026-09-07",
+      "end": "2026-09-07",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2026-10-12",
+      "end": "2026-10-12",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-10-13",
+      "end": "2026-10-13",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-11-11",
+      "end": "2026-11-11",
+      "type": "holiday",
+      "label": "Veterans Day"
+     },
+     {
+      "start": "2026-11-23",
+      "end": "2026-11-27",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Break"
+     },
+     {
+      "start": "2026-12-21",
+      "end": "2027-01-01",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2027-01-04",
+      "end": "2027-01-04",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2027-01-05",
+      "end": "2027-01-05",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2027-01-18",
+      "end": "2027-01-18",
+      "type": "holiday",
+      "label": "Martin Luther King Jr. Day"
+     },
+     {
+      "start": "2027-02-15",
+      "end": "2027-02-15",
+      "type": "holiday",
+      "label": "Presidents' Day"
+     },
+     {
+      "start": "2027-03-11",
+      "end": "2027-03-11",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2027-03-12",
+      "end": "2027-03-12",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2027-03-15",
+      "end": "2027-03-19",
+      "type": "spring",
+      "label": "Spring Break"
+     },
+     {
+      "start": "2027-03-26",
+      "end": "2027-03-26",
+      "type": "holiday",
+      "label": "Good Friday"
+     }
+    ],
+    "source": "https://www.duvalschools.org/page/calendar2627/",
+    "verified": true,
+    "note": "official page read; matches floridaschoolcalendar.com"
+   }
+  }
+ },
+ "1201530": {
+  "name": "PASCO",
+  "state": "FL",
+  "years": {
+   "2025-26": {
+    "first": "2025-08-11",
+    "last": "2026-05-29",
+    "off": [
+     {
+      "start": "2025-09-01",
+      "end": "2025-09-01",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2025-11-11",
+      "end": "2025-11-11",
+      "type": "holiday",
+      "label": "Veterans Day"
+     },
+     {
+      "start": "2025-11-24",
+      "end": "2025-11-28",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Break"
+     },
+     {
+      "start": "2025-12-22",
+      "end": "2026-01-05",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2026-01-19",
+      "end": "2026-01-19",
+      "type": "holiday",
+      "label": "Martin Luther King Jr. Day"
+     },
+     {
+      "start": "2026-02-16",
+      "end": "2026-02-16",
+      "type": "holiday",
+      "label": "Presidents' Day"
+     },
+     {
+      "start": "2026-03-30",
+      "end": "2026-04-03",
+      "type": "spring",
+      "label": "Spring Break"
+     },
+     {
+      "start": "2026-05-25",
+      "end": "2026-05-25",
+      "type": "holiday",
+      "label": "Memorial Day"
+     }
+    ],
+    "source": "https://www.floridaschoolcalendar.com/pasco/2025-2026/",
+    "verified": "aggregator"
+   },
+   "2026-27": {
+    "first": "2026-08-13",
+    "last": "2027-05-28",
+    "off": [
+     {
+      "start": "2026-09-07",
+      "end": "2026-09-07",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2026-10-12",
+      "end": "2026-10-12",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-11-23",
+      "end": "2026-11-27",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Break"
+     },
+     {
+      "start": "2026-12-21",
+      "end": "2027-01-01",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2027-01-04",
+      "end": "2027-01-04",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2027-01-18",
+      "end": "2027-01-18",
+      "type": "holiday",
+      "label": "Martin Luther King Jr. Day"
+     },
+     {
+      "start": "2027-02-15",
+      "end": "2027-02-15",
+      "type": "holiday",
+      "label": "Presidents' Day"
+     },
+     {
+      "start": "2027-03-22",
+      "end": "2027-03-26",
+      "type": "spring",
+      "label": "Spring Break"
+     },
+     {
+      "start": "2027-03-29",
+      "end": "2027-03-29",
+      "type": "holiday",
+      "label": "Student Holiday"
+     }
+    ],
+    "source": "https://www.floridaschoolcalendar.com/pasco/2026-2027/",
+    "verified": "aggregator"
+   }
+  }
+ },
+ "1201710": {
+  "name": "SEMINOLE",
+  "state": "FL",
+  "years": {
+   "2025-26": {
+    "first": "2025-08-11",
+    "last": "2026-05-27",
+    "off": [
+     {
+      "start": "2025-09-01",
+      "end": "2025-09-01",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2025-11-11",
+      "end": "2025-11-11",
+      "type": "holiday",
+      "label": "Veterans Day"
+     },
+     {
+      "start": "2025-11-24",
+      "end": "2025-11-28",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Break"
+     },
+     {
+      "start": "2025-12-22",
+      "end": "2026-01-02",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2026-01-19",
+      "end": "2026-01-19",
+      "type": "holiday",
+      "label": "Martin Luther King Jr. Day"
+     },
+     {
+      "start": "2026-02-16",
+      "end": "2026-02-16",
+      "type": "holiday",
+      "label": "Presidents' Day"
+     },
+     {
+      "start": "2026-03-16",
+      "end": "2026-03-20",
+      "type": "spring",
+      "label": "Spring Break"
+     },
+     {
+      "start": "2026-05-25",
+      "end": "2026-05-25",
+      "type": "holiday",
+      "label": "Memorial Day"
+     }
+    ],
+    "source": "https://www.floridaschoolcalendar.com/seminole/2025-2026/",
+    "verified": "aggregator"
+   },
+   "2026-27": {
+    "first": "2026-08-10",
+    "last": "2027-05-25",
+    "off": [
+     {
+      "start": "2026-09-07",
+      "end": "2026-09-07",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2026-10-12",
+      "end": "2026-10-12",
+      "type": "other",
+      "label": "Schools closed for students/teacher workday"
+     },
+     {
+      "start": "2026-11-23",
+      "end": "2026-11-27",
+      "type": "thanksgiving",
+      "label": "Schools closed"
+     },
+     {
+      "start": "2026-12-21",
+      "end": "2027-01-01",
+      "type": "winter",
+      "label": "Winter break"
+     },
+     {
+      "start": "2027-01-04",
+      "end": "2027-01-05",
+      "type": "other",
+      "label": "Schools closed for students/teacher workdays"
+     },
+     {
+      "start": "2027-01-18",
+      "end": "2027-01-18",
+      "type": "holiday",
+      "label": "MLK Day"
+     },
+     {
+      "start": "2027-02-15",
+      "end": "2027-02-15",
+      "type": "holiday",
+      "label": "Presidents Day"
+     },
+     {
+      "start": "2027-03-15",
+      "end": "2027-03-19",
+      "type": "spring",
+      "label": "Spring break"
+     },
+     {
+      "start": "2027-03-22",
+      "end": "2027-03-22",
+      "type": "other",
+      "label": "Schools closed for students/teacher workday"
+     }
+    ],
+    "source": "Seminole County Public Schools Student Calendar 2026-2027 PDF (scps.k12.fl.us), board approved 5/13/2025",
+    "verified": true
+   }
+  }
+ },
+ "1200150": {
+  "name": "BREVARD",
+  "state": "FL",
+  "years": {
+   "2025-26": {
+    "first": "2025-08-11",
+    "last": "2026-06-05",
+    "off": [
+     {
+      "start": "2025-09-01",
+      "end": "2025-09-01",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2025-11-11",
+      "end": "2025-11-11",
+      "type": "holiday",
+      "label": "Veterans Day"
+     },
+     {
+      "start": "2025-11-24",
+      "end": "2025-11-28",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Break"
+     },
+     {
+      "start": "2025-12-22",
+      "end": "2026-01-02",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2026-01-19",
+      "end": "2026-01-19",
+      "type": "holiday",
+      "label": "Martin Luther King Jr. Day"
+     },
+     {
+      "start": "2026-02-16",
+      "end": "2026-02-20",
+      "type": "other",
+      "label": "February Recess"
+     },
+     {
+      "start": "2026-04-13",
+      "end": "2026-04-24",
+      "type": "spring",
+      "label": "Spring Recess"
+     },
+     {
+      "start": "2026-05-25",
+      "end": "2026-05-25",
+      "type": "holiday",
+      "label": "Memorial Day"
+     }
+    ],
+    "source": "https://www.floridaschoolcalendar.com/brevard/2025-2026/",
+    "verified": "aggregator"
+   },
+   "2026-27": {
+    "first": "2026-08-10",
+    "last": "2027-05-26",
+    "off": [
+     {
+      "start": "2026-09-07",
+      "end": "2026-09-07",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2026-09-25",
+      "end": "2026-09-25",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-10-12",
+      "end": "2026-10-12",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-11-11",
+      "end": "2026-11-11",
+      "type": "holiday",
+      "label": "Veterans Day"
+     },
+     {
+      "start": "2026-11-19",
+      "end": "2026-11-19",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-11-20",
+      "end": "2026-11-20",
+      "type": "other",
+      "label": "Flood Closure"
+     },
+     {
+      "start": "2026-11-23",
+      "end": "2026-11-27",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Break"
+     },
+     {
+      "start": "2026-12-21",
+      "end": "2027-01-04",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2027-01-18",
+      "end": "2027-01-18",
+      "type": "holiday",
+      "label": "Martin Luther King Jr. Day"
+     },
+     {
+      "start": "2027-02-15",
+      "end": "2027-02-15",
+      "type": "holiday",
+      "label": "Presidents' Day"
+     },
+     {
+      "start": "2027-03-19",
+      "end": "2027-03-19",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2027-03-22",
+      "end": "2027-03-26",
+      "type": "spring",
+      "label": "Spring Break"
+     }
+    ],
+    "source": "https://www.floridaschoolcalendar.com/brevard/2026-2027/",
+    "verified": "aggregator"
+   }
+  }
+ },
+ "1201080": {
+  "name": "LEE",
+  "state": "FL",
+  "years": {
+   "2025-26": {
+    "first": "2025-08-11",
+    "last": "2026-06-01",
+    "off": [
+     {
+      "start": "2025-09-01",
+      "end": "2025-09-01",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2025-10-13",
+      "end": "2025-10-13",
+      "type": "holiday",
+      "label": "Columbus Day / Indigenous Peoples' Day"
+     },
+     {
+      "start": "2025-11-11",
+      "end": "2025-11-11",
+      "type": "holiday",
+      "label": "Veterans Day"
+     },
+     {
+      "start": "2025-11-24",
+      "end": "2025-11-28",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Break"
+     },
+     {
+      "start": "2025-12-22",
+      "end": "2026-01-02",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2026-01-05",
+      "end": "2026-01-05",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-01-19",
+      "end": "2026-01-19",
+      "type": "holiday",
+      "label": "Martin Luther King Jr. Day"
+     },
+     {
+      "start": "2026-02-16",
+      "end": "2026-02-16",
+      "type": "holiday",
+      "label": "Presidents' Day"
+     },
+     {
+      "start": "2026-03-16",
+      "end": "2026-03-20",
+      "type": "spring",
+      "label": "Spring Break"
+     },
+     {
+      "start": "2026-05-25",
+      "end": "2026-05-25",
+      "type": "holiday",
+      "label": "Memorial Day"
+     }
+    ],
+    "source": "https://www.floridaschoolcalendar.com/lee/2025-2026/",
+    "verified": "aggregator"
+   },
+   "2026-27": {
+    "first": "2026-08-11",
+    "last": "2027-05-27",
+    "off": [
+     {
+      "start": "2026-09-07",
+      "end": "2026-09-07",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2026-09-21",
+      "end": "2026-09-21",
+      "type": "other",
+      "label": "Yom Kippur"
+     },
+     {
+      "start": "2026-10-19",
+      "end": "2026-10-19",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-11-11",
+      "end": "2026-11-11",
+      "type": "holiday",
+      "label": "Veterans Day"
+     },
+     {
+      "start": "2026-11-23",
+      "end": "2026-11-27",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Break"
+     },
+     {
+      "start": "2026-12-21",
+      "end": "2027-01-01",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2027-01-04",
+      "end": "2027-01-04",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2027-01-18",
+      "end": "2027-01-18",
+      "type": "holiday",
+      "label": "Martin Luther King Jr. Day"
+     },
+     {
+      "start": "2027-02-15",
+      "end": "2027-02-15",
+      "type": "holiday",
+      "label": "Presidents' Day"
+     },
+     {
+      "start": "2027-03-22",
+      "end": "2027-03-25",
+      "type": "spring",
+      "label": "Spring Break"
+     },
+     {
+      "start": "2027-03-26",
+      "end": "2027-03-26",
+      "type": "holiday",
+      "label": "Good Friday"
+     },
+     {
+      "start": "2027-03-29",
+      "end": "2027-03-29",
+      "type": "holiday",
+      "label": "Student Holiday"
+     }
+    ],
+    "source": "https://www.floridaschoolcalendar.com/lee/2026-2027/",
+    "verified": "aggregator"
+   }
+  }
+ },
+ "1201920": {
+  "name": "VOLUSIA",
+  "state": "FL",
+  "years": {
+   "2025-26": {
+    "first": "2025-08-11",
+    "last": "2026-05-28",
+    "off": [
+     {
+      "start": "2025-09-01",
+      "end": "2025-09-01",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2025-11-11",
+      "end": "2025-11-11",
+      "type": "holiday",
+      "label": "Veterans Day"
+     },
+     {
+      "start": "2025-11-24",
+      "end": "2025-11-28",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Break"
+     },
+     {
+      "start": "2025-12-22",
+      "end": "2026-01-02",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2026-01-19",
+      "end": "2026-01-19",
+      "type": "holiday",
+      "label": "Martin Luther King Jr. Day"
+     },
+     {
+      "start": "2026-02-16",
+      "end": "2026-02-16",
+      "type": "holiday",
+      "label": "Presidents' Day"
+     },
+     {
+      "start": "2026-03-16",
+      "end": "2026-03-20",
+      "type": "spring",
+      "label": "Spring Break"
+     },
+     {
+      "start": "2026-05-25",
+      "end": "2026-05-25",
+      "type": "holiday",
+      "label": "Memorial Day"
+     }
+    ],
+    "source": "https://www.floridaschoolcalendar.com/volusia/2025-2026/",
+    "verified": "aggregator"
+   },
+   "2026-27": {
+    "first": "2026-08-10",
+    "last": "2027-05-26",
+    "off": [
+     {
+      "start": "2026-09-07",
+      "end": "2026-09-07",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2026-09-21",
+      "end": "2026-09-21",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-10-12",
+      "end": "2026-10-12",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-11-11",
+      "end": "2026-11-11",
+      "type": "holiday",
+      "label": "Veterans Day"
+     },
+     {
+      "start": "2026-11-19",
+      "end": "2026-11-19",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-11-20",
+      "end": "2026-11-20",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-11-23",
+      "end": "2026-11-29",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Break"
+     },
+     {
+      "start": "2026-12-21",
+      "end": "2027-01-04",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2027-01-18",
+      "end": "2027-01-18",
+      "type": "holiday",
+      "label": "Martin Luther King Jr. Day"
+     },
+     {
+      "start": "2027-02-15",
+      "end": "2027-02-15",
+      "type": "holiday",
+      "label": "Presidents' Day"
+     },
+     {
+      "start": "2027-03-15",
+      "end": "2027-03-22",
+      "type": "spring",
+      "label": "Spring Break"
+     }
+    ],
+    "source": "https://www.floridaschoolcalendar.com/volusia/2026-2027/",
+    "verified": "aggregator"
+   }
+  }
+ },
+ "1201050": {
+  "name": "LAKE",
+  "state": "FL",
+  "years": {
+   "2025-26": {
+    "first": "2025-08-11",
+    "last": "2026-05-29",
+    "off": [
+     {
+      "start": "2025-09-01",
+      "end": "2025-09-01",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2025-11-11",
+      "end": "2025-11-11",
+      "type": "holiday",
+      "label": "Veterans Day"
+     },
+     {
+      "start": "2025-11-24",
+      "end": "2025-11-28",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Break"
+     },
+     {
+      "start": "2025-12-22",
+      "end": "2026-01-02",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2026-01-19",
+      "end": "2026-01-19",
+      "type": "holiday",
+      "label": "Martin Luther King Jr. Day"
+     },
+     {
+      "start": "2026-02-16",
+      "end": "2026-02-16",
+      "type": "holiday",
+      "label": "Presidents' Day"
+     },
+     {
+      "start": "2026-03-16",
+      "end": "2026-03-20",
+      "type": "spring",
+      "label": "Spring Break"
+     },
+     {
+      "start": "2026-05-25",
+      "end": "2026-05-25",
+      "type": "holiday",
+      "label": "Memorial Day"
+     }
+    ],
+    "source": "https://www.floridaschoolcalendar.com/lake/2025-2026/",
+    "verified": "aggregator"
+   },
+   "2026-27": {
+    "first": "2026-08-10",
+    "last": "2027-05-28",
+    "off": [
+     {
+      "start": "2026-09-07",
+      "end": "2026-09-07",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2026-09-18",
+      "end": "2026-09-18",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-10-12",
+      "end": "2026-10-12",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-11-11",
+      "end": "2026-11-11",
+      "type": "holiday",
+      "label": "Veterans Day"
+     },
+     {
+      "start": "2026-11-23",
+      "end": "2026-11-27",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Break"
+     },
+     {
+      "start": "2026-12-21",
+      "end": "2027-01-01",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2027-01-04",
+      "end": "2027-01-04",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2027-01-05",
+      "end": "2027-01-05",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2027-01-18",
+      "end": "2027-01-18",
+      "type": "holiday",
+      "label": "Martin Luther King Jr. Day"
+     },
+     {
+      "start": "2027-02-15",
+      "end": "2027-02-15",
+      "type": "holiday",
+      "label": "Presidents' Day"
+     },
+     {
+      "start": "2027-03-05",
+      "end": "2027-03-05",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2027-03-22",
+      "end": "2027-03-26",
+      "type": "spring",
+      "label": "Spring Break"
+     },
+     {
+      "start": "2027-04-16",
+      "end": "2027-04-16",
+      "type": "holiday",
+      "label": "Student Holiday"
+     }
+    ],
+    "source": "https://www.floridaschoolcalendar.com/lake/2026-2027/",
+    "verified": "aggregator"
+   }
+  }
+ },
+ "1201230": {
+  "name": "MANATEE",
+  "state": "FL",
+  "years": {
+   "2025-26": {
+    "first": "2025-08-11",
+    "last": "2026-05-28",
+    "off": [
+     {
+      "start": "2025-09-01",
+      "end": "2025-09-01",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2025-11-11",
+      "end": "2025-11-11",
+      "type": "holiday",
+      "label": "Veterans Day"
+     },
+     {
+      "start": "2025-11-24",
+      "end": "2025-11-28",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Break"
+     },
+     {
+      "start": "2025-12-22",
+      "end": "2026-01-05",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2026-01-19",
+      "end": "2026-01-19",
+      "type": "holiday",
+      "label": "Martin Luther King Jr. Day"
+     },
+     {
+      "start": "2026-02-16",
+      "end": "2026-02-16",
+      "type": "holiday",
+      "label": "Presidents' Day"
+     },
+     {
+      "start": "2026-03-16",
+      "end": "2026-03-20",
+      "type": "spring",
+      "label": "Spring Break"
+     },
+     {
+      "start": "2026-04-03",
+      "end": "2026-04-03",
+      "type": "holiday",
+      "label": "Good Friday"
+     },
+     {
+      "start": "2026-05-25",
+      "end": "2026-05-25",
+      "type": "holiday",
+      "label": "Memorial Day"
+     }
+    ],
+    "source": "https://www.floridaschoolcalendar.com/manatee/2025-2026/",
+    "verified": "aggregator"
+   },
+   "2026-27": {
+    "first": "2026-08-10",
+    "last": "2027-05-27",
+    "off": [
+     {
+      "start": "2026-09-07",
+      "end": "2026-09-07",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2026-10-12",
+      "end": "2026-10-12",
+      "type": "other",
+      "label": "Record Day - no school"
+     },
+     {
+      "start": "2026-11-11",
+      "end": "2026-11-11",
+      "type": "holiday",
+      "label": "Veterans Day"
+     },
+     {
+      "start": "2026-11-23",
+      "end": "2026-11-27",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Break"
+     },
+     {
+      "start": "2026-12-21",
+      "end": "2027-01-05",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2027-01-18",
+      "end": "2027-01-18",
+      "type": "holiday",
+      "label": "Martin Luther King Jr. Day"
+     },
+     {
+      "start": "2027-02-15",
+      "end": "2027-02-15",
+      "type": "holiday",
+      "label": "Presidents' Day"
+     },
+     {
+      "start": "2027-03-12",
+      "end": "2027-03-12",
+      "type": "other",
+      "label": "Record Day - no school"
+     },
+     {
+      "start": "2027-03-15",
+      "end": "2027-03-19",
+      "type": "spring",
+      "label": "Spring Break"
+     },
+     {
+      "start": "2027-03-26",
+      "end": "2027-03-26",
+      "type": "holiday",
+      "label": "Good Friday"
+     }
+    ],
+    "source": "https://www.floridaschoolcalendar.com/manatee/2026-2027/",
+    "verified": "aggregator"
+   }
+  }
+ },
+ "1201740": {
+  "name": "ST. JOHNS",
+  "state": "FL",
+  "years": {
+   "2025-26": {
+    "first": "2025-08-11",
+    "last": "2026-05-29",
+    "off": [
+     {
+      "start": "2025-09-01",
+      "end": "2025-09-01",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2025-11-11",
+      "end": "2025-11-11",
+      "type": "holiday",
+      "label": "Veterans Day"
+     },
+     {
+      "start": "2025-11-24",
+      "end": "2025-11-28",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Break"
+     },
+     {
+      "start": "2025-12-22",
+      "end": "2026-01-02",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2026-01-19",
+      "end": "2026-01-19",
+      "type": "holiday",
+      "label": "Martin Luther King Jr. Day"
+     },
+     {
+      "start": "2026-02-16",
+      "end": "2026-02-16",
+      "type": "holiday",
+      "label": "Presidents' Day"
+     },
+     {
+      "start": "2026-03-16",
+      "end": "2026-03-20",
+      "type": "spring",
+      "label": "Spring Break"
+     },
+     {
+      "start": "2026-04-03",
+      "end": "2026-04-03",
+      "type": "holiday",
+      "label": "Good Friday"
+     },
+     {
+      "start": "2026-05-25",
+      "end": "2026-05-25",
+      "type": "holiday",
+      "label": "Memorial Day"
+     }
+    ],
+    "source": "https://www.floridaschoolcalendar.com/st-johns/2025-2026/",
+    "verified": "aggregator"
+   },
+   "2026-27": {
+    "first": "2026-08-10",
+    "last": "2027-05-28",
+    "off": [
+     {
+      "start": "2026-09-07",
+      "end": "2026-09-07",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2026-09-25",
+      "end": "2026-09-25",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-10-12",
+      "end": "2026-10-12",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-11-11",
+      "end": "2026-11-11",
+      "type": "holiday",
+      "label": "Veterans Day"
+     },
+     {
+      "start": "2026-11-23",
+      "end": "2026-11-27",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Break"
+     },
+     {
+      "start": "2026-12-21",
+      "end": "2027-01-01",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2027-01-04",
+      "end": "2027-01-04",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2027-01-18",
+      "end": "2027-01-18",
+      "type": "holiday",
+      "label": "Martin Luther King Jr. Day"
+     },
+     {
+      "start": "2027-02-12",
+      "end": "2027-02-12",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2027-02-15",
+      "end": "2027-02-15",
+      "type": "holiday",
+      "label": "Presidents' Day"
+     },
+     {
+      "start": "2027-03-12",
+      "end": "2027-03-12",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2027-03-15",
+      "end": "2027-03-19",
+      "type": "spring",
+      "label": "Spring Break"
+     },
+     {
+      "start": "2027-03-26",
+      "end": "2027-03-26",
+      "type": "holiday",
+      "label": "Good Friday"
+     }
+    ],
+    "source": "https://www.floridaschoolcalendar.com/st-johns/2026-2027/",
+    "verified": "aggregator"
+   }
+  }
+ },
+ "1201770": {
+  "name": "ST. LUCIE",
+  "state": "FL",
+  "years": {
+   "2025-26": {
+    "first": "2025-08-11",
+    "last": "2026-06-02",
+    "off": [
+     {
+      "start": "2025-09-01",
+      "end": "2025-09-01",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2025-10-02",
+      "end": "2025-10-02",
+      "type": "holiday",
+      "label": "Fall Holiday"
+     },
+     {
+      "start": "2025-11-11",
+      "end": "2025-11-11",
+      "type": "holiday",
+      "label": "Veterans Day"
+     },
+     {
+      "start": "2025-11-24",
+      "end": "2025-11-28",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Break"
+     },
+     {
+      "start": "2025-12-22",
+      "end": "2026-01-05",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2026-01-19",
+      "end": "2026-01-19",
+      "type": "holiday",
+      "label": "Martin Luther King Jr. Day"
+     },
+     {
+      "start": "2026-02-16",
+      "end": "2026-02-16",
+      "type": "holiday",
+      "label": "Presidents' Day"
+     },
+     {
+      "start": "2026-03-16",
+      "end": "2026-03-20",
+      "type": "spring",
+      "label": "Spring Break"
+     },
+     {
+      "start": "2026-04-03",
+      "end": "2026-04-03",
+      "type": "spring",
+      "label": "Spring Holiday"
+     },
+     {
+      "start": "2026-05-25",
+      "end": "2026-05-25",
+      "type": "holiday",
+      "label": "Memorial Day"
+     }
+    ],
+    "source": "https://www.floridaschoolcalendar.com/st-lucie/2025-2026/",
+    "verified": "aggregator"
+   },
+   "2026-27": {
+    "first": "2026-08-10",
+    "last": "2027-05-28",
+    "off": [
+     {
+      "start": "2026-09-07",
+      "end": "2026-09-07",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2026-09-21",
+      "end": "2026-09-21",
+      "type": "holiday",
+      "label": "Fall Holiday"
+     },
+     {
+      "start": "2026-10-12",
+      "end": "2026-10-12",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-11-03",
+      "end": "2026-11-03",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-11-04",
+      "end": "2026-11-04",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-11-05",
+      "end": "2026-11-05",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-11-06",
+      "end": "2026-11-06",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-11-11",
+      "end": "2026-11-11",
+      "type": "holiday",
+      "label": "Veterans Day"
+     },
+     {
+      "start": "2026-11-18",
+      "end": "2026-11-18",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-11-20",
+      "end": "2026-11-20",
+      "type": "other",
+      "label": "Weather Closure"
+     },
+     {
+      "start": "2026-11-23",
+      "end": "2026-11-27",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Break"
+     },
+     {
+      "start": "2026-12-21",
+      "end": "2027-01-04",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2027-01-18",
+      "end": "2027-01-18",
+      "type": "holiday",
+      "label": "Martin Luther King Jr. Day"
+     },
+     {
+      "start": "2027-02-15",
+      "end": "2027-02-15",
+      "type": "holiday",
+      "label": "Presidents' Day"
+     },
+     {
+      "start": "2027-02-24",
+      "end": "2027-02-24",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2027-03-22",
+      "end": "2027-03-26",
+      "type": "spring",
+      "label": "Spring Break"
+     },
+     {
+      "start": "2027-03-29",
+      "end": "2027-03-29",
+      "type": "holiday",
+      "label": "Student Holiday"
+     }
+    ],
+    "source": "https://www.floridaschoolcalendar.com/st-lucie/2026-2027/",
+    "verified": "aggregator"
+   }
+  }
+ },
+ "1200330": {
+  "name": "COLLIER",
+  "state": "FL",
+  "years": {
+   "2025-26": {
+    "first": "2025-08-11",
+    "last": "2026-05-29",
+    "off": [
+     {
+      "start": "2025-09-01",
+      "end": "2025-09-01",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2025-09-23",
+      "end": "2025-09-23",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2025-10-02",
+      "end": "2025-10-02",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2025-11-11",
+      "end": "2025-11-11",
+      "type": "holiday",
+      "label": "Veterans Day"
+     },
+     {
+      "start": "2025-11-24",
+      "end": "2025-11-28",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Break"
+     },
+     {
+      "start": "2025-12-22",
+      "end": "2026-01-05",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2026-01-19",
+      "end": "2026-01-19",
+      "type": "holiday",
+      "label": "Martin Luther King Jr. Day"
+     },
+     {
+      "start": "2026-02-16",
+      "end": "2026-02-16",
+      "type": "holiday",
+      "label": "Presidents' Day"
+     },
+     {
+      "start": "2026-03-06",
+      "end": "2026-03-06",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-03-09",
+      "end": "2026-03-13",
+      "type": "spring",
+      "label": "Spring Break"
+     },
+     {
+      "start": "2026-04-03",
+      "end": "2026-04-03",
+      "type": "holiday",
+      "label": "Good Friday"
+     },
+     {
+      "start": "2026-05-25",
+      "end": "2026-05-25",
+      "type": "holiday",
+      "label": "Memorial Day"
+     }
+    ],
+    "source": "https://www.floridaschoolcalendar.com/collier/2025-2026/",
+    "verified": "aggregator"
+   },
+   "2026-27": {
+    "first": "2026-08-11",
+    "last": "2027-05-27",
+    "off": [
+     {
+      "start": "2026-09-07",
+      "end": "2026-09-07",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2026-09-21",
+      "end": "2026-09-21",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-10-12",
+      "end": "2026-10-12",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-11-23",
+      "end": "2026-11-27",
+      "type": "thanksgiving",
+      "label": "Fall Break"
+     },
+     {
+      "start": "2026-12-21",
+      "end": "2027-01-01",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2027-01-04",
+      "end": "2027-01-04",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2027-01-18",
+      "end": "2027-01-18",
+      "type": "holiday",
+      "label": "Martin Luther King Jr. Day"
+     },
+     {
+      "start": "2027-02-15",
+      "end": "2027-02-15",
+      "type": "holiday",
+      "label": "Presidents' Day"
+     },
+     {
+      "start": "2027-03-19",
+      "end": "2027-03-19",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2027-03-22",
+      "end": "2027-03-29",
+      "type": "spring",
+      "label": "Spring Break"
+     }
+    ],
+    "source": "https://www.floridaschoolcalendar.com/collier/2026-2027/",
+    "verified": "aggregator"
+   }
+  }
+ },
+ "1201260": {
+  "name": "MARION",
+  "state": "FL",
+  "years": {
+   "2025-26": {
+    "first": "2025-08-11",
+    "last": "2026-05-28",
+    "off": [
+     {
+      "start": "2025-09-01",
+      "end": "2025-09-01",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2025-11-11",
+      "end": "2025-11-11",
+      "type": "holiday",
+      "label": "Veterans Day"
+     },
+     {
+      "start": "2025-11-24",
+      "end": "2025-11-28",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Break"
+     },
+     {
+      "start": "2025-12-22",
+      "end": "2026-01-02",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2026-01-19",
+      "end": "2026-01-19",
+      "type": "holiday",
+      "label": "Martin Luther King Jr. Day"
+     },
+     {
+      "start": "2026-02-16",
+      "end": "2026-02-16",
+      "type": "holiday",
+      "label": "Presidents' Day"
+     },
+     {
+      "start": "2026-03-16",
+      "end": "2026-03-20",
+      "type": "spring",
+      "label": "Spring Break"
+     },
+     {
+      "start": "2026-05-25",
+      "end": "2026-05-25",
+      "type": "holiday",
+      "label": "Memorial Day"
+     }
+    ],
+    "source": "https://www.floridaschoolcalendar.com/marion/2025-2026/",
+    "verified": "aggregator"
+   },
+   "2026-27": {
+    "first": "2026-08-10",
+    "last": "2027-05-26",
+    "off": [
+     {
+      "start": "2026-09-07",
+      "end": "2026-09-07",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2026-10-12",
+      "end": "2026-10-12",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-11-21",
+      "end": "2026-11-29",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Break"
+     },
+     {
+      "start": "2026-12-19",
+      "end": "2027-01-03",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2027-01-04",
+      "end": "2027-01-04",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2027-01-05",
+      "end": "2027-01-05",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2027-01-18",
+      "end": "2027-01-18",
+      "type": "holiday",
+      "label": "Martin Luther King Jr. Day"
+     },
+     {
+      "start": "2027-02-15",
+      "end": "2027-02-15",
+      "type": "holiday",
+      "label": "Presidents' Day"
+     },
+     {
+      "start": "2027-03-12",
+      "end": "2027-03-12",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2027-03-13",
+      "end": "2027-03-21",
+      "type": "spring",
+      "label": "Spring Break"
+     },
+     {
+      "start": "2027-04-16",
+      "end": "2027-04-16",
+      "type": "other",
+      "label": "Mid-Term Break"
+     }
+    ],
+    "source": "https://www.floridaschoolcalendar.com/marion/2026-2027/",
+    "verified": "aggregator"
+   }
+  }
+ },
+ "1201680": {
+  "name": "SARASOTA",
+  "state": "FL",
+  "years": {
+   "2025-26": {
+    "first": "2025-08-11",
+    "last": "2026-05-27",
+    "off": [
+     {
+      "start": "2025-09-01",
+      "end": "2025-09-01",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2025-11-11",
+      "end": "2025-11-11",
+      "type": "holiday",
+      "label": "Veterans Day"
+     },
+     {
+      "start": "2025-11-24",
+      "end": "2025-11-28",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Break"
+     },
+     {
+      "start": "2025-12-22",
+      "end": "2026-01-02",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2026-01-19",
+      "end": "2026-01-19",
+      "type": "holiday",
+      "label": "Martin Luther King Jr. Day"
+     },
+     {
+      "start": "2026-02-16",
+      "end": "2026-02-16",
+      "type": "holiday",
+      "label": "Presidents' Day"
+     },
+     {
+      "start": "2026-03-16",
+      "end": "2026-03-20",
+      "type": "spring",
+      "label": "Spring Break"
+     },
+     {
+      "start": "2026-05-25",
+      "end": "2026-05-25",
+      "type": "holiday",
+      "label": "Memorial Day"
+     }
+    ],
+    "source": "https://www.floridaschoolcalendar.com/sarasota/2025-2026/",
+    "verified": "aggregator"
+   },
+   "2026-27": {
+    "first": "2026-08-10",
+    "last": "2027-05-26",
+    "off": [
+     {
+      "start": "2026-09-07",
+      "end": "2026-09-07",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2026-10-12",
+      "end": "2026-10-12",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-11-23",
+      "end": "2026-11-27",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Break"
+     },
+     {
+      "start": "2026-12-21",
+      "end": "2027-01-01",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2027-01-04",
+      "end": "2027-01-04",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2027-01-18",
+      "end": "2027-01-18",
+      "type": "holiday",
+      "label": "Martin Luther King Jr. Day"
+     },
+     {
+      "start": "2027-02-15",
+      "end": "2027-02-15",
+      "type": "holiday",
+      "label": "Presidents' Day"
+     },
+     {
+      "start": "2027-03-12",
+      "end": "2027-03-12",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2027-03-15",
+      "end": "2027-03-19",
+      "type": "spring",
+      "label": "Spring Break"
+     },
+     {
+      "start": "2027-03-26",
+      "end": "2027-03-26",
+      "type": "other",
+      "label": "Mini Break"
+     },
+     {
+      "start": "2027-04-16",
+      "end": "2027-04-16",
+      "type": "other",
+      "label": "Mini Break"
+     }
+    ],
+    "source": "https://www.floridaschoolcalendar.com/sarasota/2026-2027/",
+    "verified": "aggregator"
+   }
+  }
+ },
+ "1200300": {
+  "name": "CLAY",
+  "state": "FL",
+  "years": {
+   "2025-26": {
+    "first": "2025-08-11",
+    "last": "2026-05-29",
+    "off": [
+     {
+      "start": "2025-09-01",
+      "end": "2025-09-01",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2025-11-11",
+      "end": "2025-11-11",
+      "type": "holiday",
+      "label": "Veterans Day"
+     },
+     {
+      "start": "2025-11-24",
+      "end": "2025-11-28",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Break"
+     },
+     {
+      "start": "2025-12-22",
+      "end": "2026-01-02",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2026-01-19",
+      "end": "2026-01-19",
+      "type": "holiday",
+      "label": "Martin Luther King Jr. Day"
+     },
+     {
+      "start": "2026-02-16",
+      "end": "2026-02-16",
+      "type": "holiday",
+      "label": "Presidents' Day"
+     },
+     {
+      "start": "2026-03-16",
+      "end": "2026-03-20",
+      "type": "spring",
+      "label": "Spring Break"
+     },
+     {
+      "start": "2026-04-03",
+      "end": "2026-04-03",
+      "type": "holiday",
+      "label": "Good Friday"
+     },
+     {
+      "start": "2026-05-25",
+      "end": "2026-05-25",
+      "type": "holiday",
+      "label": "Memorial Day"
+     }
+    ],
+    "source": "https://www.floridaschoolcalendar.com/clay/2025-2026/",
+    "verified": "aggregator"
+   },
+   "2026-27": {
+    "first": "2026-08-11",
+    "last": "2027-05-27",
+    "off": [
+     {
+      "start": "2026-09-07",
+      "end": "2026-09-07",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2026-10-12",
+      "end": "2026-10-12",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-11-11",
+      "end": "2026-11-11",
+      "type": "holiday",
+      "label": "Veterans Day"
+     },
+     {
+      "start": "2026-11-23",
+      "end": "2026-11-27",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Break"
+     },
+     {
+      "start": "2026-12-21",
+      "end": "2027-01-01",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2027-01-04",
+      "end": "2027-01-04",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2027-01-18",
+      "end": "2027-01-18",
+      "type": "holiday",
+      "label": "Martin Luther King Jr. Day"
+     },
+     {
+      "start": "2027-02-15",
+      "end": "2027-02-15",
+      "type": "holiday",
+      "label": "Presidents' Day"
+     },
+     {
+      "start": "2027-03-19",
+      "end": "2027-03-19",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2027-03-22",
+      "end": "2027-03-26",
+      "type": "spring",
+      "label": "Spring Break"
+     },
+     {
+      "start": "2027-04-02",
+      "end": "2027-04-02",
+      "type": "other",
+      "label": "Fair Day"
+     }
+    ],
+    "source": "https://www.floridaschoolcalendar.com/clay/2026-2027/",
+    "verified": "aggregator"
+   }
+  }
+ },
+ "1200510": {
+  "name": "ESCAMBIA",
+  "state": "FL",
+  "years": {
+   "2025-26": {
+    "first": "2025-08-11",
+    "last": "2026-05-22",
+    "off": [
+     {
+      "start": "2025-09-01",
+      "end": "2025-09-01",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2025-11-11",
+      "end": "2025-11-11",
+      "type": "holiday",
+      "label": "Veterans Day"
+     },
+     {
+      "start": "2025-11-24",
+      "end": "2025-11-28",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Break"
+     },
+     {
+      "start": "2025-12-22",
+      "end": "2026-01-02",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2026-01-19",
+      "end": "2026-01-19",
+      "type": "holiday",
+      "label": "Martin Luther King Jr. Day"
+     },
+     {
+      "start": "2026-02-16",
+      "end": "2026-02-16",
+      "type": "holiday",
+      "label": "Presidents' Day"
+     },
+     {
+      "start": "2026-03-16",
+      "end": "2026-03-20",
+      "type": "spring",
+      "label": "Spring Break"
+     }
+    ],
+    "source": "https://www.floridaschoolcalendar.com/escambia/2025-2026/",
+    "verified": "aggregator"
+   },
+   "2026-27": {
+    "first": "2026-08-12",
+    "last": "2027-05-25",
+    "off": [
+     {
+      "start": "2026-09-07",
+      "end": "2026-09-07",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2026-10-12",
+      "end": "2026-10-12",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-11-11",
+      "end": "2026-11-11",
+      "type": "holiday",
+      "label": "Veterans Day"
+     },
+     {
+      "start": "2026-11-23",
+      "end": "2026-11-27",
+      "type": "thanksgiving",
+      "label": "Fall Break"
+     },
+     {
+      "start": "2026-12-21",
+      "end": "2027-01-01",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2027-01-04",
+      "end": "2027-01-04",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2027-01-18",
+      "end": "2027-01-18",
+      "type": "holiday",
+      "label": "Martin Luther King Jr. Day"
+     },
+     {
+      "start": "2027-02-15",
+      "end": "2027-02-15",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2027-03-22",
+      "end": "2027-03-26",
+      "type": "spring",
+      "label": "Spring Break"
+     },
+     {
+      "start": "2027-04-16",
+      "end": "2027-04-16",
+      "type": "holiday",
+      "label": "Student Holiday"
+     }
+    ],
+    "source": "https://www.floridaschoolcalendar.com/escambia/2026-2027/",
+    "verified": "aggregator"
+   }
+  }
+ },
+ "1201380": {
+  "name": "OKALOOSA",
+  "state": "FL",
+  "years": {
+   "2025-26": {
+    "first": "2025-08-11",
+    "last": "2026-05-28",
+    "off": [
+     {
+      "start": "2025-09-01",
+      "end": "2025-09-01",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2025-11-11",
+      "end": "2025-11-11",
+      "type": "holiday",
+      "label": "Veterans Day"
+     },
+     {
+      "start": "2025-11-24",
+      "end": "2025-11-28",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Break"
+     },
+     {
+      "start": "2025-12-22",
+      "end": "2026-01-02",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2026-01-19",
+      "end": "2026-01-19",
+      "type": "holiday",
+      "label": "Martin Luther King Jr. Day"
+     },
+     {
+      "start": "2026-02-16",
+      "end": "2026-02-16",
+      "type": "holiday",
+      "label": "Presidents' Day"
+     },
+     {
+      "start": "2026-03-13",
+      "end": "2026-03-20",
+      "type": "spring",
+      "label": "Spring Break"
+     },
+     {
+      "start": "2026-05-25",
+      "end": "2026-05-25",
+      "type": "holiday",
+      "label": "Memorial Day"
+     }
+    ],
+    "source": "https://www.floridaschoolcalendar.com/okaloosa/2025-2026/",
+    "verified": "aggregator"
+   },
+   "2026-27": {
+    "first": "2026-08-11",
+    "last": "2027-05-27",
+    "off": [
+     {
+      "start": "2026-09-07",
+      "end": "2026-09-07",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2026-10-08",
+      "end": "2026-10-09",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-10-12",
+      "end": "2026-10-12",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-10-13",
+      "end": "2026-10-14",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-11-11",
+      "end": "2026-11-11",
+      "type": "holiday",
+      "label": "Veterans Day"
+     },
+     {
+      "start": "2026-11-23",
+      "end": "2026-11-27",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Break"
+     },
+     {
+      "start": "2026-12-21",
+      "end": "2027-01-04",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2027-01-05",
+      "end": "2027-01-05",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2027-01-06",
+      "end": "2027-01-06",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2027-01-18",
+      "end": "2027-01-18",
+      "type": "holiday",
+      "label": "Martin Luther King Jr. Day"
+     },
+     {
+      "start": "2027-02-15",
+      "end": "2027-02-15",
+      "type": "holiday",
+      "label": "Presidents' Day"
+     },
+     {
+      "start": "2027-03-15",
+      "end": "2027-03-19",
+      "type": "spring",
+      "label": "Spring Break"
+     },
+     {
+      "start": "2027-03-22",
+      "end": "2027-03-22",
+      "type": "holiday",
+      "label": "Student Holiday"
+     }
+    ],
+    "source": "https://www.floridaschoolcalendar.com/okaloosa/2026-2027/",
+    "verified": "aggregator"
+   }
+  }
+ },
+ "1201110": {
+  "name": "LEON",
+  "state": "FL",
+  "years": {
+   "2025-26": {
+    "first": "2025-08-11",
+    "last": "2026-05-22",
+    "off": [
+     {
+      "start": "2025-09-01",
+      "end": "2025-09-01",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2025-10-02",
+      "end": "2025-10-02",
+      "type": "holiday",
+      "label": "Fall Holiday"
+     },
+     {
+      "start": "2025-10-13",
+      "end": "2025-10-13",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2025-11-11",
+      "end": "2025-11-11",
+      "type": "holiday",
+      "label": "Veterans Day"
+     },
+     {
+      "start": "2025-11-24",
+      "end": "2025-11-28",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Break"
+     },
+     {
+      "start": "2025-12-22",
+      "end": "2026-01-02",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2026-01-05",
+      "end": "2026-01-05",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-01-06",
+      "end": "2026-01-06",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-01-19",
+      "end": "2026-01-19",
+      "type": "holiday",
+      "label": "Martin Luther King Jr. Day"
+     },
+     {
+      "start": "2026-02-16",
+      "end": "2026-02-16",
+      "type": "holiday",
+      "label": "Presidents' Day"
+     },
+     {
+      "start": "2026-03-16",
+      "end": "2026-03-20",
+      "type": "spring",
+      "label": "Spring Break"
+     },
+     {
+      "start": "2026-03-23",
+      "end": "2026-03-23",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-04-03",
+      "end": "2026-04-03",
+      "type": "spring",
+      "label": "Spring Holiday"
+     }
+    ],
+    "source": "https://www.floridaschoolcalendar.com/leon/2025-2026/",
+    "verified": "aggregator"
+   },
+   "2026-27": {
+    "first": "2026-08-12",
+    "last": "2027-05-27",
+    "off": [
+     {
+      "start": "2026-09-07",
+      "end": "2026-09-07",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2026-09-21",
+      "end": "2026-09-21",
+      "type": "holiday",
+      "label": "Fall Holiday"
+     },
+     {
+      "start": "2026-10-12",
+      "end": "2026-10-12",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-11-11",
+      "end": "2026-11-11",
+      "type": "holiday",
+      "label": "Veterans Day"
+     },
+     {
+      "start": "2026-11-23",
+      "end": "2026-11-27",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Break"
+     },
+     {
+      "start": "2026-12-21",
+      "end": "2027-01-04",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2027-01-18",
+      "end": "2027-01-18",
+      "type": "holiday",
+      "label": "Martin Luther King Jr. Day"
+     },
+     {
+      "start": "2027-02-15",
+      "end": "2027-02-15",
+      "type": "holiday",
+      "label": "Presidents' Day"
+     },
+     {
+      "start": "2027-03-15",
+      "end": "2027-03-22",
+      "type": "spring",
+      "label": "Spring Break"
+     },
+     {
+      "start": "2027-03-26",
+      "end": "2027-03-26",
+      "type": "holiday",
+      "label": "Good Friday"
+     }
+    ],
+    "source": "https://www.floridaschoolcalendar.com/leon/2026-2027/",
+    "verified": "aggregator"
+   }
+  }
+ },
+ "1201650": {
+  "name": "SANTA ROSA",
+  "state": "FL",
+  "years": {
+   "2025-26": {
+    "first": "2025-08-11",
+    "last": "2026-05-28",
+    "off": [
+     {
+      "start": "2025-09-01",
+      "end": "2025-09-01",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2025-11-11",
+      "end": "2025-11-11",
+      "type": "holiday",
+      "label": "Veterans Day"
+     },
+     {
+      "start": "2025-11-24",
+      "end": "2025-11-28",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Break"
+     },
+     {
+      "start": "2025-12-22",
+      "end": "2026-01-02",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2026-01-19",
+      "end": "2026-01-19",
+      "type": "holiday",
+      "label": "Martin Luther King Jr. Day"
+     },
+     {
+      "start": "2026-02-16",
+      "end": "2026-02-16",
+      "type": "holiday",
+      "label": "Presidents' Day"
+     },
+     {
+      "start": "2026-03-16",
+      "end": "2026-03-20",
+      "type": "spring",
+      "label": "Spring Break"
+     },
+     {
+      "start": "2026-04-03",
+      "end": "2026-04-03",
+      "type": "holiday",
+      "label": "Good Friday"
+     },
+     {
+      "start": "2026-05-25",
+      "end": "2026-05-25",
+      "type": "holiday",
+      "label": "Memorial Day"
+     }
+    ],
+    "source": "https://www.floridaschoolcalendar.com/santa-rosa/2025-2026/",
+    "verified": "aggregator"
+   },
+   "2026-27": {
+    "first": "2026-08-10",
+    "last": "2027-05-26",
+    "off": [
+     {
+      "start": "2026-09-07",
+      "end": "2026-09-07",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2026-10-08",
+      "end": "2026-10-16",
+      "type": "other",
+      "label": "Storm Closure"
+     },
+     {
+      "start": "2026-11-11",
+      "end": "2026-11-11",
+      "type": "holiday",
+      "label": "Veterans Day"
+     },
+     {
+      "start": "2026-11-23",
+      "end": "2026-11-27",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Break"
+     },
+     {
+      "start": "2026-12-21",
+      "end": "2027-01-01",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2027-01-18",
+      "end": "2027-01-18",
+      "type": "holiday",
+      "label": "Martin Luther King Jr. Day"
+     },
+     {
+      "start": "2027-02-15",
+      "end": "2027-02-15",
+      "type": "holiday",
+      "label": "Presidents' Day"
+     },
+     {
+      "start": "2027-03-22",
+      "end": "2027-03-26",
+      "type": "spring",
+      "label": "Spring Break"
+     }
+    ],
+    "source": "https://www.floridaschoolcalendar.com/santa-rosa/2026-2027/",
+    "verified": "aggregator"
+   }
+  }
+ },
+ "1200030": {
+  "name": "ALACHUA",
+  "state": "FL",
+  "years": {
+   "2025-26": {
+    "first": "2025-08-11",
+    "last": "2026-06-02",
+    "off": [
+     {
+      "start": "2025-09-01",
+      "end": "2025-09-01",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2025-11-11",
+      "end": "2025-11-11",
+      "type": "holiday",
+      "label": "Veterans Day"
+     },
+     {
+      "start": "2025-11-24",
+      "end": "2025-11-28",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Break"
+     },
+     {
+      "start": "2025-12-22",
+      "end": "2026-01-02",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2026-01-19",
+      "end": "2026-01-19",
+      "type": "holiday",
+      "label": "Martin Luther King Jr. Day"
+     },
+     {
+      "start": "2026-02-16",
+      "end": "2026-02-16",
+      "type": "holiday",
+      "label": "Presidents' Day"
+     },
+     {
+      "start": "2026-03-16",
+      "end": "2026-03-20",
+      "type": "spring",
+      "label": "Spring Break"
+     },
+     {
+      "start": "2026-05-25",
+      "end": "2026-05-25",
+      "type": "holiday",
+      "label": "Memorial Day"
+     }
+    ],
+    "source": "https://www.floridaschoolcalendar.com/alachua/2025-2026/",
+    "verified": "aggregator"
+   },
+   "2026-27": {
+    "first": "2026-08-10",
+    "last": "2027-05-28",
+    "off": [
+     {
+      "start": "2026-09-07",
+      "end": "2026-09-07",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2026-10-09",
+      "end": "2026-10-09",
+      "type": "holiday",
+      "label": "UF Homecoming Holiday (Tentative)"
+     },
+     {
+      "start": "2026-10-16",
+      "end": "2026-10-16",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-11-11",
+      "end": "2026-11-11",
+      "type": "holiday",
+      "label": "Veterans Day"
+     },
+     {
+      "start": "2026-11-23",
+      "end": "2026-11-27",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Break"
+     },
+     {
+      "start": "2026-12-21",
+      "end": "2027-01-01",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2027-01-15",
+      "end": "2027-01-15",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2027-01-18",
+      "end": "2027-01-18",
+      "type": "holiday",
+      "label": "Martin Luther King Jr. Day"
+     },
+     {
+      "start": "2027-02-15",
+      "end": "2027-02-15",
+      "type": "holiday",
+      "label": "Presidents' Day"
+     },
+     {
+      "start": "2027-03-15",
+      "end": "2027-03-19",
+      "type": "spring",
+      "label": "Spring Break"
+     },
+     {
+      "start": "2027-03-29",
+      "end": "2027-03-29",
+      "type": "holiday",
+      "label": "Student Holiday"
+     }
+    ],
+    "source": "https://www.floridaschoolcalendar.com/alachua/2026-2027/",
+    "verified": "aggregator"
+   }
+  }
+ },
+ "1200090": {
+  "name": "BAY",
+  "state": "FL",
+  "years": {
+   "2025-26": {
+    "first": "2025-08-11",
+    "last": "2026-05-28",
+    "off": [
+     {
+      "start": "2025-09-01",
+      "end": "2025-09-01",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2025-11-11",
+      "end": "2025-11-11",
+      "type": "holiday",
+      "label": "Veterans Day"
+     },
+     {
+      "start": "2025-11-24",
+      "end": "2025-11-28",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Break"
+     },
+     {
+      "start": "2025-12-18",
+      "end": "2026-01-04",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2026-01-19",
+      "end": "2026-01-19",
+      "type": "holiday",
+      "label": "Martin Luther King Jr. Day"
+     },
+     {
+      "start": "2026-02-16",
+      "end": "2026-02-16",
+      "type": "holiday",
+      "label": "Presidents' Day"
+     },
+     {
+      "start": "2026-03-16",
+      "end": "2026-03-20",
+      "type": "spring",
+      "label": "Spring Break"
+     },
+     {
+      "start": "2026-04-03",
+      "end": "2026-04-03",
+      "type": "holiday",
+      "label": "Good Friday"
+     },
+     {
+      "start": "2026-05-25",
+      "end": "2026-05-25",
+      "type": "holiday",
+      "label": "Memorial Day"
+     }
+    ],
+    "source": "https://www.floridaschoolcalendar.com/bay/2025-2026/",
+    "verified": "aggregator"
+   },
+   "2026-27": {
+    "first": "2026-08-10",
+    "last": "2027-05-26",
+    "off": [
+     {
+      "start": "2026-09-07",
+      "end": "2026-09-07",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2026-09-30",
+      "end": "2026-09-30",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-10-09",
+      "end": "2026-10-12",
+      "type": "thanksgiving",
+      "label": "Fall Break"
+     },
+     {
+      "start": "2026-10-28",
+      "end": "2026-10-28",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-11-11",
+      "end": "2026-11-11",
+      "type": "holiday",
+      "label": "Veterans Day"
+     },
+     {
+      "start": "2026-11-23",
+      "end": "2026-11-27",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Break"
+     },
+     {
+      "start": "2026-12-21",
+      "end": "2027-01-04",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2027-01-18",
+      "end": "2027-01-18",
+      "type": "holiday",
+      "label": "Martin Luther King Jr. Day"
+     },
+     {
+      "start": "2027-02-03",
+      "end": "2027-02-03",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2027-02-15",
+      "end": "2027-02-15",
+      "type": "holiday",
+      "label": "Presidents' Day"
+     },
+     {
+      "start": "2027-03-15",
+      "end": "2027-03-19",
+      "type": "spring",
+      "label": "Spring Break"
+     },
+     {
+      "start": "2027-03-26",
+      "end": "2027-03-26",
+      "type": "holiday",
+      "label": "Good Friday"
+     },
+     {
+      "start": "2027-04-14",
+      "end": "2027-04-14",
+      "type": "holiday",
+      "label": "Student Holiday"
+     }
+    ],
+    "source": "https://www.floridaschoolcalendar.com/bay/2026-2027/",
+    "verified": "aggregator"
+   }
+  }
+ },
+ "1200810": {
+  "name": "HERNANDO",
+  "state": "FL",
+  "years": {
+   "2025-26": {
+    "first": "2025-08-11",
+    "last": "2026-05-29",
+    "off": [
+     {
+      "start": "2025-09-01",
+      "end": "2025-09-01",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2025-10-13",
+      "end": "2025-10-13",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2025-10-31",
+      "end": "2025-10-31",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2025-11-11",
+      "end": "2025-11-11",
+      "type": "holiday",
+      "label": "Veterans Day"
+     },
+     {
+      "start": "2025-11-24",
+      "end": "2025-11-28",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Break"
+     },
+     {
+      "start": "2025-12-22",
+      "end": "2026-01-02",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2026-01-05",
+      "end": "2026-01-05",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-01-19",
+      "end": "2026-01-19",
+      "type": "holiday",
+      "label": "Martin Luther King Jr. Day"
+     },
+     {
+      "start": "2026-02-16",
+      "end": "2026-02-16",
+      "type": "holiday",
+      "label": "Presidents' Day"
+     },
+     {
+      "start": "2026-03-16",
+      "end": "2026-03-20",
+      "type": "spring",
+      "label": "Spring Break"
+     },
+     {
+      "start": "2026-04-03",
+      "end": "2026-04-03",
+      "type": "holiday",
+      "label": "Good Friday"
+     },
+     {
+      "start": "2026-05-25",
+      "end": "2026-05-25",
+      "type": "holiday",
+      "label": "Memorial Day"
+     }
+    ],
+    "source": "https://www.floridaschoolcalendar.com/hernando/2025-2026/",
+    "verified": "aggregator"
+   },
+   "2026-27": {
+    "first": "2026-08-11",
+    "last": "2027-05-28",
+    "off": [
+     {
+      "start": "2026-09-07",
+      "end": "2026-09-07",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2026-10-12",
+      "end": "2026-10-12",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-10-30",
+      "end": "2026-10-30",
+      "type": "other",
+      "label": "District In-Service - no school"
+     },
+     {
+      "start": "2026-11-11",
+      "end": "2026-11-11",
+      "type": "holiday",
+      "label": "Veterans Day"
+     },
+     {
+      "start": "2026-11-23",
+      "end": "2026-11-27",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Break"
+     },
+     {
+      "start": "2026-12-21",
+      "end": "2027-01-01",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2027-01-04",
+      "end": "2027-01-04",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2027-01-18",
+      "end": "2027-01-18",
+      "type": "holiday",
+      "label": "Martin Luther King Jr. Day"
+     },
+     {
+      "start": "2027-02-15",
+      "end": "2027-02-15",
+      "type": "holiday",
+      "label": "Presidents' Day"
+     },
+     {
+      "start": "2027-03-15",
+      "end": "2027-03-19",
+      "type": "spring",
+      "label": "Spring Break"
+     },
+     {
+      "start": "2027-03-22",
+      "end": "2027-03-22",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2027-03-26",
+      "end": "2027-03-26",
+      "type": "other",
+      "label": "Long Weekend"
+     }
+    ],
+    "source": "https://www.floridaschoolcalendar.com/hernando/2026-2027/",
+    "verified": "aggregator"
+   }
+  }
+ },
+ "1201290": {
+  "name": "MARTIN",
+  "state": "FL",
+  "years": {
+   "2025-26": {
+    "first": "2025-08-11",
+    "last": "2026-05-28",
+    "off": [
+     {
+      "start": "2025-09-01",
+      "end": "2025-09-01",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2025-11-11",
+      "end": "2025-11-11",
+      "type": "holiday",
+      "label": "Veterans Day"
+     },
+     {
+      "start": "2025-11-24",
+      "end": "2025-11-28",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Break"
+     },
+     {
+      "start": "2025-12-22",
+      "end": "2026-01-04",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2026-01-19",
+      "end": "2026-01-19",
+      "type": "holiday",
+      "label": "Martin Luther King Jr. Day"
+     },
+     {
+      "start": "2026-02-16",
+      "end": "2026-02-16",
+      "type": "holiday",
+      "label": "Presidents' Day"
+     },
+     {
+      "start": "2026-03-16",
+      "end": "2026-03-20",
+      "type": "spring",
+      "label": "Spring Break"
+     },
+     {
+      "start": "2026-05-25",
+      "end": "2026-05-25",
+      "type": "holiday",
+      "label": "Memorial Day"
+     }
+    ],
+    "source": "https://www.floridaschoolcalendar.com/martin/2025-2026/",
+    "verified": "aggregator"
+   },
+   "2026-27": {
+    "first": "2026-08-10",
+    "last": "2027-05-26",
+    "off": [
+     {
+      "start": "2026-09-07",
+      "end": "2026-09-07",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2026-11-21",
+      "end": "2026-11-29",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Break"
+     },
+     {
+      "start": "2026-12-19",
+      "end": "2027-01-04",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2027-01-18",
+      "end": "2027-01-18",
+      "type": "holiday",
+      "label": "Martin Luther King Jr. Day"
+     },
+     {
+      "start": "2027-02-15",
+      "end": "2027-02-15",
+      "type": "holiday",
+      "label": "Presidents' Day"
+     },
+     {
+      "start": "2027-03-20",
+      "end": "2027-03-28",
+      "type": "spring",
+      "label": "Spring Break"
+     },
+     {
+      "start": "2027-05-31",
+      "end": "2027-05-31",
+      "type": "holiday",
+      "label": "Memorial Day"
+     }
+    ],
+    "source": "https://www.floridaschoolcalendar.com/martin/2026-2027/",
+    "verified": "aggregator"
+   }
+  }
+ },
+ "1200240": {
+  "name": "CHARLOTTE",
+  "state": "FL",
+  "years": {
+   "2025-26": {
+    "first": "2025-08-11",
+    "last": "2026-05-29",
+    "off": [
+     {
+      "start": "2025-09-01",
+      "end": "2025-09-01",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2025-11-11",
+      "end": "2025-11-11",
+      "type": "holiday",
+      "label": "Veterans Day"
+     },
+     {
+      "start": "2025-11-12",
+      "end": "2025-11-12",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2025-11-24",
+      "end": "2025-11-28",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Break"
+     },
+     {
+      "start": "2025-12-22",
+      "end": "2026-01-02",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2026-01-19",
+      "end": "2026-01-19",
+      "type": "holiday",
+      "label": "Martin Luther King Jr. Day"
+     },
+     {
+      "start": "2026-02-16",
+      "end": "2026-02-16",
+      "type": "holiday",
+      "label": "Presidents' Day"
+     },
+     {
+      "start": "2026-03-16",
+      "end": "2026-03-20",
+      "type": "spring",
+      "label": "Spring Break"
+     },
+     {
+      "start": "2026-05-25",
+      "end": "2026-05-25",
+      "type": "holiday",
+      "label": "Memorial Day"
+     }
+    ],
+    "source": "https://www.floridaschoolcalendar.com/charlotte/2025-2026/",
+    "verified": "aggregator"
+   },
+   "2026-27": {
+    "first": "2026-08-10",
+    "last": "2027-05-28",
+    "off": [
+     {
+      "start": "2026-08-18",
+      "end": "2026-08-18",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-09-07",
+      "end": "2026-09-07",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2026-10-12",
+      "end": "2026-10-12",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-11-03",
+      "end": "2026-11-03",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-11-23",
+      "end": "2026-11-27",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Break"
+     },
+     {
+      "start": "2026-12-21",
+      "end": "2027-01-01",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2027-01-04",
+      "end": "2027-01-04",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2027-01-05",
+      "end": "2027-01-05",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2027-01-18",
+      "end": "2027-01-18",
+      "type": "holiday",
+      "label": "Martin Luther King Jr. Day"
+     },
+     {
+      "start": "2027-02-15",
+      "end": "2027-02-15",
+      "type": "holiday",
+      "label": "Presidents' Day"
+     },
+     {
+      "start": "2027-03-12",
+      "end": "2027-03-12",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2027-03-15",
+      "end": "2027-03-19",
+      "type": "spring",
+      "label": "Spring Break"
+     },
+     {
+      "start": "2027-03-26",
+      "end": "2027-03-26",
+      "type": "holiday",
+      "label": "Good Friday"
+     }
+    ],
+    "source": "https://www.floridaschoolcalendar.com/charlotte/2026-2027/",
+    "verified": "aggregator"
+   }
+  }
+ },
+ "1200930": {
+  "name": "INDIAN RIVER",
+  "state": "FL",
+  "years": {
+   "2025-26": {
+    "first": "2025-08-11",
+    "last": "2026-05-29",
+    "off": [
+     {
+      "start": "2025-09-01",
+      "end": "2025-09-01",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2025-09-22",
+      "end": "2025-09-22",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2025-10-24",
+      "end": "2025-10-24",
+      "type": "other",
+      "label": "No School / Conferences"
+     },
+     {
+      "start": "2025-10-31",
+      "end": "2025-10-31",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2025-11-10",
+      "end": "2025-11-10",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2025-11-24",
+      "end": "2025-11-28",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Break"
+     },
+     {
+      "start": "2025-12-22",
+      "end": "2026-01-04",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2026-01-05",
+      "end": "2026-01-05",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-01-06",
+      "end": "2026-01-06",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-01-19",
+      "end": "2026-01-19",
+      "type": "holiday",
+      "label": "Martin Luther King Jr. Day"
+     },
+     {
+      "start": "2026-01-30",
+      "end": "2026-01-30",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-02-13",
+      "end": "2026-02-13",
+      "type": "other",
+      "label": "No School / Conferences"
+     },
+     {
+      "start": "2026-02-16",
+      "end": "2026-02-16",
+      "type": "holiday",
+      "label": "Presidents' Day"
+     },
+     {
+      "start": "2026-03-30",
+      "end": "2026-04-03",
+      "type": "spring",
+      "label": "Spring Break"
+     },
+     {
+      "start": "2026-05-25",
+      "end": "2026-05-25",
+      "type": "holiday",
+      "label": "Memorial Day"
+     }
+    ],
+    "source": "https://www.floridaschoolcalendar.com/indian-river/2025-2026/",
+    "verified": "aggregator"
+   },
+   "2026-27": {
+    "first": "2026-08-10",
+    "last": "2027-05-28",
+    "off": [
+     {
+      "start": "2026-09-07",
+      "end": "2026-09-07",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2026-09-21",
+      "end": "2026-09-21",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-10-23",
+      "end": "2026-10-23",
+      "type": "other",
+      "label": "No School - Conferences"
+     },
+     {
+      "start": "2026-10-30",
+      "end": "2026-10-30",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-11-06",
+      "end": "2026-11-06",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-11-11",
+      "end": "2026-11-11",
+      "type": "holiday",
+      "label": "Veterans Day"
+     },
+     {
+      "start": "2026-11-19",
+      "end": "2026-11-19",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-11-20",
+      "end": "2026-11-20",
+      "type": "other",
+      "label": "Weather Closure"
+     },
+     {
+      "start": "2026-11-23",
+      "end": "2026-11-27",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Break"
+     },
+     {
+      "start": "2026-12-21",
+      "end": "2027-01-01",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2027-01-04",
+      "end": "2027-01-04",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2027-01-05",
+      "end": "2027-01-05",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2027-01-18",
+      "end": "2027-01-18",
+      "type": "holiday",
+      "label": "Martin Luther King Jr. Day"
+     },
+     {
+      "start": "2027-01-29",
+      "end": "2027-01-29",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2027-02-12",
+      "end": "2027-02-12",
+      "type": "other",
+      "label": "No School - Conferences"
+     },
+     {
+      "start": "2027-02-15",
+      "end": "2027-02-15",
+      "type": "holiday",
+      "label": "Presidents' Day"
+     },
+     {
+      "start": "2027-03-22",
+      "end": "2027-03-26",
+      "type": "spring",
+      "label": "Spring Break"
+     },
+     {
+      "start": "2027-04-23",
+      "end": "2027-04-23",
+      "type": "holiday",
+      "label": "Student Holiday"
+     }
+    ],
+    "source": "https://www.floridaschoolcalendar.com/indian-river/2026-2027/",
+    "verified": "aggregator"
+   }
+  }
+ },
+ "1200270": {
+  "name": "CITRUS",
+  "state": "FL",
+  "years": {
+   "2025-26": {
+    "first": "2025-08-11",
+    "last": "2026-05-29",
+    "off": [
+     {
+      "start": "2025-09-01",
+      "end": "2025-09-01",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2025-11-11",
+      "end": "2025-11-11",
+      "type": "holiday",
+      "label": "Veterans Day"
+     },
+     {
+      "start": "2025-11-24",
+      "end": "2025-11-28",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Break"
+     },
+     {
+      "start": "2025-12-22",
+      "end": "2026-01-02",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2026-01-19",
+      "end": "2026-01-19",
+      "type": "holiday",
+      "label": "Martin Luther King Jr. Day"
+     },
+     {
+      "start": "2026-02-16",
+      "end": "2026-02-16",
+      "type": "holiday",
+      "label": "Presidents' Day"
+     },
+     {
+      "start": "2026-03-16",
+      "end": "2026-03-20",
+      "type": "spring",
+      "label": "Spring Break"
+     },
+     {
+      "start": "2026-05-25",
+      "end": "2026-05-25",
+      "type": "holiday",
+      "label": "Memorial Day"
+     }
+    ],
+    "source": "https://www.floridaschoolcalendar.com/citrus/2025-2026/",
+    "verified": "aggregator"
+   },
+   "2026-27": {
+    "first": "2026-08-10",
+    "last": "2027-05-27",
+    "off": [
+     {
+      "start": "2026-09-07",
+      "end": "2026-09-07",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2026-11-11",
+      "end": "2026-11-11",
+      "type": "holiday",
+      "label": "Veterans Day"
+     },
+     {
+      "start": "2026-11-21",
+      "end": "2026-11-29",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Break"
+     },
+     {
+      "start": "2026-12-19",
+      "end": "2027-01-03",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2027-01-04",
+      "end": "2027-01-04",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2027-01-05",
+      "end": "2027-01-05",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2027-01-06",
+      "end": "2027-01-06",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2027-01-18",
+      "end": "2027-01-18",
+      "type": "holiday",
+      "label": "Martin Luther King Jr. Day"
+     },
+     {
+      "start": "2027-02-15",
+      "end": "2027-02-15",
+      "type": "holiday",
+      "label": "Presidents' Day"
+     },
+     {
+      "start": "2027-03-20",
+      "end": "2027-03-28",
+      "type": "spring",
+      "label": "Spring Break"
+     },
+     {
+      "start": "2027-03-29",
+      "end": "2027-03-29",
+      "type": "other",
+      "label": "Easter Monday"
+     },
+     {
+      "start": "2027-04-16",
+      "end": "2027-04-16",
+      "type": "holiday",
+      "label": "Student Holiday"
+     }
+    ],
+    "source": "https://www.floridaschoolcalendar.com/citrus/2026-2027/",
+    "verified": "aggregator"
+   }
+  }
+ },
+ "1200780": {
+  "name": "HENDRY",
+  "state": "FL",
+  "years": {
+   "2025-26": {
+    "first": "2025-08-11",
+    "last": "2026-05-29",
+    "off": [
+     {
+      "start": "2025-09-01",
+      "end": "2025-09-01",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2025-10-10",
+      "end": "2025-10-10",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2025-10-13",
+      "end": "2025-10-17",
+      "type": "thanksgiving",
+      "label": "Fall Break"
+     },
+     {
+      "start": "2025-11-24",
+      "end": "2025-11-28",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Break"
+     },
+     {
+      "start": "2025-12-19",
+      "end": "2025-12-19",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2025-12-22",
+      "end": "2026-01-02",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2026-01-19",
+      "end": "2026-01-19",
+      "type": "holiday",
+      "label": "Martin Luther King Jr. Day"
+     },
+     {
+      "start": "2026-02-16",
+      "end": "2026-02-16",
+      "type": "holiday",
+      "label": "Presidents' Day"
+     },
+     {
+      "start": "2026-03-13",
+      "end": "2026-03-13",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-03-16",
+      "end": "2026-03-20",
+      "type": "spring",
+      "label": "Spring Break"
+     },
+     {
+      "start": "2026-04-03",
+      "end": "2026-04-03",
+      "type": "holiday",
+      "label": "Good Friday"
+     },
+     {
+      "start": "2026-05-25",
+      "end": "2026-05-25",
+      "type": "holiday",
+      "label": "Memorial Day"
+     }
+    ],
+    "source": "https://www.floridaschoolcalendar.com/hendry/2025-2026/",
+    "verified": "aggregator"
+   },
+   "2026-27": {
+    "first": "2026-08-10",
+    "last": "2027-05-28",
+    "off": [
+     {
+      "start": "2026-09-07",
+      "end": "2026-09-07",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2026-10-12",
+      "end": "2026-10-16",
+      "type": "other",
+      "label": "Fall Week Break"
+     },
+     {
+      "start": "2026-11-23",
+      "end": "2026-11-27",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Break"
+     },
+     {
+      "start": "2026-12-21",
+      "end": "2027-01-01",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2027-01-04",
+      "end": "2027-01-04",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2027-01-05",
+      "end": "2027-01-05",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2027-01-18",
+      "end": "2027-01-18",
+      "type": "holiday",
+      "label": "Martin Luther King Jr. Day"
+     },
+     {
+      "start": "2027-02-15",
+      "end": "2027-02-15",
+      "type": "holiday",
+      "label": "Presidents' Day"
+     },
+     {
+      "start": "2027-03-15",
+      "end": "2027-03-19",
+      "type": "spring",
+      "label": "Spring Break"
+     },
+     {
+      "start": "2027-03-26",
+      "end": "2027-03-29",
+      "type": "holiday",
+      "label": "Good Friday / Easter Holiday"
+     }
+    ],
+    "source": "https://www.floridaschoolcalendar.com/hendry/2026-2027/",
+    "verified": "aggregator"
+   }
+  }
+ },
+ "1200540": {
+  "name": "FLAGLER",
+  "state": "FL",
+  "years": {
+   "2025-26": {
+    "first": "2025-08-11",
+    "last": "2026-05-28",
+    "off": [
+     {
+      "start": "2025-09-01",
+      "end": "2025-09-01",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2025-11-11",
+      "end": "2025-11-11",
+      "type": "holiday",
+      "label": "Veterans Day"
+     },
+     {
+      "start": "2025-11-24",
+      "end": "2025-11-28",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Break"
+     },
+     {
+      "start": "2025-12-22",
+      "end": "2026-01-02",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2026-01-19",
+      "end": "2026-01-19",
+      "type": "holiday",
+      "label": "Martin Luther King Jr. Day"
+     },
+     {
+      "start": "2026-02-16",
+      "end": "2026-02-16",
+      "type": "holiday",
+      "label": "Presidents' Day"
+     },
+     {
+      "start": "2026-03-16",
+      "end": "2026-03-20",
+      "type": "spring",
+      "label": "Spring Break"
+     },
+     {
+      "start": "2026-05-25",
+      "end": "2026-05-25",
+      "type": "holiday",
+      "label": "Memorial Day"
+     }
+    ],
+    "source": "https://www.floridaschoolcalendar.com/flagler/2025-2026/",
+    "verified": "aggregator"
+   },
+   "2026-27": {
+    "first": "2026-08-10",
+    "last": "2027-05-27",
+    "off": [
+     {
+      "start": "2026-08-18",
+      "end": "2026-08-18",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-09-07",
+      "end": "2026-09-07",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2026-10-12",
+      "end": "2026-10-12",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-11-03",
+      "end": "2026-11-03",
+      "type": "other",
+      "label": "Election Day"
+     },
+     {
+      "start": "2026-11-11",
+      "end": "2026-11-11",
+      "type": "holiday",
+      "label": "Veterans Day"
+     },
+     {
+      "start": "2026-11-20",
+      "end": "2026-11-20",
+      "type": "other",
+      "label": "District Closure"
+     },
+     {
+      "start": "2026-11-23",
+      "end": "2026-11-27",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Break"
+     },
+     {
+      "start": "2026-12-21",
+      "end": "2027-01-01",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2027-01-04",
+      "end": "2027-01-04",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2027-01-05",
+      "end": "2027-01-05",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2027-01-18",
+      "end": "2027-01-18",
+      "type": "holiday",
+      "label": "Martin Luther King Jr. Day"
+     },
+     {
+      "start": "2027-02-15",
+      "end": "2027-02-15",
+      "type": "holiday",
+      "label": "Presidents' Day"
+     },
+     {
+      "start": "2027-03-12",
+      "end": "2027-03-12",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2027-03-15",
+      "end": "2027-03-19",
+      "type": "spring",
+      "label": "Spring Break"
+     }
+    ],
+    "source": "https://www.floridaschoolcalendar.com/flagler/2026-2027/",
+    "verified": "aggregator"
+   }
+  }
+ },
+ "1201350": {
+  "name": "NASSAU",
+  "state": "FL",
+  "years": {
+   "2025-26": {
+    "first": "2025-08-11",
+    "last": "2026-05-27",
+    "off": [
+     {
+      "start": "2025-09-01",
+      "end": "2025-09-01",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2025-10-13",
+      "end": "2025-10-13",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2025-11-11",
+      "end": "2025-11-11",
+      "type": "holiday",
+      "label": "Veterans Day"
+     },
+     {
+      "start": "2025-11-24",
+      "end": "2025-11-28",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Break"
+     },
+     {
+      "start": "2025-12-22",
+      "end": "2026-01-02",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2026-01-05",
+      "end": "2026-01-05",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-01-19",
+      "end": "2026-01-19",
+      "type": "holiday",
+      "label": "Martin Luther King Jr. Day"
+     },
+     {
+      "start": "2026-02-16",
+      "end": "2026-02-16",
+      "type": "holiday",
+      "label": "Presidents' Day"
+     },
+     {
+      "start": "2026-03-13",
+      "end": "2026-03-13",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-03-16",
+      "end": "2026-03-20",
+      "type": "spring",
+      "label": "Spring Break"
+     },
+     {
+      "start": "2026-05-25",
+      "end": "2026-05-25",
+      "type": "holiday",
+      "label": "Memorial Day"
+     }
+    ],
+    "source": "https://www.floridaschoolcalendar.com/nassau/2025-2026/",
+    "verified": "aggregator"
+   },
+   "2026-27": {
+    "first": "2026-08-10",
+    "last": "2027-05-26",
+    "off": [
+     {
+      "start": "2026-09-07",
+      "end": "2026-09-07",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2026-10-12",
+      "end": "2026-10-12",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-11-11",
+      "end": "2026-11-11",
+      "type": "holiday",
+      "label": "Veterans Day"
+     },
+     {
+      "start": "2026-11-23",
+      "end": "2026-11-27",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Break"
+     },
+     {
+      "start": "2026-12-21",
+      "end": "2027-01-01",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2027-01-04",
+      "end": "2027-01-04",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2027-01-18",
+      "end": "2027-01-18",
+      "type": "holiday",
+      "label": "Martin Luther King Jr. Day"
+     },
+     {
+      "start": "2027-02-15",
+      "end": "2027-02-15",
+      "type": "holiday",
+      "label": "Presidents' Day"
+     },
+     {
+      "start": "2027-03-15",
+      "end": "2027-03-19",
+      "type": "spring",
+      "label": "Spring Break"
+     },
+     {
+      "start": "2027-03-22",
+      "end": "2027-03-22",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2027-04-30",
+      "end": "2027-04-30",
+      "type": "holiday",
+      "label": "School Holiday"
+     }
+    ],
+    "source": "https://www.floridaschoolcalendar.com/nassau/2026-2027/",
+    "verified": "aggregator"
+   }
+  }
+ },
+ "1200840": {
+  "name": "HIGHLANDS",
+  "state": "FL",
+  "years": {
+   "2025-26": {
+    "first": "2025-08-11",
+    "last": "2026-05-22",
+    "off": [
+     {
+      "start": "2025-09-01",
+      "end": "2025-09-01",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2025-11-11",
+      "end": "2025-11-11",
+      "type": "holiday",
+      "label": "Veterans Day"
+     },
+     {
+      "start": "2025-11-24",
+      "end": "2025-11-28",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Break"
+     },
+     {
+      "start": "2025-12-22",
+      "end": "2026-01-02",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2026-01-19",
+      "end": "2026-01-19",
+      "type": "holiday",
+      "label": "Martin Luther King Jr. Day"
+     },
+     {
+      "start": "2026-02-16",
+      "end": "2026-02-16",
+      "type": "holiday",
+      "label": "Presidents' Day"
+     },
+     {
+      "start": "2026-03-15",
+      "end": "2026-03-20",
+      "type": "spring",
+      "label": "Spring Break"
+     }
+    ],
+    "source": "https://www.floridaschoolcalendar.com/highlands/2025-2026/",
+    "verified": "aggregator"
+   },
+   "2026-27": {
+    "first": "2026-08-11",
+    "last": "2027-05-27",
+    "off": [
+     {
+      "start": "2026-09-07",
+      "end": "2026-09-07",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2026-10-16",
+      "end": "2026-10-16",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-11-03",
+      "end": "2026-11-03",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-11-21",
+      "end": "2026-11-29",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Break"
+     },
+     {
+      "start": "2026-12-23",
+      "end": "2027-01-06",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2027-01-07",
+      "end": "2027-01-07",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2027-01-08",
+      "end": "2027-01-08",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2027-01-18",
+      "end": "2027-01-18",
+      "type": "holiday",
+      "label": "Martin Luther King Jr. Day"
+     },
+     {
+      "start": "2027-02-12",
+      "end": "2027-02-12",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2027-03-13",
+      "end": "2027-03-21",
+      "type": "spring",
+      "label": "Spring Break"
+     },
+     {
+      "start": "2027-03-26",
+      "end": "2027-03-26",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2027-04-23",
+      "end": "2027-04-23",
+      "type": "holiday",
+      "label": "Student Holiday"
+     }
+    ],
+    "source": "https://www.floridaschoolcalendar.com/highlands/2026-2027/",
+    "verified": "aggregator"
+   }
+  }
+ },
+ "1201980": {
+  "name": "WALTON",
+  "state": "FL",
+  "years": {
+   "2025-26": {
+    "first": "2025-08-11",
+    "last": "2026-05-29",
+    "off": [
+     {
+      "start": "2025-09-01",
+      "end": "2025-09-01",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2025-11-11",
+      "end": "2025-11-11",
+      "type": "holiday",
+      "label": "Veterans Day"
+     },
+     {
+      "start": "2025-11-24",
+      "end": "2025-11-28",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Break"
+     },
+     {
+      "start": "2025-12-22",
+      "end": "2026-01-02",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2026-01-19",
+      "end": "2026-01-19",
+      "type": "holiday",
+      "label": "Martin Luther King Jr. Day"
+     },
+     {
+      "start": "2026-02-16",
+      "end": "2026-02-16",
+      "type": "holiday",
+      "label": "Presidents' Day"
+     },
+     {
+      "start": "2026-03-16",
+      "end": "2026-03-20",
+      "type": "spring",
+      "label": "Spring Break"
+     },
+     {
+      "start": "2026-05-25",
+      "end": "2026-05-25",
+      "type": "holiday",
+      "label": "Memorial Day"
+     }
+    ],
+    "source": "https://www.floridaschoolcalendar.com/walton/2025-2026/",
+    "verified": "aggregator"
+   },
+   "2026-27": {
+    "first": "2026-08-11",
+    "last": "2027-05-28",
+    "off": [
+     {
+      "start": "2026-09-07",
+      "end": "2026-09-07",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2026-10-12",
+      "end": "2026-10-12",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-10-13",
+      "end": "2026-10-13",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-11-11",
+      "end": "2026-11-11",
+      "type": "holiday",
+      "label": "Veterans Day"
+     },
+     {
+      "start": "2026-11-23",
+      "end": "2026-11-27",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Break"
+     },
+     {
+      "start": "2026-12-21",
+      "end": "2027-01-01",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2027-01-04",
+      "end": "2027-01-04",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2027-01-05",
+      "end": "2027-01-05",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2027-01-18",
+      "end": "2027-01-18",
+      "type": "holiday",
+      "label": "Martin Luther King Jr. Day"
+     },
+     {
+      "start": "2027-02-15",
+      "end": "2027-02-15",
+      "type": "holiday",
+      "label": "Presidents' Day"
+     },
+     {
+      "start": "2027-03-19",
+      "end": "2027-03-19",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2027-03-22",
+      "end": "2027-03-26",
+      "type": "spring",
+      "label": "Spring Break"
+     }
+    ],
+    "source": "https://www.floridaschoolcalendar.com/walton/2026-2027/",
+    "verified": "aggregator"
+   }
+  }
+ },
+ "1201620": {
+  "name": "PUTNAM",
+  "state": "FL",
+  "years": {
+   "2025-26": {
+    "first": "2025-08-11",
+    "last": "2026-05-29",
+    "off": [
+     {
+      "start": "2025-09-01",
+      "end": "2025-09-01",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2025-11-11",
+      "end": "2025-11-11",
+      "type": "holiday",
+      "label": "Veterans Day"
+     },
+     {
+      "start": "2025-11-24",
+      "end": "2025-11-28",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Break"
+     },
+     {
+      "start": "2025-12-22",
+      "end": "2026-01-02",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2026-01-19",
+      "end": "2026-01-19",
+      "type": "holiday",
+      "label": "Martin Luther King Jr. Day"
+     },
+     {
+      "start": "2026-02-16",
+      "end": "2026-02-16",
+      "type": "holiday",
+      "label": "Presidents' Day"
+     },
+     {
+      "start": "2026-03-14",
+      "end": "2026-03-22",
+      "type": "spring",
+      "label": "Spring Break"
+     },
+     {
+      "start": "2026-04-03",
+      "end": "2026-04-03",
+      "type": "holiday",
+      "label": "Good Friday"
+     },
+     {
+      "start": "2026-05-25",
+      "end": "2026-05-25",
+      "type": "holiday",
+      "label": "Memorial Day"
+     }
+    ],
+    "source": "https://www.floridaschoolcalendar.com/putnam/2025-2026/",
+    "verified": "aggregator"
+   },
+   "2026-27": {
+    "first": "2026-08-10",
+    "last": "2027-05-28",
+    "off": [
+     {
+      "start": "2026-09-07",
+      "end": "2026-09-07",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2026-10-12",
+      "end": "2026-10-12",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-10-13",
+      "end": "2026-10-13",
+      "type": "holiday",
+      "label": "District In-Service - Student Holiday"
+     },
+     {
+      "start": "2026-11-11",
+      "end": "2026-11-11",
+      "type": "holiday",
+      "label": "Veterans Day"
+     },
+     {
+      "start": "2026-11-21",
+      "end": "2026-11-29",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Holidays"
+     },
+     {
+      "start": "2026-12-19",
+      "end": "2027-01-05",
+      "type": "winter",
+      "label": "Winter Holidays"
+     },
+     {
+      "start": "2027-01-18",
+      "end": "2027-01-18",
+      "type": "holiday",
+      "label": "Martin Luther King Jr. Birthday"
+     },
+     {
+      "start": "2027-02-15",
+      "end": "2027-02-15",
+      "type": "holiday",
+      "label": "Presidents' Day"
+     },
+     {
+      "start": "2027-03-13",
+      "end": "2027-03-21",
+      "type": "spring",
+      "label": "Spring Break"
+     },
+     {
+      "start": "2027-03-22",
+      "end": "2027-03-22",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2027-03-26",
+      "end": "2027-03-26",
+      "type": "holiday",
+      "label": "Good Friday"
+     }
+    ],
+    "source": "https://www.floridaschoolcalendar.com/putnam/2026-2027/",
+    "verified": "aggregator"
+   }
+  }
+ },
+ "1201800": {
+  "name": "SUMTER",
+  "state": "FL",
+  "years": {
+   "2025-26": {
+    "first": "2025-08-13",
+    "last": "2026-06-02",
+    "off": [
+     {
+      "start": "2025-09-01",
+      "end": "2025-09-01",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2025-11-11",
+      "end": "2025-11-11",
+      "type": "holiday",
+      "label": "Veterans Day"
+     },
+     {
+      "start": "2025-11-24",
+      "end": "2025-11-28",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Break"
+     },
+     {
+      "start": "2025-12-22",
+      "end": "2026-01-02",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2026-01-19",
+      "end": "2026-01-19",
+      "type": "holiday",
+      "label": "Martin Luther King Jr. Day"
+     },
+     {
+      "start": "2026-02-16",
+      "end": "2026-02-16",
+      "type": "holiday",
+      "label": "Presidents' Day"
+     },
+     {
+      "start": "2026-03-09",
+      "end": "2026-03-13",
+      "type": "spring",
+      "label": "Spring Break"
+     },
+     {
+      "start": "2026-05-25",
+      "end": "2026-05-25",
+      "type": "holiday",
+      "label": "Memorial Day"
+     }
+    ],
+    "source": "https://www.floridaschoolcalendar.com/sumter/2025-2026/",
+    "verified": "aggregator"
+   },
+   "2026-27": {
+    "first": "2026-08-11",
+    "last": "2027-05-28",
+    "off": [
+     {
+      "start": "2026-09-07",
+      "end": "2026-09-07",
+      "type": "holiday",
+      "label": "Labor Day"
+     },
+     {
+      "start": "2026-09-18",
+      "end": "2026-09-18",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-10-30",
+      "end": "2026-10-30",
+      "type": "holiday",
+      "label": "Student Holiday"
+     },
+     {
+      "start": "2026-11-11",
+      "end": "2026-11-11",
+      "type": "holiday",
+      "label": "Veterans Day"
+     },
+     {
+      "start": "2026-11-23",
+      "end": "2026-11-27",
+      "type": "thanksgiving",
+      "label": "Thanksgiving Break"
+     },
+     {
+      "start": "2026-12-21",
+      "end": "2027-01-05",
+      "type": "winter",
+      "label": "Winter Break"
+     },
+     {
+      "start": "2027-01-18",
+      "end": "2027-01-18",
+      "type": "holiday",
+      "label": "Martin Luther King Jr. Day"
+     },
+     {
+      "start": "2027-02-15",
+      "end": "2027-02-15",
+      "type": "holiday",
+      "label": "Presidents' Day"
+     },
+     {
+      "start": "2027-03-08",
+      "end": "2027-03-12",
+      "type": "spring",
+      "label": "Spring Break"
+     },
+     {
+      "start": "2027-03-26",
+      "end": "2027-03-26",
+      "type": "holiday",
+      "label": "Student Holiday"
+     }
+    ],
+    "source": "https://www.floridaschoolcalendar.com/sumter/2026-2027/",
+    "verified": "aggregator"
+   }
+  }
+ }
+}
