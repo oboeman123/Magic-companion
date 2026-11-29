@@ -90,7 +90,7 @@ button.chip { min-height: var(--tap); }
 .chip[aria-pressed="true"], .chip.on { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 .chip .ico { font-size: 16px; }
 .chips { display: flex; gap: var(--s-2); flex-wrap: wrap; }
-.chips.scroll { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * var(--gutter)); padding: 2px var(--gutter); }
+.chips.scroll { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: -2px calc(-1 * var(--gutter)); padding: 4px var(--gutter); }
 .chips.scroll::-webkit-scrollbar { display: none; }
 
 /* segmented control (iOS style) */
@@ -127,16 +127,16 @@ button.chip { min-height: var(--tap); }
 .search input::placeholder { color: var(--ink-3); opacity: 1; }
 .search input:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; background: var(--surface); }
 .select-pill { position: relative; display: inline-flex; }
-.select-pill select {
-  min-height: 36px; padding: 0 30px 0 var(--s-3); border: 1px solid var(--line); border-radius: var(--r-pill);
-  background: var(--surface); color: var(--ink); font: var(--w-semi) var(--fs-2)/1 var(--font-text);
+.select-pill select {   /* draws at 36 px; the transparent 4 px border makes the tap area 44 px */
+  min-height: var(--tap); padding: 0 27px 0 calc(var(--s-3) - 3px); border: 4px solid transparent; border-radius: var(--r-pill);
+  box-shadow: inset 0 0 0 1px var(--line); background: var(--surface); background-clip: padding-box; color: var(--ink); font: var(--w-semi) var(--fs-2)/1 var(--font-text);
   -webkit-appearance: none; appearance: none; cursor: pointer;
 }
 .select-pill::after {
   content: ""; position: absolute; right: 11px; top: 50%; width: 10px; height: 10px; margin-top: -6px; pointer-events: none;
   border: solid var(--ink-2); border-width: 0 2px 2px 0; transform: rotate(45deg) scale(.8);
 }
-.select-pill select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.select-pill select:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
 .toggle-chip { position: relative; display: inline-flex; cursor: pointer; }
 .toggle-chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .toggle-chip span {
@@ -150,7 +150,10 @@ button.chip { min-height: var(--tap); }
 .toggle-chip input:checked + span::before { background: currentColor; }
 .toggle-chip input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
 /* the tap area is 44 px even though the chip draws at 36 */
-.toggle-chip, .select-pill { padding: 4px 0; margin: -4px 0; }
+.toggle-chip { padding: 4px 0; margin: -4px 0; }
+/* segmented controls, menu tabs and link chips draw at 34-38 px; an invisible layer makes each tap area 44 px tall */
+.seg > a, .seg > button, .menu-tab, .chip, .watch-btn, .cc-links .more-link, .src-line a { position: relative; }
+.seg > a::after, .seg > button::after, .menu-tab::after, .chip::after, .watch-btn::after, .cc-links .more-link::after, .src-line a::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: var(--tap); transform: translateY(-50%); }
 
 .field { display: grid; gap: 6px; font-size: var(--fs-2); font-weight: var(--w-semi); color: var(--ink-2); }
 .field input, .field select {
