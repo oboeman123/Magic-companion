@@ -1,0 +1,147 @@
+{
+ "note": "Cast/employee and Main Entrance Pass block-outs (NOT guest Annual Passholder tiers). firstSeen = date Disney's feed first showed the block.",
+ "parks": {
+  "mk": [
+   {
+    "start": "2026-12-18",
+    "end": "2026-12-19",
+    "passes": [
+     "Main Entrance Pass",
+     "Pass en Scene",
+     "Employee Self-Admission",
+     "One-Day Park Hopper® Guest Ticket"
+    ],
+    "firstSeen": "2026-11-29"
+   },
+   {
+    "start": "2026-12-20",
+    "end": "2026-12-26",
+    "passes": [
+     "Main Entrance Pass",
+     "Pass en Scene",
+     "One-Day Park Hopper® Guest Ticket",
+     "Employee Self-Admission"
+    ],
+    "firstSeen": "2026-11-29"
+   },
+   {
+    "start": "2026-12-27",
+    "end": "2027-01-02",
+    "passes": [
+     "Main Entrance Pass",
+     "Pass en Scene",
+     "One-Day Park Hopper® Guest Ticket",
+     "Employee Self-Admission"
+    ],
+    "firstSeen": "2026-11-29"
+   },
+   {
+    "start": "2027-01-03",
+    "end": "2027-01-04",
+    "passes": [
+     "Main Entrance Pass",
+     "Pass en Scene",
+     "Employee Self-Admission",
+     "One-Day Park Hopper® Guest Ticket"
+    ],
+    "firstSeen": "2026-11-29"
+   }
+  ],
+  "ep": [
+   {
+    "start": "2026-12-08",
+    "end": "2026-12-09",
+    "passes": [
+     "Employee Self-Admission",
+     "One-Day Park Hopper® Guest Ticket",
+     "Main Entrance Pass",
+     "Pass en Scene"
+    ],
+    "firstSeen": "2026-11-29"
+   },
+   {
+    "start": "2026-12-13",
+    "end": "2026-12-14",
+    "passes": [
+     "Main Entrance Pass",
+     "Pass en Scene",
+     "Employee Self-Admission",
+     "One-Day Park Hopper® Guest Ticket"
+    ],
+    "firstSeen": "2026-11-29"
+   },
+   {
+    "start": "2026-12-22",
+    "end": "2026-12-23",
+    "passes": [
+     "Main Entrance Pass",
+     "Pass en Scene",
+     "One-Day Park Hopper® Guest Ticket",
+     "Employee Self-Admission"
+    ],
+    "firstSeen": "2026-11-29"
+   },
+   {
+    "start": "2026-12-31",
+    "end": "2026-12-31",
+    "passes": [
+     "Main Entrance Pass",
+     "Pass en Scene",
+     "One-Day Park Hopper® Guest Ticket",
+     "Employee Self-Admission"
+    ],
+    "firstSeen": "2026-11-29"
+   }
+  ],
+  "hs": [
+   {
+    "start": "2026-12-28",
+    "end": "2026-12-30",
+    "passes": [
+     "Main Entrance Pass",
+     "Pass en Scene",
+     "One-Day Park Hopper® Guest Ticket",
+     "Employee Self-Admission"
+    ],
+    "firstSeen": "2026-11-29"
+   }
+  ],
+  "ak": [
+   {
+    "start": "2026-12-20",
+    "end": "2026-12-26",
+    "passes": [
+     "Main Entrance Pass",
+     "Pass en Scene",
+     "One-Day Park Hopper® Guest Ticket",
+     "Employee Self-Admission"
+    ],
+    "firstSeen": "2026-11-29"
+   },
+   {
+    "start": "2026-12-27",
+    "end": "2027-01-02",
+    "passes": [
+     "Main Entrance Pass",
+     "Pass en Scene",
+     "One-Day Park Hopper® Guest Ticket",
+     "Employee Self-Admission"
+    ],
+    "firstSeen": "2026-11-29"
+   },
+   {
+    "start": "2027-01-03",
+    "end": "2027-01-03",
+    "passes": [
+     "Main Entrance Pass",
+     "Pass en Scene",
+     "Employee Self-Admission",
+     "One-Day Park Hopper® Guest Ticket"
+    ],
+    "firstSeen": "2026-11-29"
+   }
+  ]
+ },
+ "updated": "2026-11-29",
+ "source": "https://blockoutdates.disney.com/data/en/parks-feed.json"
+}

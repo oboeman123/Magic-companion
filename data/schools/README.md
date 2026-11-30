@@ -42,3 +42,9 @@ Thursday before a Friday off, Friday before a Monday off) and `one` (share on an
 `watch.json` lists upcoming local one-off days (3-50% of weight, not national holidays), e.g. Orange County Fri 2027-04-23.
 Actual crowds (Queue-Times, z-scores within park): Tuesday after a Monday off ran about +0.56 sd above an ordinary Tuesday (n=28 park-days); Monday off itself -0.53;
 Friday before a Monday off ~0. Back-test: still neutral overall (few bridge events in 15 months), so the feature is wired in and the nightly refit keeps it only if it helps.
+
+## Pass block-outs (Nov 30 2026)
+`data/blockouts.json` (written nightly by `tools/pipeline/blockouts.mjs`) archives the public feed behind blockoutdates.disney.com: Main Entrance Pass,
+Employee Self-Admission, Pass en Scene and One-Day Park Hopper Guest Ticket for the four WDW parks (Dec 20 - Jan 3 at MK/AK, EPCOT Dec 8-9/13-14/22-23/31, HS Dec 28-30),
+each with the date it was first seen. It is NOT the guest Annual Passholder tier list (that lives on disneyworld.disney.go.com, unreachable from CI).
+Not yet used by the model: no history to test against; the nightly archive builds it.

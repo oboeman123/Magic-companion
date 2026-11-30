@@ -84,6 +84,11 @@ jobs:
           PIPELINE_CONTACT: ${{ github.server_url }}/${{ github.repository }}
         run: node tools/pipeline/nightly.mjs ${{ inputs.refit && '--refit' || '' }}
 
+      - name: Archive Disney's public pass block-out feed
+        continue-on-error: true
+        timeout-minutes: 5
+        run: node tools/pipeline/blockouts.mjs
+
       - name: Weekly dining refresh (about 15 minutes)
         if: steps.when.outputs.weekly == 'true'
         continue-on-error: true
