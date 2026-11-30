@@ -28,8 +28,8 @@ const argv = process.argv.slice(2), arg = (k, d) => { const i = argv.indexOf("--
 const HS = [1, 7, 30];
 const REFIT_EVERY = 14;
 
-export function runBacktest({ priors, cal, sched, events, share, from, to, variants }) {
-  const truth = buildTruth(cal), ctx = { cal, sched, events, share, prices: priceMaps(sched) }, priorsRef = priors;
+export function runBacktest({ priors, cal, sched, events, share, ap, from, to, variants }) {
+  const truth = buildTruth(cal), ctx = { cal, sched, events, share, ap, prices: priceMaps(sched) }, priorsRef = priors;
   const allDates = [...new Set(PARK_KEYS.flatMap(p => Object.keys(truth[p])))].sort();
   to = to || allDates.at(-1);
   const targets = allDates.filter(d => d >= from && d <= to);
@@ -98,8 +98,8 @@ export function runBacktest({ priors, cal, sched, events, share, from, to, varia
 }
 
 /* ---------- final fit on everything known ---------- */
-export function finalFit({ priors, cal, sched, events, share, variant, asOf }) {
-  const truth = buildTruth(cal), ctx = { cal, sched, events, share, prices: priceMaps(sched) };
+export function finalFit({ priors, cal, sched, events, share, ap, variant, asOf }) {
+  const truth = buildTruth(cal), ctx = { cal, sched, events, share, ap, prices: priceMaps(sched) };
   const pm = (park, z) => priors.levels[park].median * Math.exp(priors.parks[park].sigma * z);
   const rows = [], n1 = U.dnum(asOf);
   for (const park of PARK_KEYS) for (const d of Object.keys(truth[park])) {
@@ -132,10 +132,10 @@ async function main() {
   const priors = readJson(priorsFile); if (!priors) throw new Error("data/crowd_priors.json missing");
   const base = Object.assign({}, priors, { fitted: null, calibration: {} });
   if (priors.levels && priors.priorCuts) for (const p of PARK_KEYS) base.levels[p] = Object.assign({}, priors.levels[p], { cuts: priors.priorCuts[p] });
-  const cal = loadCalendar(), sched = loadSchedules(), events = readJson(path.join(DATA, "events.json"), []), share = process.env.NO_SCHOOLS ? null : readJson(path.join(DATA, "schools", "school_share.json"), null);
+  const cal = loadCalendar(), sched = loadSchedules(), events = readJson(path.join(DATA, "events.json"), []), share = process.env.NO_SCHOOLS ? null : readJson(path.join(DATA, "schools", "school_share.json"), null), ap = readJson(path.join(DATA, "ap_blockouts.json"), null);
   if (!cal.mk || Object.keys(cal.mk).length < 400) { warn("fit_crowd: not enough Queue-Times history in the cache; nothing to do"); return { skipped: true }; }
   const from = arg("from", addDays(today(), -480)), to = arg("to", null);
-  const bt = runBacktest({ priors: base, cal, sched, events, share, from, to, variants: VARIANTS });
+  const bt = runBacktest({ priors: base, cal, sched, events, share, ap, from, to, variants: VARIANTS });
   const split = addDays(bt.to, -240);
   const periods = { all: [from, bt.to], early: [from, addDays(split, -1)], recent: [split, bt.to] };
   const report = { generated: new Date().toISOString(), truth: "Queue-Times actual crowd % re-ranked against the trailing 365 days per park (level = decile, band = levels 1-3 / 4-7 / 8-10)", refitEveryDays: REFIT_EVERY, periods, results: {} };
@@ -165,7 +165,7 @@ async function main() {
     out.accuracy.prior = [acc("prior", 1, 3), acc("prior", 7, 14), acc("prior", 30, 75)];
     if (better) {
       const V = VARIANTS.find(v => v.name === best);
-      const ff = finalFit({ priors: base, cal, sched, events, share, variant: V, asOf: addDays(bt.to, 1) });
+      const ff = finalFit({ priors: base, cal, sched, events, share, ap, variant: V, asOf: addDays(bt.to, 1) });
       out.fitted = ff.fitted; out.fittedVariant = best; out.fittedOn = { rows: ff.rows, through: bt.to, source: "Queue-Times crowd-calendar history (re-ranked; see tools/pipeline/CROWD_MODEL.md)" };
       for (const p of PARK_KEYS) if (ff.cuts[p]) out.levels[p].cuts = ff.cuts[p];
       out.accuracy.fitted = [acc(best, 1, 3), acc(best, 7, 14), acc(best, 30, 75)];

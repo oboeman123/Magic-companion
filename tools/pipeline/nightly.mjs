@@ -195,7 +195,7 @@ async function stepScore() {
   if (y1.n) notes.scores.push(`Day-before forecasts, last 30 days: n=${y1.n}, within one level ${Math.round(y1.hit1 * 100)}%, MAE ${y1.maeLevels} levels / ${y1.maeMinutes} min, bias ${y1.biasPct}%${y1.spearman != null ? ", Spearman " + y1.spearman : ""}`);
   else notes.scores.push("No issued day-before forecast has an actual yet (the archive starts with the first nightly run), so there is nothing to score.");
   if (y1.n < 60) {   // early days: a clearly-labelled hindcast of the current model (not issued, not part of the scorecard)
-    const sched = loadSchedules(), ctx = { cal, sched, events, share: readJson(path.join(DATA, "schools", "school_share.json"), null), prices: priceMaps(sched) }, rows = [];
+    const sched = loadSchedules(), ctx = { cal, sched, events, share: readJson(path.join(DATA, "schools", "school_share.json"), null), ap: readJson(path.join(DATA, "ap_blockouts.json"), null), prices: priceMaps(sched) }, rows = [];
     for (const d of Object.keys(actuals).filter(d => dayDiff(YDAY, d) < 14)) for (const park of PARK_KEYS) {
       const a = actuals[d][park]; if (!a) continue;
       const f = C.dayForecast(park, d, inputsFor(park, d, ctx, 1, { lastYear: lastYearInput(park, d, truth, sched, cal, addDays(d, -1)) || undefined }), priors);
@@ -322,7 +322,7 @@ async function stepLands() {
 /* ---------------- 9. forecast ---------------- */
 async function stepForecast() {
   const cal = loadCalendar(), sched = loadSchedules(), truth = buildTruth(cal);
-  const ctx = { cal, sched, events, share: readJson(path.join(DATA, "schools", "school_share.json"), null), prices: priceMaps(sched) };
+  const ctx = { cal, sched, events, share: readJson(path.join(DATA, "schools", "school_share.json"), null), ap: readJson(path.join(DATA, "ap_blockouts.json"), null), prices: priceMaps(sched) };
   const issued = readJson(F.issued, {}) || {};
   const blend = (priors.qtBlend && priors.qtBlend.buckets) || {};
   const wFor = h => { const b = h <= 3 ? "1-3" : h <= 14 ? "4-14" : "15-70"; return (blend[b] && blend[b].w) || 0; };

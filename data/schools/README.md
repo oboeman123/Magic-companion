@@ -48,3 +48,9 @@ Friday before a Monday off ~0. Back-test: still neutral overall (few bridge even
 Employee Self-Admission, Pass en Scene and One-Day Park Hopper Guest Ticket for the four WDW parks (Dec 20 - Jan 3 at MK/AK, EPCOT Dec 8-9/13-14/22-23/31, HS Dec 28-30),
 each with the date it was first seen. It is NOT the guest Annual Passholder tier list (that lives on disneyworld.disney.go.com, unreachable from CI).
 Not yet used by the model: no history to test against; the nightly archive builds it.
+
+## Annual Pass block-outs (Nov 30 2026)
+`data/ap_blockouts.json` (nightly, `tools/pipeline/ap_blockouts.mjs`): per-day blocked/open for Incredi, Sorcerer, Pirate and Pixie Dust, Nov 2026 - Oct 2027
+(source: ThemePark IQ's mirror of Disney's pass calendars; Disney's own site is unreachable from CI). Dates are kept once seen so history builds.
+Model inputs `apBlk` (share of the 3 blockable tiers blocked), `apAll` (all three blocked: only Dec 20 - Jan 1 this year) and `apPost` (1-3 days after >=2 tiers were blocked: the unblocked surge)
+are in `MC.crowd` and the pipeline's fit, with no effect until the fit has blocked days to learn from (first real data: Dec 2026 - spring 2027). The app itself does not pass them yet.

@@ -89,6 +89,11 @@ jobs:
         timeout-minutes: 5
         run: node tools/pipeline/blockouts.mjs
 
+      - name: Archive the guest Annual Pass block-out calendar
+        continue-on-error: true
+        timeout-minutes: 5
+        run: node tools/pipeline/ap_blockouts.mjs
+
       - name: Weekly dining refresh (about 15 minutes)
         if: steps.when.outputs.weekly == 'true'
         continue-on-error: true

@@ -89,6 +89,7 @@ export function priceMaps(sched) {
 export function inputsFor(park, d, ctx, h, extra) {
   const inp = { events: ctx.events || null, horizonDays: h };
   const sh = schoolInput(ctx.share, d); if (sh) inp.school = sh;
+  const ap = apInput(ctx.ap, d); if (ap) inp.ap = ap;
   const s = scheduleInput(park, d, ctx.sched, ctx.cal);
   if (s) inp.schedule = s;
   const r = ctx.sched && ctx.sched[park] && ctx.sched[park][d];
@@ -102,4 +103,14 @@ export function schoolInput(share, d) {
   const i = U.dnum(d) - U.dnum(share.from);
   if (i < 0 || i >= share.days || share.fl[i] == null) return null;
   return { fl: share.fl[i], oth: share.oth[i], cov: share.othCov[i], adj: share.adj ? share.adj[i] : null, one: share.one ? share.one[i] : null };
+}
+
+// Annual Pass block-outs known for day d (ap = data/ap_blockouts.json): how many of Sorcerer/Pirate/Pixie Dust are blocked, whether all are,
+// and whether d falls 1-3 days after a day with >= 2 of them blocked (the unblocked surge). Null outside the file's date range.
+export function apInput(ap, d) {
+  if (!ap || !ap.tiers || d < ap.from || d > ap.to) return null;
+  const n = day => ["sorcerer", "pirate", "pixie"].reduce((a, t) => a + (ap.tiers[t][day] || 0), 0);
+  const blk = n(d); let post = false;
+  if (blk < 2) for (let k = 1; k <= 3 && !post; k++) { const e = U.dstr(U.dnum(d) - k); if (e >= ap.from && n(e) >= 2) post = true; }
+  return { blk, all: blk === 3, post };
 }
