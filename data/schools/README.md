@@ -30,3 +30,8 @@ Only the owner's master sheet (`master_sheet.csv`, 2,239 districts, 2026-27 plus
 `school_share.json`; the earlier hand-collected calendars were moved to `tools/schools/calendars_archive/` (not read).
 528 of the 534 weighted districts are covered (93.6% of weight, 40 in Florida); 2025-26 (added Nov 30): 99 districts, 75 of the weighted ones (43% of weight, 19 in Florida).
 Rebuild: `python3 tools/schools/ingest_master.py <csv>` then `python3 tools/schools/build_school_share.py`.
+
+## Update (Nov 30 2026, evening)
+Master sheets are now one file per school year (`master_sheet_2025_26.csv`: 656 districts, 392 weighted ones = 83% of weight incl. all 40 Florida districts;
+`master_sheet_2026_27.csv`: 2,239 districts, 528 weighted = 94%). Back-test with both years: still neutral. Fitted school coefficients are small
+(+0.02..+0.05 log-units for Florida share vs +0.15 for the existing spring-break tag): the last-year same-day feature and the holiday tags already carry most of the calendar effect.

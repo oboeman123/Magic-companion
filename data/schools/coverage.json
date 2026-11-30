@@ -3,10 +3,10 @@
  "withAnyCalendar": 528,
  "byYear": {
   "2025-26": {
-   "districts": 75,
+   "districts": 392,
    "verified": 0,
-   "weightShare": 0.43,
-   "flDistricts": 19
+   "weightShare": 0.832,
+   "flDistricts": 40
   },
   "2026-27": {
    "districts": 528,
@@ -24,154 +24,10 @@
    "years": []
   },
   {
-   "leaid": "3411340",
-   "name": "Newark Public School District",
-   "state": "NJ",
-   "rank": 19,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "2502790",
-   "name": "Boston",
-   "state": "MA",
-   "rank": 21,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "3904380",
-   "name": "Columbus City Schools District",
-   "state": "OH",
-   "rank": 30,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "3404590",
-   "name": "Elizabeth Public Schools",
-   "state": "NJ",
-   "rank": 31,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "3407830",
-   "name": "Jersey City Public Schools",
-   "state": "NJ",
-   "rank": 36,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "3412690",
-   "name": "Paterson Public School District",
-   "state": "NJ",
-   "rank": 39,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "2801320",
-   "name": "DeSoto County School District",
-   "state": "MS",
-   "rank": 41,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
    "leaid": "4200119",
    "name": "Commonwealth Charter Academy CS",
    "state": "PA",
    "rank": 42,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "2513230",
-   "name": "Worcester",
-   "state": "MA",
-   "rank": 45,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "1201260",
-   "name": "MARION",
-   "state": "FL",
-   "rank": 46,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "1201680",
-   "name": "SARASOTA",
-   "state": "FL",
-   "rank": 49,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "2511130",
-   "name": "Springfield",
-   "state": "MA",
-   "rank": 51,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "3904375",
-   "name": "Cincinnati Public Schools",
-   "state": "OH",
-   "rank": 52,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "2703180",
-   "name": "Anoka-Hennepin School District",
-   "state": "MN",
-   "rank": 53,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "3904378",
-   "name": "Cleveland Municipal",
-   "state": "OH",
-   "rank": 55,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "0900450",
-   "name": "Bridgeport School District",
-   "state": "CT",
-   "rank": 56,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "0101920",
-   "name": "Jefferson County",
-   "state": "AL",
-   "rank": 57,
    "years": [
     "2026-27"
    ]
@@ -182,78 +38,6 @@
    "state": "LA",
    "rank": 59,
    "years": []
-  },
-  {
-   "leaid": "2200840",
-   "name": "Jefferson Parish",
-   "state": "LA",
-   "rank": 60,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "0902790",
-   "name": "New Haven School District",
-   "state": "CT",
-   "rank": 62,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "0904830",
-   "name": "Waterbury School District",
-   "state": "CT",
-   "rank": 63,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "1200300",
-   "name": "CLAY",
-   "state": "FL",
-   "rank": 64,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "4400900",
-   "name": "Providence",
-   "state": "RI",
-   "rank": 66,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "2733840",
-   "name": "Saint Paul Public Schools",
-   "state": "MN",
-   "rank": 67,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "0100270",
-   "name": "Baldwin County",
-   "state": "AL",
-   "rank": 69,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "1200510",
-   "name": "ESCAMBIA",
-   "state": "FL",
-   "rank": 70,
-   "years": [
-    "2026-27"
-   ]
   },
   {
    "leaid": "3404500",
@@ -272,298 +56,10 @@
    "years": []
   },
   {
-   "leaid": "0901920",
-   "name": "Hartford School District",
-   "state": "CT",
-   "rank": 77,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "2200540",
-   "name": "East Baton Rouge Parish",
-   "state": "LA",
-   "rank": 79,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "2721240",
-   "name": "Minneapolis Public School District",
-   "state": "MN",
-   "rank": 80,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "0904320",
-   "name": "Stamford School District",
-   "state": "CT",
-   "rank": 81,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "3416290",
-   "name": "Trenton Public School District",
-   "state": "NJ",
-   "rank": 82,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "4219170",
-   "name": "Pittsburgh SD",
-   "state": "PA",
-   "rank": 84,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "1201380",
-   "name": "OKALOOSA",
-   "state": "FL",
-   "rank": 85,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "1201110",
-   "name": "LEON",
-   "state": "FL",
-   "rank": 88,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "3904676",
-   "name": "Olentangy Local",
-   "state": "OH",
-   "rank": 89,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "1713710",
-   "name": "SD U-46",
-   "state": "IL",
-   "rank": 90,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "4701590",
-   "name": "Hamilton County",
-   "state": "TN",
-   "rank": 91,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "2201650",
-   "name": "St. Tammany Parish",
-   "state": "LA",
-   "rank": 92,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "2507110",
-   "name": "Lynn",
-   "state": "MA",
-   "rank": 93,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "0102430",
-   "name": "Montgomery County",
-   "state": "AL",
-   "rank": 94,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "3416230",
-   "name": "Toms River Regional School District",
-   "state": "NJ",
-   "rank": 95,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "1302820",
-   "name": "Henry County",
-   "state": "GA",
-   "rank": 96,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "1201650",
-   "name": "SANTA ROSA",
-   "state": "FL",
-   "rank": 97,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "1301110",
-   "name": "Cherokee County",
-   "state": "GA",
-   "rank": 99,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "3418120",
-   "name": "Woodbridge Township School District",
-   "state": "NJ",
-   "rank": 100,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "2634470",
-   "name": "Utica Community Schools",
-   "state": "MI",
-   "rank": 101,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "2503090",
-   "name": "Brockton",
-   "state": "MA",
-   "rank": 102,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "3904480",
-   "name": "South-Western City",
-   "state": "OH",
-   "rank": 103,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "4704530",
-   "name": "Williamson County",
-   "state": "TN",
-   "rank": 105,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "1200030",
-   "name": "ALACHUA",
-   "state": "FL",
-   "rank": 107,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "4205310",
-   "name": "Central Bucks SD",
-   "state": "PA",
-   "rank": 108,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "0101800",
-   "name": "Huntsville City",
-   "state": "AL",
-   "rank": 109,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "4202280",
-   "name": "Allentown City SD",
-   "state": "PA",
-   "rank": 110,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "3904490",
-   "name": "Toledo City",
-   "state": "OH",
-   "rank": 111,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "4220040",
-   "name": "Reading SD",
-   "state": "PA",
-   "rank": 112,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "1200090",
-   "name": "BAY",
-   "state": "FL",
-   "rank": 113,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "2507020",
-   "name": "Lowell",
-   "state": "MA",
-   "rank": 114,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
    "leaid": "3416380",
    "name": "Union City School District",
    "state": "NJ",
    "rank": 116,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "4703030",
-   "name": "Montgomery County",
-   "state": "TN",
-   "rank": 118,
    "years": [
     "2026-27"
    ]
@@ -578,91 +74,10 @@
    ]
   },
   {
-   "leaid": "1734510",
-   "name": "Rockford SD 205",
-   "state": "IL",
-   "rank": 120,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "3904348",
-   "name": "Akron City",
-   "state": "OH",
-   "rank": 121,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "2803830",
-   "name": "Rankin County School District",
-   "state": "MS",
-   "rank": 122,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "2506660",
-   "name": "Lawrence",
-   "state": "MA",
-   "rank": 124,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "3412540",
-   "name": "Passaic City School District",
-   "state": "NJ",
-   "rank": 125,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "1301020",
-   "name": "Savannah-Chatham County",
-   "state": "GA",
-   "rank": 126,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
    "leaid": "0901020",
    "name": "Danbury School District",
    "state": "CT",
    "rank": 127,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "3605850",
-   "name": "BUFFALO CITY SCHOOL DISTRICT",
-   "state": "NY",
-   "rank": 128,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "2802190",
-   "name": "Jackson Public Schools",
-   "state": "MS",
-   "rank": 129,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "0100390",
-   "name": "Birmingham City",
-   "state": "AL",
-   "rank": 130,
    "years": [
     "2026-27"
    ]
@@ -677,82 +92,10 @@
    ]
   },
   {
-   "leaid": "1741690",
-   "name": "Indian Prairie CUSD 204",
-   "state": "IL",
-   "rank": 132,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "0102220",
-   "name": "Madison County",
-   "state": "AL",
-   "rank": 134,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "0103030",
-   "name": "Shelby County",
-   "state": "AL",
-   "rank": 135,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "2508430",
-   "name": "New Bedford",
-   "state": "MA",
-   "rank": 136,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "1200810",
-   "name": "HERNANDO",
-   "state": "FL",
-   "rank": 138,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "3904611",
-   "name": "Lakota Local",
-   "state": "OH",
-   "rank": 139,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
    "leaid": "3403300",
    "name": "Clifton Public School District",
    "state": "NJ",
    "rank": 140,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "2201020",
-   "name": "Livingston Parish",
-   "state": "LA",
-   "rank": 141,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "4501170",
-   "name": "Berkeley 01",
-   "state": "SC",
-   "rank": 142,
    "years": [
     "2026-27"
    ]
@@ -785,82 +128,10 @@
    ]
   },
   {
-   "leaid": "1731740",
-   "name": "Plainfield SD 202",
-   "state": "IL",
-   "rank": 147,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "2611600",
-   "name": "Dearborn City School District",
-   "state": "MI",
-   "rank": 148,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "2733810",
-   "name": "South Washington County Schools",
-   "state": "MN",
-   "rank": 149,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "0103390",
-   "name": "Tuscaloosa County",
-   "state": "AL",
-   "rank": 150,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
    "leaid": "2508610",
    "name": "Newton",
    "state": "MA",
    "rank": 151,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "1304020",
-   "name": "Paulding County",
-   "state": "GA",
-   "rank": 152,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "3904702",
-   "name": "Dublin City",
-   "state": "OH",
-   "rank": 153,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "4211700",
-   "name": "Hazleton Area SD",
-   "state": "PA",
-   "rank": 155,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "1302880",
-   "name": "Houston County",
-   "state": "GA",
-   "rank": 156,
    "years": [
     "2026-27"
    ]
@@ -893,15 +164,6 @@
    ]
   },
   {
-   "leaid": "4217280",
-   "name": "North Penn SD",
-   "state": "PA",
-   "rank": 160,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
    "leaid": "3413140",
    "name": "Plainfield Public School District",
    "state": "NJ",
@@ -915,24 +177,6 @@
    "name": "Vineland Public School District",
    "state": "NJ",
    "rank": 162,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "4203570",
-   "name": "Bethlehem Area SD",
-   "state": "PA",
-   "rank": 163,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "3904701",
-   "name": "Hilliard City",
-   "state": "OH",
-   "rank": 164,
    "years": [
     "2026-27"
    ]
@@ -965,137 +209,11 @@
    ]
   },
   {
-   "leaid": "4704020",
-   "name": "Sumner County",
-   "state": "TN",
-   "rank": 168,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "4205400",
-   "name": "Central Dauphin SD",
-   "state": "PA",
-   "rank": 169,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "1303870",
-   "name": "Muscogee County",
-   "state": "GA",
-   "rank": 170,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "2200090",
-   "name": "Ascension Parish",
-   "state": "LA",
-   "rank": 171,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "4224320",
-   "name": "Upper Darby SD",
-   "state": "PA",
-   "rank": 172,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "1304380",
-   "name": "Richmond County",
-   "state": "GA",
-   "rank": 173,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "3704620",
-   "name": "Union County Public Schools",
-   "state": "NC",
-   "rank": 174,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "1301410",
-   "name": "Columbia County",
-   "state": "GA",
-   "rank": 175,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "3631920",
-   "name": "YONKERS CITY SCHOOL DISTRICT",
-   "state": "NY",
-   "rank": 176,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "4225290",
-   "name": "West Chester Area SD",
-   "state": "PA",
-   "rank": 177,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "2801770",
-   "name": "Harrison County School District",
-   "state": "MS",
-   "rank": 179,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "3900180",
-   "name": "Ohio Virtual Academy",
-   "state": "OH",
-   "rank": 180,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "2602820",
-   "name": "Ann Arbor Public Schools",
-   "state": "MI",
-   "rank": 181,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
    "leaid": "1302610",
    "name": "Hall County",
    "state": "GA",
    "rank": 182,
    "years": []
-  },
-  {
-   "leaid": "0102100",
-   "name": "Limestone County",
-   "state": "AL",
-   "rank": 183,
-   "years": [
-    "2026-27"
-   ]
   },
   {
    "leaid": "4400240",
@@ -1116,91 +234,10 @@
    ]
   },
   {
-   "leaid": "3904504",
-   "name": "Westerville City",
-   "state": "OH",
-   "rank": 186,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "2628560",
-   "name": "Plymouth-Canton Community Schools",
-   "state": "MI",
-   "rank": 187,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "1201290",
-   "name": "MARTIN",
-   "state": "FL",
-   "rank": 188,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "3624750",
-   "name": "ROCHESTER CITY SCHOOL DISTRICT",
-   "state": "NY",
-   "rank": 189,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "2802790",
-   "name": "Madison County Schools",
-   "state": "MS",
-   "rank": 190,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "3702370",
-   "name": "Johnston County Public Schools",
-   "state": "NC",
-   "rank": 191,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "1301860",
-   "name": "Douglas County",
-   "state": "GA",
-   "rank": 194,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "5508520",
-   "name": "Madison Metropolitan School District",
-   "state": "WI",
-   "rank": 195,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
    "leaid": "4209300",
    "name": "Erie City SD",
    "state": "PA",
    "rank": 196,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "3700530",
-   "name": "Cabarrus County Schools",
-   "state": "NC",
-   "rank": 197,
    "years": [
     "2026-27"
    ]
@@ -1233,24 +270,6 @@
    ]
   },
   {
-   "leaid": "5103660",
-   "name": "Stafford County Public Schools",
-   "state": "VA",
-   "rank": 201,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "1200240",
-   "name": "CHARLOTTE",
-   "state": "FL",
-   "rank": 202,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
    "leaid": "4200071",
    "name": "Pennsylvania Cyber CS",
    "state": "PA",
@@ -1260,172 +279,10 @@
    ]
   },
   {
-   "leaid": "4503390",
-   "name": "Richland 02",
-   "state": "SC",
-   "rank": 204,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "1200930",
-   "name": "INDIAN RIVER",
-   "state": "FL",
-   "rank": 205,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "3904384",
-   "name": "Dayton City",
-   "state": "OH",
-   "rank": 206,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "2711370",
-   "name": "Elk River Public School District",
-   "state": "MN",
-   "rank": 207,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "2201680",
-   "name": "Tangipahoa Parish",
-   "state": "LA",
-   "rank": 208,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "2609570",
-   "name": "Chippewa Valley Schools",
-   "state": "MI",
-   "rank": 209,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "1301500",
-   "name": "Coweta County",
-   "state": "GA",
-   "rank": 212,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "2616440",
-   "name": "Grand Rapids Public Schools",
-   "state": "MI",
-   "rank": 214,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "0100007",
-   "name": "Hoover City",
-   "state": "AL",
-   "rank": 215,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "4502700",
-   "name": "Lexington 01",
-   "state": "SC",
-   "rank": 216,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "2400390",
-   "name": "Harford County Public Schools",
-   "state": "MD",
-   "rank": 217,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "1200270",
-   "name": "CITRUS",
-   "state": "FL",
-   "rank": 218,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "3701260",
-   "name": "Durham Public Schools",
-   "state": "NC",
-   "rank": 219,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "1730270",
-   "name": "CUSD 308",
-   "state": "IL",
-   "rank": 220,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "3628590",
-   "name": "SYRACUSE CITY SCHOOL DISTRICT",
-   "state": "NY",
-   "rank": 221,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "1803630",
-   "name": "Fort Wayne Community Schools",
-   "state": "IN",
-   "rank": 222,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
    "leaid": "3904689",
    "name": "Pickerington Local",
    "state": "OH",
    "rank": 223,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "3605280",
-   "name": "BRENTWOOD UNION FREE SCHOOL DISTRICT",
-   "state": "NY",
-   "rank": 224,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "2621840",
-   "name": "Livonia Public Schools School District",
-   "state": "MI",
-   "rank": 225,
    "years": [
     "2026-27"
    ]
@@ -1447,91 +304,10 @@
    ]
   },
   {
-   "leaid": "4502010",
-   "name": "Dorchester 02",
-   "state": "SC",
-   "rank": 228,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "3701620",
-   "name": "Gaston County Schools",
-   "state": "NC",
-   "rank": 229,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "1300420",
-   "name": "Bibb County",
-   "state": "GA",
-   "rank": 230,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "5100270",
-   "name": "Arlington County Public Schools",
-   "state": "VA",
-   "rank": 231,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "1727710",
-   "name": "Naperville CUSD 203",
-   "state": "IL",
-   "rank": 233,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "2635190",
-   "name": "Warren Consolidated Schools",
-   "state": "MI",
-   "rank": 234,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
    "leaid": "2802400",
    "name": "Lamar County School District",
    "state": "MS",
    "rank": 235,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "5102670",
-   "name": "Norfolk City Public Schools",
-   "state": "VA",
-   "rank": 236,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "2634260",
-   "name": "Troy School District",
-   "state": "MI",
-   "rank": 237,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "2619950",
-   "name": "Kalamazoo Public Schools",
-   "state": "MI",
-   "rank": 238,
    "years": [
     "2026-27"
    ]
@@ -1555,46 +331,10 @@
    ]
   },
   {
-   "leaid": "4704550",
-   "name": "Wilson County",
-   "state": "TN",
-   "rank": 241,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "1302130",
-   "name": "Fayette County",
-   "state": "GA",
-   "rank": 242,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "5102640",
-   "name": "Newport News City Public Schools",
-   "state": "VA",
-   "rank": 243,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
    "leaid": "2635160",
    "name": "Walled Lake Consolidated Schools",
    "state": "MI",
    "rank": 244,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "1200780",
-   "name": "HENDRY",
-   "state": "FL",
-   "rank": 245,
    "years": [
     "2026-27"
    ]
@@ -1618,42 +358,6 @@
    ]
   },
   {
-   "leaid": "1740070",
-   "name": "Valley View CUSD 365U",
-   "state": "IL",
-   "rank": 248,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "1200540",
-   "name": "FLAGLER",
-   "state": "FL",
-   "rank": 249,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "3703450",
-   "name": "Onslow County Schools",
-   "state": "NC",
-   "rank": 250,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "4500720",
-   "name": "Aiken 01",
-   "state": "SC",
-   "rank": 251,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
    "leaid": "3905045",
    "name": "Mason City",
    "state": "OH",
@@ -1663,82 +367,10 @@
    ]
   },
   {
-   "leaid": "1303930",
-   "name": "Newton County",
-   "state": "GA",
-   "rank": 253,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
    "leaid": "0103360",
    "name": "Tuscaloosa City",
    "state": "AL",
    "rank": 254,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "5505820",
-   "name": "Green Bay Area Public School District",
-   "state": "WI",
-   "rank": 255,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "5103640",
-   "name": "Spotsylvania County Public Schools",
-   "state": "VA",
-   "rank": 256,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "5507320",
-   "name": "Kenosha School District",
-   "state": "WI",
-   "rank": 257,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "4503360",
-   "name": "Richland 01",
-   "state": "SC",
-   "rank": 260,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "1201350",
-   "name": "NASSAU",
-   "state": "FL",
-   "rank": 261,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "1741250",
-   "name": "Waukegan CUSD 60",
-   "state": "IL",
-   "rank": 262,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "2101860",
-   "name": "Fayette County",
-   "state": "KY",
-   "rank": 263,
    "years": [
     "2026-27"
    ]
@@ -1760,136 +392,10 @@
    ]
   },
   {
-   "leaid": "4501110",
-   "name": "Beaufort 01",
-   "state": "SC",
-   "rank": 266,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "3703330",
-   "name": "New Hanover County Schools",
-   "state": "NC",
-   "rank": 267,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "1200840",
-   "name": "HIGHLANDS",
-   "state": "FL",
-   "rank": 269,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "1201980",
-   "name": "WALTON",
-   "state": "FL",
-   "rank": 270,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
    "leaid": "1737080",
    "name": "Springfield SD 186",
    "state": "IL",
    "rank": 271,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "1731230",
-   "name": "Peoria SD 150",
-   "state": "IL",
-   "rank": 273,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "3700012",
-   "name": "Pitt County Schools",
-   "state": "NC",
-   "rank": 274,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "2400270",
-   "name": "Charles County Public Schools",
-   "state": "MD",
-   "rank": 275,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "1803450",
-   "name": "Evansville Vanderburgh School Corp",
-   "state": "IN",
-   "rank": 276,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "1300840",
-   "name": "Carroll County",
-   "state": "GA",
-   "rank": 278,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "1730450",
-   "name": "Township HSD 211",
-   "state": "IL",
-   "rank": 279,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "1728620",
-   "name": "McLean County USD 5",
-   "state": "IL",
-   "rank": 280,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "1810650",
-   "name": "Hamilton Southeastern Schools",
-   "state": "IN",
-   "rank": 281,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "1804770",
-   "name": "Indianapolis Public Schools",
-   "state": "IN",
-   "rank": 282,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "5103240",
-   "name": "Richmond City Public Schools",
-   "state": "VA",
-   "rank": 283,
    "years": [
     "2026-27"
    ]
@@ -1904,55 +410,10 @@
    ]
   },
   {
-   "leaid": "5512360",
-   "name": "Racine Unified School District",
-   "state": "WI",
-   "rank": 285,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "3700030",
-   "name": "Alamance-Burlington Schools",
-   "state": "NC",
-   "rank": 287,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
    "leaid": "1704170",
    "name": "Township HSD 214",
    "state": "IL",
    "rank": 288,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "3700450",
-   "name": "Buncombe County Schools",
-   "state": "NC",
-   "rank": 290,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "4827300",
-   "name": "LEWISVILLE ISD",
-   "state": "TX",
-   "rank": 291,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "2400210",
-   "name": "Carroll County Public Schools",
-   "state": "MD",
-   "rank": 292,
    "years": [
     "2026-27"
    ]
@@ -1967,100 +428,10 @@
    ]
   },
   {
-   "leaid": "1304410",
-   "name": "Rockdale County",
-   "state": "GA",
-   "rank": 294,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "1300290",
-   "name": "Barrow County",
-   "state": "GA",
-   "rank": 295,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "4503900",
-   "name": "York 04",
-   "state": "SC",
-   "rank": 296,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
    "leaid": "1742180",
    "name": "CUSD 200",
    "state": "IL",
    "rank": 297,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "4838080",
-   "name": "ROUND ROCK ISD",
-   "state": "TX",
-   "rank": 298,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "4826580",
-   "name": "LAMAR CISD",
-   "state": "TX",
-   "rank": 299,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "4840710",
-   "name": "SOCORRO ISD",
-   "state": "TX",
-   "rank": 300,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "4835100",
-   "name": "PLANO ISD",
-   "state": "TX",
-   "rank": 301,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "4834320",
-   "name": "PASADENA ISD",
-   "state": "TX",
-   "rank": 302,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "5500390",
-   "name": "Appleton Area School District",
-   "state": "WI",
-   "rank": 303,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "5101800",
-   "name": "Hampton City Public Schools",
-   "state": "VA",
-   "rank": 304,
    "years": [
     "2026-27"
    ]
@@ -2075,100 +446,10 @@
    ]
   },
   {
-   "leaid": "1305390",
-   "name": "Walton County",
-   "state": "GA",
-   "rank": 306,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "3703930",
-   "name": "Public Schools of Robeson County",
-   "state": "NC",
-   "rank": 307,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "1301980",
-   "name": "Effingham County",
-   "state": "GA",
-   "rank": 308,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "3702310",
-   "name": "Iredell-Statesville Schools",
-   "state": "NC",
-   "rank": 309,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
    "leaid": "1704710",
    "name": "Aurora West USD 129",
    "state": "IL",
    "rank": 310,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "1201620",
-   "name": "PUTNAM",
-   "state": "FL",
-   "rank": 311,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "1201800",
-   "name": "SUMTER",
-   "state": "FL",
-   "rank": 312,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "4838730",
-   "name": "SAN ANTONIO ISD",
-   "state": "TX",
-   "rank": 313,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "4502820",
-   "name": "Lexington 05",
-   "state": "SC",
-   "rank": 314,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "1300330",
-   "name": "Bartow County",
-   "state": "GA",
-   "rank": 315,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "4703780",
-   "name": "Sevier County",
-   "state": "TN",
-   "rank": 316,
    "years": [
     "2026-27"
    ]
@@ -2183,64 +464,10 @@
    ]
   },
   {
-   "leaid": "3702010",
-   "name": "Harnett County Schools",
-   "state": "NC",
-   "rank": 318,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "4825660",
-   "name": "KILLEEN ISD",
-   "state": "TX",
-   "rank": 319,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "4827030",
-   "name": "LEANDER ISD",
-   "state": "TX",
-   "rank": 320,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
    "leaid": "3625350",
    "name": "SACHEM CENTRAL SCHOOL DISTRICT",
    "state": "NY",
    "rank": 321,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "4503330",
-   "name": "Pickens 01",
-   "state": "SC",
-   "rank": 322,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "2400660",
-   "name": "Washington County Public Schools",
-   "state": "MD",
-   "rank": 323,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "4503870",
-   "name": "York 03",
-   "state": "SC",
-   "rank": 324,
    "years": [
     "2026-27"
    ]
@@ -2255,46 +482,10 @@
    ]
   },
   {
-   "leaid": "4502130",
-   "name": "Florence 01",
-   "state": "SC",
-   "rank": 326,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
    "leaid": "3620700",
    "name": "NEWBURGH CITY SCHOOL DISTRICT",
    "state": "NY",
    "rank": 327,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "1301830",
-   "name": "Dougherty County",
-   "state": "GA",
-   "rank": 328,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "4814280",
-   "name": "CLEAR CREEK ISD",
-   "state": "TX",
-   "rank": 329,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "1805670",
-   "name": "MSD Lawrence Township",
-   "state": "IN",
-   "rank": 330,
    "years": [
     "2026-27"
    ]
@@ -2309,100 +500,10 @@
    ]
   },
   {
-   "leaid": "5101830",
-   "name": "Hanover County Public Schools",
-   "state": "VA",
-   "rank": 332,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "4502580",
-   "name": "Lancaster 01",
-   "state": "SC",
-   "rank": 333,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "1302400",
-   "name": "Glynn County",
-   "state": "GA",
-   "rank": 334,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
    "leaid": "4702760",
    "name": "Maury County",
    "state": "TN",
    "rank": 335,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "5100120",
-   "name": "Alexandria City Public Schools",
-   "state": "VA",
-   "rank": 336,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "4702580",
-   "name": "Madison County",
-   "state": "TN",
-   "rank": 337,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "4807830",
-   "name": "ALIEF ISD",
-   "state": "TX",
-   "rank": 338,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "1808820",
-   "name": "Perry Township Schools",
-   "state": "IN",
-   "rank": 339,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "3701140",
-   "name": "Davidson County Schools",
-   "state": "NC",
-   "rank": 340,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "1812810",
-   "name": "MSD Wayne Township",
-   "state": "IN",
-   "rank": 341,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "1801200",
-   "name": "Carmel Clay Schools",
-   "state": "IN",
-   "rank": 342,
    "years": [
     "2026-27"
    ]
@@ -2417,51 +518,6 @@
    ]
   },
   {
-   "leaid": "1301170",
-   "name": "Clarke County",
-   "state": "GA",
-   "rank": 344,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "1300001",
-   "name": "Troup County",
-   "state": "GA",
-   "rank": 345,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "4830390",
-   "name": "MESQUITE ISD",
-   "state": "TX",
-   "rank": 346,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "3704050",
-   "name": "Rowan-Salisbury Schools",
-   "state": "NC",
-   "rank": 347,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "4837020",
-   "name": "RICHARDSON ISD",
-   "state": "TX",
-   "rank": 348,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
    "leaid": "1305700",
    "name": "Whitfield County",
    "state": "GA",
@@ -2471,46 +527,10 @@
    ]
   },
   {
-   "leaid": "3704880",
-   "name": "Wayne County Public Schools",
-   "state": "NC",
-   "rank": 350,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
    "leaid": "3612630",
    "name": "GREECE CENTRAL SCHOOL DISTRICT",
    "state": "NY",
    "rank": 351,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "4811680",
-   "name": "BROWNSVILLE ISD",
-   "state": "TX",
-   "rank": 352,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "4503902",
-   "name": "Sumter 01",
-   "state": "SC",
-   "rank": 353,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "4828920",
-   "name": "MANSFIELD ISD",
-   "state": "TX",
-   "rank": 354,
    "years": [
     "2026-27"
    ]
@@ -2529,42 +549,6 @@
    "name": "Jackson County",
    "state": "GA",
    "rank": 356,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "5103710",
-   "name": "Suffolk City Public Schools",
-   "state": "VA",
-   "rank": 357,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "3700690",
-   "name": "Catawba County Schools",
-   "state": "NC",
-   "rank": 358,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "4846680",
-   "name": "YSLETA ISD",
-   "state": "TX",
-   "rank": 359,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "5101470",
-   "name": "Frederick County Public Schools",
-   "state": "VA",
-   "rank": 360,
    "years": [
     "2026-27"
    ]
@@ -2606,60 +590,6 @@
    ]
   },
   {
-   "leaid": "4818000",
-   "name": "ECTOR COUNTY ISD",
-   "state": "TX",
-   "rank": 365,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "4841220",
-   "name": "SPRING ISD",
-   "state": "TX",
-   "rank": 366,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "5100090",
-   "name": "Albemarle County Public Schools",
-   "state": "VA",
-   "rank": 367,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "4818180",
-   "name": "EDINBURG CISD",
-   "state": "TX",
-   "rank": 368,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "4816740",
-   "name": "DENTON ISD",
-   "state": "TX",
-   "rank": 369,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
-   "leaid": "4815270",
-   "name": "CORPUS CHRISTI ISD",
-   "state": "TX",
-   "rank": 370,
-   "years": [
-    "2026-27"
-   ]
-  },
-  {
    "leaid": "1300570",
    "name": "Bryan County",
    "state": "GA",
@@ -2687,19 +617,667 @@
    ]
   },
   {
-   "leaid": "4800264",
-   "name": "KIPP TEXAS PUBLIC SCHOOLS",
-   "state": "TX",
-   "rank": 374,
+   "leaid": "1812090",
+   "name": "Vigo County School Corp",
+   "state": "IN",
+   "rank": 384,
    "years": [
     "2026-27"
    ]
   },
   {
-   "leaid": "4841100",
-   "name": "SPRING BRANCH ISD",
+   "leaid": "1300930",
+   "name": "Catoosa County",
+   "state": "GA",
+   "rank": 385,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "4500900",
+   "name": "Anderson 05",
+   "state": "SC",
+   "rank": 386,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "4700001",
+   "name": "Hamblen County",
+   "state": "TN",
+   "rank": 390,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "4700300",
+   "name": "Blount County",
+   "state": "TN",
+   "rank": 392,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "4700330",
+   "name": "Bradley County",
+   "state": "TN",
+   "rank": 393,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "4503510",
+   "name": "Spartanburg 02",
+   "state": "SC",
+   "rank": 395,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "4503630",
+   "name": "Spartanburg 06",
+   "state": "SC",
+   "rank": 397,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "4502550",
+   "name": "Kershaw 01",
+   "state": "SC",
+   "rank": 404,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "4503600",
+   "name": "Spartanburg 05",
+   "state": "SC",
+   "rank": 405,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "1812360",
+   "name": "MSD Warren Township",
+   "state": "IN",
+   "rank": 406,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "3703270",
+   "name": "Nash County Public Schools",
+   "state": "NC",
+   "rank": 407,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "4500780",
+   "name": "Anderson 01",
+   "state": "SC",
+   "rank": 409,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "1800360",
+   "name": "Bartholomew Con School Corp",
+   "state": "IN",
+   "rank": 410,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "5103390",
+   "name": "Rockingham County Public Schools",
+   "state": "VA",
+   "rank": 411,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "1803750",
+   "name": "Franklin Township Com Sch Corp",
+   "state": "IN",
+   "rank": 414,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "1812720",
+   "name": "MSD Washington Township",
+   "state": "IN",
+   "rank": 415,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "1807410",
+   "name": "New Albany-Floyd Co Con Sch",
+   "state": "IN",
+   "rank": 417,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "1808760",
+   "name": "Penn-Harris-Madison School Corp",
+   "state": "IN",
+   "rank": 418,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "5104020",
+   "name": "Williamsburg-James City County Public Schools",
+   "state": "VA",
+   "rank": 420,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "4503910",
+   "name": "Orangeburg",
+   "state": "SC",
+   "rank": 423,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "5101320",
+   "name": "Fauquier County Public Schools",
+   "state": "VA",
+   "rank": 424,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "1800270",
+   "name": "Avon Community School Corp",
+   "state": "IN",
+   "rank": 427,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "1803270",
+   "name": "Elkhart Community Schools",
+   "state": "IN",
+   "rank": 428,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "1808910",
+   "name": "MSD Pike Township",
+   "state": "IN",
+   "rank": 429,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "1803940",
+   "name": "Greater Clark County Schools",
+   "state": "IN",
+   "rank": 430,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "3702680",
+   "name": "Lincoln County Schools",
+   "state": "NC",
+   "rank": 431,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "1807650",
+   "name": "Noblesville Schools",
+   "state": "IN",
+   "rank": 432,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "3700480",
+   "name": "Burke County Schools",
+   "state": "NC",
+   "rank": 433,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "1804320",
+   "name": "School City of Hammond",
+   "state": "IN",
+   "rank": 434,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "1801020",
+   "name": "Brownsburg Community School Corp",
+   "state": "IN",
+   "rank": 435,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "1800630",
+   "name": "Monroe County Community Sch Corp",
+   "state": "IN",
+   "rank": 436,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "2105730",
+   "name": "Warren County",
+   "state": "KY",
+   "rank": 439,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "3700720",
+   "name": "Chapel Hill-Carrboro City Schools",
+   "state": "NC",
+   "rank": 440,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "4821150",
+   "name": "GOOSE CREEK CISD",
    "state": "TX",
-   "rank": 375,
+   "rank": 443,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "1802850",
+   "name": "East Allen County Schools",
+   "state": "IN",
+   "rank": 444,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "1813080",
+   "name": "Westfield-Washington Schools",
+   "state": "IN",
+   "rank": 446,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "5100300",
+   "name": "Augusta County Public Schools",
+   "state": "VA",
+   "rank": 447,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "3703990",
+   "name": "Rockingham County Schools",
+   "state": "NC",
+   "rank": 448,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "3703570",
+   "name": "Pender County Schools",
+   "state": "NC",
+   "rank": 449,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "3700580",
+   "name": "Caldwell County Schools",
+   "state": "NC",
+   "rank": 456,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "3705020",
+   "name": "Wilson County Schools",
+   "state": "NC",
+   "rank": 457,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "4819560",
+   "name": "FORNEY ISD",
+   "state": "TX",
+   "rank": 470,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "1000080",
+   "name": "Appoquinimink School District",
+   "state": "DE",
+   "rank": 482,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "2103720",
+   "name": "Madison County",
+   "state": "KY",
+   "rank": 486,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "4807440",
+   "name": "ABILENE ISD",
+   "state": "TX",
+   "rank": 487,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "2101470",
+   "name": "Daviess County",
+   "state": "KY",
+   "rank": 489,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "1000680",
+   "name": "Indian River School District",
+   "state": "DE",
+   "rank": 501,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "4812180",
+   "name": "BURLESON ISD",
+   "state": "TX",
+   "rank": 505,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "1001240",
+   "name": "Brandywine School District",
+   "state": "DE",
+   "rank": 509,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "4837860",
+   "name": "ROSCOE COLLEGIATE ISD",
+   "state": "TX",
+   "rank": 510,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "4819830",
+   "name": "FRENSHIP ISD",
+   "state": "TX",
+   "rank": 512,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "4816620",
+   "name": "DEL VALLE ISD",
+   "state": "TX",
+   "rank": 513,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "4812810",
+   "name": "CANYON ISD",
+   "state": "TX",
+   "rank": 514,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "4817640",
+   "name": "DUNCANVILLE ISD",
+   "state": "TX",
+   "rank": 515,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "4822470",
+   "name": "HARLANDALE ISD",
+   "state": "TX",
+   "rank": 516,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "4817850",
+   "name": "EAST CENTRAL ISD",
+   "state": "TX",
+   "rank": 517,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "5400060",
+   "name": "Berkeley County Schools",
+   "state": "WV",
+   "rank": 518,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "4830600",
+   "name": "MIDLOTHIAN ISD",
+   "state": "TX",
+   "rank": 519,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "4844730",
+   "name": "WAXAHACHIE ISD",
+   "state": "TX",
+   "rank": 520,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "4811190",
+   "name": "BRAZOSPORT ISD",
+   "state": "TX",
+   "rank": 521,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "4810710",
+   "name": "BOERNE ISD",
+   "state": "TX",
+   "rank": 522,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "4800292",
+   "name": "HARMONY PUBLIC SCHOOLS - NORTH TEXAS",
+   "state": "TX",
+   "rank": 523,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "4826470",
+   "name": "LAKE TRAVIS ISD",
+   "state": "TX",
+   "rank": 524,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "4824030",
+   "name": "HUNTSVILLE ISD",
+   "state": "TX",
+   "rank": 525,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "4839990",
+   "name": "SHELDON ISD",
+   "state": "TX",
+   "rank": 526,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "4824100",
+   "name": "HUTTO ISD",
+   "state": "TX",
+   "rank": 527,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "4828290",
+   "name": "LOS FRESNOS CISD",
+   "state": "TX",
+   "rank": 528,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "4814430",
+   "name": "CLINT ISD",
+   "state": "TX",
+   "rank": 529,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "4838220",
+   "name": "ROYSE CITY ISD",
+   "state": "TX",
+   "rank": 530,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "5400930",
+   "name": "Monongalia County Schools",
+   "state": "WV",
+   "rank": 531,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "5400180",
+   "name": "Cabell County Schools",
+   "state": "WV",
+   "rank": 532,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "5401620",
+   "name": "Wood County Schools",
+   "state": "WV",
+   "rank": 533,
+   "years": [
+    "2026-27"
+   ]
+  },
+  {
+   "leaid": "5401230",
+   "name": "Raleigh County Schools",
+   "state": "WV",
+   "rank": 534,
    "years": [
     "2026-27"
    ]

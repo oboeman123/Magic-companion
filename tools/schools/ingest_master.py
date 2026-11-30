@@ -4,7 +4,7 @@ break_start,break_end,label,source_url,date_checked) into tools/schools/calendar
 calendar files, verified:"aggregator" because the sheet is built from published calendar pages)."""
 import csv, json, sys, os, collections
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-rows = list(csv.DictReader(open(sys.argv[1], newline='', encoding='utf-8-sig')))
+rows = [r for f in sys.argv[1:] for r in csv.DictReader(open(f, newline='', encoding='utf-8-sig'))]   # any number of sheets (one per school year)
 by = collections.defaultdict(list)
 for r in rows: by[(r['Leaid'].strip().zfill(7), r['school_year'].strip())].append(r)
 out = {}
