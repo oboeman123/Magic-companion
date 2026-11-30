@@ -13,9 +13,31 @@ reported separately for Florida (all years nearly complete) and the rest (covera
 import json, glob, os, datetime as dt, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 D = {d['leaid']: d for d in json.load(open(os.path.join(ROOT, 'tools/schools/districts.json')))}
-cal = {}
+cal, conflicts = {}, []
+STRICT = ('spring', 'thanksgiving', 'winter')   # existing dates for these win; other sources only add the extra breaks (fall, midwinter, holidays)
+def usable(r): return r and not r.get('missing') and r.get('first') and r.get('last')
+def merge_year(lid, y, old, new):
+    if not usable(new): return old if old is not None else new
+    if not usable(old): return new
+    if new.get('verified') is True and old.get('verified') is not True: return new   # an official read beats an aggregator, whatever the file order
+    if old.get('verified') is True: return old        # read from the district's own document: never overridden
+    m = json.loads(json.dumps(old)); have = {(o['start'], o['end']) for o in m['off']}
+    for o in new['off']:
+        if o['type'] in STRICT:
+            if any(p['type'] == o['type'] for p in m['off']):
+                p = next(p for p in m['off'] if p['type'] == o['type'])
+                if abs((dt.date.fromisoformat(p['start']) - dt.date.fromisoformat(o['start'])).days) > 3: conflicts.append({'leaid': lid, 'year': y, 'type': o['type'], 'a': [p['start'], p['end']], 'b': [o['start'], o['end']]})
+                continue
+        elif (o['start'], o['end']) in have: continue
+        elif any(p['start'] <= o['end'] and o['start'] <= p['end'] for p in m['off']): continue   # overlaps a break we already have
+        m['off'].append(o)
+    m['off'].sort(key=lambda o: o['start']); m['sources'] = [old.get('source'), new.get('source')]
+    return m
 for f in sorted(glob.glob(os.path.join(ROOT, 'tools/schools/calendars/*.json'))):
-    cal.update(json.load(open(f)))
+    for lid, v in json.load(open(f)).items():
+        if lid not in cal: cal[lid] = v; continue
+        for y, r in (v.get('years') or {}).items():
+            cal[lid].setdefault('years', {})[y] = merge_year(lid, y, cal[lid]['years'].get(y), r)
 d0, d1 = dt.date(2025, 7, 1), dt.date(2027, 8, 31)
 days = [d0 + dt.timedelta(n) for n in range((d1 - d0).days + 1)]
 iso = lambda d: d.isoformat()
@@ -75,5 +97,6 @@ for y in ('2025-26', '2026-27'):
     ver = [l for l in ds if out[l]['years'][y].get('verified') is True]
     cov['byYear'][y] = {'districts': len(ds), 'verified': len(ver), 'weightShare': round(sum(D[l]['weight'] for l in ds) / tot_w, 3), 'flDistricts': sum(1 for l in ds if out[l]['state'] == 'FL')}
 cov['missing'] = sorted([{'leaid': l, 'name': x['name'], 'state': x['state'], 'rank': x['weight_rank'], 'years': sorted(out[l]['years']) if l in out else []} for l, x in D.items() if l not in out or len(out[l]['years']) < 2], key=lambda r: r['rank'])[:300]
+cov['conflicts'] = conflicts[:200]; cov['conflictCount'] = len(conflicts)
 json.dump(cov, open(os.path.join(ROOT, 'data/schools/coverage.json'), 'w'), indent=1)
 print(json.dumps(cov['byYear']), len(out), 'districts with calendars')
