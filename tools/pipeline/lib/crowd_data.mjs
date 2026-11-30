@@ -101,5 +101,5 @@ export function schoolInput(share, d) {
   if (!share) return null;
   const i = U.dnum(d) - U.dnum(share.from);
   if (i < 0 || i >= share.days || share.fl[i] == null) return null;
-  return { fl: share.fl[i], oth: share.oth[i], cov: share.othCov[i] };
+  return { fl: share.fl[i], oth: share.oth[i], cov: share.othCov[i], adj: share.adj ? share.adj[i] : null, one: share.one ? share.one[i] : null };
 }
