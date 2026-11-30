@@ -1,0 +1,174 @@
+{
+ "generated": "2026-11-30",
+ "note": "Isolated single weekday student days off for >=3% of the weighted districts but < 50% (not a national holiday): local days that may lift attendance. Also expect bridge effects the day before/after.",
+ "days": [
+  {
+   "date": "2027-01-29",
+   "dow": "Fri",
+   "share": 0.0565,
+   "top": [
+    "Chicago Public Schools Dist 299 (IL)",
+    "Philadelphia City SD (PA)",
+    "Saint Paul Public Schools (MN)",
+    "Minneapolis Public School District (MN)",
+    "Akron City (OH)",
+    "Ascension Parish (LA)"
+   ],
+   "districts": 12
+  },
+  {
+   "date": "2027-03-01",
+   "dow": "Mon",
+   "share": 0.0416,
+   "top": [
+    "HILLSBOROUGH (FL)",
+    "Cincinnati Public Schools (OH)",
+    "Woodbridge Township School District (NJ)",
+    "Rockford SD 205 (IL)",
+    "Harford County Public Schools (MD)",
+    "Valley View CUSD 365U (IL)"
+   ],
+   "districts": 9
+  },
+  {
+   "date": "2027-03-09",
+   "dow": "Tue",
+   "share": 0.0371,
+   "top": [
+    "Montgomery County Public Schools (MD)",
+    "Bridgeport School District (CT)",
+    "Waterbury School District (CT)",
+    "Anne Arundel County Public Schools (MD)",
+    "Chesterfield County Public Schools (VA)",
+    "Howard County Public Schools (MD)"
+   ],
+   "districts": 18
+  },
+  {
+   "date": "2027-03-10",
+   "dow": "Wed",
+   "share": 0.1979,
+   "top": [
+    "MIAMI-DADE (FL)",
+    "BROWARD (FL)",
+    "Philadelphia City SD (PA)",
+    "PALM BEACH (FL)",
+    "Fairfax County Public Schools (VA)",
+    "Newark Public School District (NJ)"
+   ],
+   "districts": 49
+  },
+  {
+   "date": "2027-03-15",
+   "dow": "Mon",
+   "share": 0.039,
+   "top": [
+    "DeKalb County (GA)",
+    "Fulton County (GA)",
+    "Anoka-Hennepin School District (MN)",
+    "Forsyth County (GA)",
+    "Charleston 01 (SC)",
+    "Allentown City SD (PA)"
+   ],
+   "districts": 25
+  },
+  {
+   "date": "2027-03-26",
+   "dow": "Fri",
+   "share": 0.1761,
+   "top": [
+    "POLK (FL)",
+    "PINELLAS (FL)",
+    "DUVAL (FL)",
+    "Boston (MA)",
+    "MANATEE (FL)",
+    "ST. JOHNS (FL)"
+   ],
+   "districts": 112
+  },
+  {
+   "date": "2027-04-12",
+   "dow": "Mon",
+   "share": 0.0394,
+   "top": [
+    "Chicago Public Schools Dist 299 (IL)",
+    "Montgomery County Public Schools (MD)",
+    "Loudoun County Public Schools (VA)",
+    "Waukegan CUSD 60 (IL)",
+    "Champaign CUSD 4 (IL)",
+    "CLEAR CREEK ISD (TX)"
+   ],
+   "districts": 10
+  },
+  {
+   "date": "2027-04-16",
+   "dow": "Fri",
+   "share": 0.0927,
+   "top": [
+    "HILLSBOROUGH (FL)",
+    "Philadelphia City SD (PA)",
+    "LAKE (FL)",
+    "Prince William County Public Schools (VA)",
+    "MARION (FL)",
+    "SARASOTA (FL)"
+   ],
+   "districts": 24
+  },
+  {
+   "date": "2027-04-23",
+   "dow": "Fri",
+   "share": 0.0657,
+   "top": [
+    "ORANGE (FL)",
+    "PINELLAS (FL)",
+    "Huntsville City (AL)",
+    "Shelby County (AL)",
+    "NORTHSIDE ISD (TX)",
+    "Dublin City (OH)"
+   ],
+   "districts": 33
+  },
+  {
+   "date": "2027-04-30",
+   "dow": "Fri",
+   "share": 0.0413,
+   "top": [
+    "Milwaukee School District (WI)",
+    "Anoka-Hennepin School District (MN)",
+    "Jefferson County (KY)",
+    "Birmingham City (AL)",
+    "Madison County (AL)",
+    "Union County Public Schools (NC)"
+   ],
+   "districts": 48
+  },
+  {
+   "date": "2027-05-17",
+   "dow": "Mon",
+   "share": 0.0463,
+   "top": [
+    "Fairfax County Public Schools (VA)",
+    "Wake County Schools (NC)",
+    "Montgomery County Public Schools (MD)",
+    "Prince George's County Public Schools (MD)",
+    "Prince William County Public Schools (VA)",
+    "Baltimore County Public Schools (MD)"
+   ],
+   "districts": 15
+  },
+  {
+   "date": "2027-05-31",
+   "dow": "Mon",
+   "share": 0.3729,
+   "top": [
+    "MIAMI-DADE (FL)",
+    "Chicago Public Schools Dist 299 (IL)",
+    "Philadelphia City SD (PA)",
+    "Fairfax County Public Schools (VA)",
+    "Newark Public School District (NJ)",
+    "Boston (MA)"
+   ],
+   "districts": 158
+  }
+ ]
+}

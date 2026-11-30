@@ -217,6 +217,8 @@
     if (sh && sh.fl != null) {
       x.schoolFL = clamp(sh.fl, 0, 1);
       if (sh.oth != null && sh.cov >= 0.15) x.schoolOth = clamp(sh.oth, 0, 1);
+      if (sh.adj != null) x.schoolAdj = clamp(sh.adj, 0, 1);   // in session, but next/previous weekday is a short break (people extend long weekends)
+      if (sh.one != null) x.schoolOne = clamp(sh.one, 0, 1);   // isolated single weekday off (long weekends, local one-off days)
     } else if (!covered && (ev.flOut || ev.otherOut)) x.school = clamp(ev.flOut / 8 + ev.otherOut / 16, 0, 1);
     var ly = inputs.lastYear;
     if (ly) {

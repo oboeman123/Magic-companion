@@ -35,3 +35,10 @@ Rebuild: `python3 tools/schools/ingest_master.py <csv>` then `python3 tools/scho
 Master sheets are now one file per school year (`master_sheet_2025_26.csv`: 656 districts, 392 weighted ones = 83% of weight incl. all 40 Florida districts;
 `master_sheet_2026_27.csv`: 2,239 districts, 528 weighted = 94%). Back-test with both years: still neutral. Fitted school coefficients are small
 (+0.02..+0.05 log-units for Florida share vs +0.15 for the existing spring-break tag): the last-year same-day feature and the holiday tags already carry most of the calendar effect.
+
+## Bridge days and local one-off days (Nov 30 2026)
+`school_share.json` also carries `adj` (weight share of districts in session whose previous/next weekday is a short break of <=3 weekdays: Tuesday after a Monday off,
+Thursday before a Friday off, Friday before a Monday off) and `one` (share on an isolated single weekday off). `MC.crowd` reads them as `schoolAdj` / `schoolOne`.
+`watch.json` lists upcoming local one-off days (3-50% of weight, not national holidays), e.g. Orange County Fri 2027-04-23.
+Actual crowds (Queue-Times, z-scores within park): Tuesday after a Monday off ran about +0.56 sd above an ordinary Tuesday (n=28 park-days); Monday off itself -0.53;
+Friday before a Monday off ~0. Back-test: still neutral overall (few bridge events in 15 months), so the feature is wired in and the nightly refit keeps it only if it helps.

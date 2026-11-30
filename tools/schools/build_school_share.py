@@ -73,6 +73,33 @@ for lid, v in out.items():
             if d < dt.date.fromisoformat(next(r['first'] for y, r in v['years'].items() if sy(d) == y)) or d > dt.date.fromisoformat(next(r['last'] for y, r in v['years'].items() if sy(d) == y)): flag[d] = True
             else: flag[d] = bool(flag.get(fri, False) and flag.get(mon, False)) or (flag.get(fri, False) and d.weekday() == 5) or (flag.get(mon, False) and d.weekday() == 6)
     rec[lid] = flag
+# ---- bridge / isolated-day features ----
+# block = maximal run of consecutive recess days; wk = weekdays in it. 'one' = district is on a single isolated weekday off (wk == 1);
+# 'adj' = district is in session but the day before/after is recess of a SHORT block (wk <= 3): a long weekend people may extend.
+blk = {}
+for lid, flag in rec.items():
+    b = {}
+    ds = sorted(flag)
+    i = 0
+    while i < len(ds):
+        if not flag[ds[i]]: i += 1; continue
+        j = i
+        while j + 1 < len(ds) and flag[ds[j + 1]] and (ds[j + 1] - ds[j]).days == 1: j += 1
+        wk = sum(1 for k in range(i, j + 1) if ds[k].weekday() < 5)
+        for k in range(i, j + 1): b[ds[k]] = wk
+        i = j + 1
+    blk[lid] = b
+def one_adj(lid, d):
+    flag, b = rec[lid], blk[lid]
+    if d not in flag: return None, None
+    if flag[d]: return (1 if b.get(d, 99) == 1 and d.weekday() < 5 else 0), 0
+    one = 0
+    nxt = d + dt.timedelta(1)
+    while nxt.weekday() >= 5: nxt += dt.timedelta(1)          # next weekday (Fri -> Mon, Sat/Sun -> Mon)
+    prv = d - dt.timedelta(1)
+    while prv.weekday() >= 5: prv -= dt.timedelta(1)          # previous weekday (Mon -> Fri)
+    adj = 1 if any(flag.get(n, False) and b.get(n, 99) <= 3 for n in (nxt, prv)) else 0
+    return one, adj
 share = {'from': iso(d0), 'days': len(days), 'fl': [], 'oth': [], 'othCov': [], 'all': []}
 for d in days:
     n = {k: [0.0, 0.0] for k in ('fl', 'oth')}
@@ -86,6 +113,13 @@ for d in days:
     share['oth'].append(round(n['oth'][0] / n['oth'][1], 3) if n['oth'][1] else None)
     share['othCov'].append(round(n['oth'][1] / oth_w, 3))
     a_w = n['fl'][1] + n['oth'][1]
+    ow = aw = cw = 0.0
+    for lid in rec:
+        o, a = one_adj(lid, d)
+        if o is None: continue
+        w = out[lid]['weight']; cw += w; ow += w * o; aw += w * a
+    share.setdefault('one', []).append(round(ow / cw, 4) if cw else None)
+    share.setdefault('adj', []).append(round(aw / cw, 4) if cw else None)
     share['all'].append(round((n['fl'][0] + n['oth'][0]) / a_w, 3) if a_w else None)
 os.makedirs(os.path.join(ROOT, 'data/schools'), exist_ok=True)
 json.dump(share, open(os.path.join(ROOT, 'data/schools/school_share.json'), 'w'), separators=(',', ':'))
@@ -100,3 +134,17 @@ cov['missing'] = sorted([{'leaid': l, 'name': x['name'], 'state': x['state'], 'r
 cov['conflicts'] = conflicts[:200]; cov['conflictCount'] = len(conflicts)
 json.dump(cov, open(os.path.join(ROOT, 'data/schools/coverage.json'), 'w'), indent=1)
 print(json.dumps(cov['byYear']), len(out), 'districts with calendars')
+
+# ---- watch list: upcoming isolated weekday-offs by sizeable districts that most others do NOT share (local one-off days) ----
+watch = []
+today = dt.date.today()
+for i, d in enumerate(days):
+    if d < today or d > dt.date(2027, 7, 31) or share['one'][i] is None or d.weekday() >= 5: continue
+    if share['one'][i] >= 0.5: continue          # national holiday, widely shared
+    offs = [(out[l]['weight'], out[l]['name'], out[l]['state']) for l in rec if rec[l].get(d) and blk[l].get(d, 99) == 1]
+    tw = sum(w for w, _, _ in offs)
+    if share['one'][i] >= 0.03:
+        offs.sort(reverse=True)
+        watch.append({'date': iso(d), 'dow': d.strftime('%a'), 'share': share['one'][i], 'top': [f'{n} ({s})' for _, n, s in offs[:6]], 'districts': len(offs)})
+json.dump({'generated': dt.date.today().isoformat(), 'note': 'Isolated single weekday student days off for >=3% of the weighted districts but < 50% (not a national holiday): local days that may lift attendance. Also expect bridge effects the day before/after.', 'days': watch}, open(os.path.join(ROOT, 'data/schools/watch.json'), 'w'), indent=1)
+print(len(watch), 'watch days')
