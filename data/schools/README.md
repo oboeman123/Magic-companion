@@ -26,7 +26,7 @@ The airport's monthly passenger seasonality (Mar highest ~5.3M, Sep lowest ~4.0M
 Back-test with the new weights: unchanged (neutral), so the shipped crowd model is unchanged.
 
 ## Source of record (Nov 30 2026)
-Only the owner's master sheet (`master_sheet_2026_27.csv`, 2,239 districts, 2026-27) now feeds `school_breaks.json` and
+Only the owner's master sheet (`master_sheet.csv`, 2,239 districts, 2026-27 plus 99 districts for 2025-26) now feeds `school_breaks.json` and
 `school_share.json`; the earlier hand-collected calendars were moved to `tools/schools/calendars_archive/` (not read).
-528 of the 534 weighted districts are covered (93.6% of weight, 40 in Florida); 2025-26 is no longer included.
+528 of the 534 weighted districts are covered (93.6% of weight, 40 in Florida); 2025-26 (added Nov 30): 99 districts, 75 of the weighted ones (43% of weight, 19 in Florida).
 Rebuild: `python3 tools/schools/ingest_master.py <csv>` then `python3 tools/schools/build_school_share.py`.
