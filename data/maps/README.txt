@@ -1,5 +1,5 @@
-park_<mk|ep|hs|ak>.json - Magic Companion park map data (built 2026-11-29 by tools/build_park_maps.py).
-OSM data timestamp(s): 2026-11-29T15:35:25Z, 2026-11-29T15:36:27Z, 2026-11-29T15:37:33Z
+park_<mk|ep|hs|ak>.json - Magic Companion park map data (built 2026-12-06 by tools/build_park_maps.py).
+OSM data timestamp(s): 2026-12-06T17:29:21Z, 2026-12-06T17:30:20Z, 2026-12-06T17:31:21Z, 2026-12-06T17:32:20Z
 
 These files are a Derivative Database of OpenStreetMap data, (c) OpenStreetMap contributors,
 made available under the Open Database License (ODbL) 1.0: https://opendatacommons.org/licenses/odbl/1-0/
