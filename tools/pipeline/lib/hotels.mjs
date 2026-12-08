@@ -1,6 +1,6 @@
 /* Disney resort room prices as a crowd signal. Input: data/hotels/rates.csv (columns in rates_template.csv): what a fixed
  * room (e.g. Pop Century standard view, 2 adults) quoted for each stay night on the day it was looked up.
- * A night's signal = its price relative to the median of nearby nights from the SAME lookup (like the Lightning Lane price signal);
+ * A night's signal = its price relative to the median of nearby nights from the SAME lookup and the SAME resort/room (several resorts are averaged) (like the Lightning Lane price signal);
  * 'available = no' (sold out) counts as +0.35. Only look-ups made 1-60 days before the stay are used, so the signal can be
  * known in advance. Returns {date: rel} with rel in log units (positive = pricier/fuller than nearby nights). */
 import fs from "node:fs";
@@ -11,10 +11,10 @@ export function loadHotels(file = path.join(DATA, "hotels", "rates.csv")) {
   const rows = fs.readFileSync(file, "utf8").split(/\r?\n/).filter(Boolean), head = rows.shift().split(",").map(s => s.trim());
   const ix = k => head.indexOf(k), bySeen = {};
   for (const line of rows) {
-    const c = line.split(","), seen = c[ix("seen_on")], d = c[ix("stay_date")], rate = parseFloat(c[ix("nightly_rate_usd")]), avail = (c[ix("available")] || "").toLowerCase();
+    const c = line.split(","), grp = [c[ix("resort")], c[ix("room_type")], c[ix("adults")]].join("|"), seen = c[ix("seen_on")], d = c[ix("stay_date")], rate = parseFloat(c[ix("nightly_rate_usd")]), avail = (c[ix("available")] || "").toLowerCase();
     if (!seen || !d) continue;
     const lead = (Date.parse(d) - Date.parse(seen)) / 864e5; if (lead < 1 || lead > 60) continue;
-    (bySeen[seen] = bySeen[seen] || {})[d] = avail === "no" ? null : (isFinite(rate) ? rate : undefined);
+    (bySeen[seen + "#" + grp] = bySeen[seen + "#" + grp] || {})[d] = avail === "no" ? null : (isFinite(rate) ? rate : undefined);
   }
   const out = {};
   for (const [seen, days] of Object.entries(bySeen)) {

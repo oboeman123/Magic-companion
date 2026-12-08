@@ -94,6 +94,14 @@ jobs:
         timeout-minutes: 5
         run: node tools/pipeline/ap_blockouts.mjs
 
+      - name: Weekly resort price snapshot (crowd signal; unofficial public source)
+        if: steps.when.outputs.weekly == 'true'
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          PIPELINE_CONTACT: ${{ github.server_url }}/${{ github.repository }}
+        run: node tools/pipeline/hotel_rates.mjs
+
       - name: Weekly dining refresh (about 15 minutes)
         if: steps.when.outputs.weekly == 'true'
         continue-on-error: true
