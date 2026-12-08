@@ -202,7 +202,7 @@
     if (sc.party) x.party = 1;
     else if (sc.known) x.hours = clamp(sc.len - typ, -5, 4);
     // EPCOT festivals (Food & Wine, Holidays, Arts, Flower & Garden): weekends during a festival run busier (locals and day-trippers come for the booths and concerts)
-    if (ev.festival && (dw === 6 || dw === 0)) x.festWknd = 1; else if (ev.festival && dw === 5) x.festWknd = 0.5;
+    if (ev.festival && (dw === 6 || dw === 0)) x.festWknd = 1; else if (ev.festival && dw === 5) x.festWknd = 0.75;
     if (sc.afterHours) x.afterHours = 1;
     if (sc.extEvening) x.extEve = 1;
     if (inputs.ll && inputs.ll.multi && inputs.ll.median10) x.llRel = clamp(Math.log(inputs.ll.multi / inputs.ll.median10), -0.35, 0.35);
