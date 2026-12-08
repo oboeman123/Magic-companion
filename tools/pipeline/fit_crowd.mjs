@@ -132,7 +132,7 @@ async function main() {
   const priors = readJson(priorsFile); if (!priors) throw new Error("data/crowd_priors.json missing");
   const base = Object.assign({}, priors, { fitted: null, calibration: {} });
   if (priors.levels && priors.priorCuts) for (const p of PARK_KEYS) base.levels[p] = Object.assign({}, priors.levels[p], { cuts: priors.priorCuts[p] });
-  const cal = loadCalendar(), sched = loadSchedules(), events = readJson(path.join(DATA, "events.json"), []), share = process.env.NO_SCHOOLS ? null : readJson(path.join(DATA, "schools", "school_share.json"), null), ap = readJson(path.join(DATA, "ap_blockouts.json"), null);
+  const cal = loadCalendar(), sched = loadSchedules(), events = readJson(path.join(DATA, "events.json"), []).filter(e => !(process.env.NO_FEST && e.type === "festival")), share = process.env.NO_SCHOOLS ? null : readJson(path.join(DATA, "schools", "school_share.json"), null), ap = readJson(path.join(DATA, "ap_blockouts.json"), null);
   if (!cal.mk || Object.keys(cal.mk).length < 400) { warn("fit_crowd: not enough Queue-Times history in the cache; nothing to do"); return { skipped: true }; }
   const from = arg("from", addDays(today(), -480)), to = arg("to", null);
   const bt = runBacktest({ priors: base, cal, sched, events, share, ap, from, to, variants: VARIANTS });

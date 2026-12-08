@@ -147,7 +147,7 @@
   /* ---------------- calendar: explicit events (events-2026-2027.json) ---------------- */
   var FL_DISTRICTS = /orange|ocps|osceola|seminole|polk|lake county|hillsborough|broward|miami-dade/i;
   function eventInfo(ds, park, events) {
-    var out = { flOut: 0, otherOut: 0, flNames: [], party: false, partyName: null, extra: [] };
+    var out = { flOut: 0, otherOut: 0, flNames: [], party: false, partyName: null, festival: null, extra: [] };
     if (!events || !events.length) return out;
     var P_ = park.toUpperCase();
     for (var i = 0; i < events.length; i++) {
@@ -160,6 +160,7 @@
         if (md >= "12-18" || md <= "01-05") continue; // winter break is in the rule tags
         if (FL_DISTRICTS.test(ev.name)) { out.flOut++; out.flNames.push(ev.name.split(":")[0]); } else out.otherOut++;
       } else if (ev.type === "party_night") { out.party = true; out.partyName = ev.name; }
+      else if (ev.type === "festival") out.festival = ev.name;
       else if (ev.type === "sports_event" || ev.type === "rundisney") out.extra.push(ev.name);
     }
     return out;
@@ -200,6 +201,8 @@
     if (!sc.known && ev.party) sc.party = true; // beyond the published schedule, fall back to the events file
     if (sc.party) x.party = 1;
     else if (sc.known) x.hours = clamp(sc.len - typ, -5, 4);
+    // EPCOT festivals (Food & Wine, Holidays, Arts, Flower & Garden): weekends during a festival run busier (locals and day-trippers come for the booths and concerts)
+    if (ev.festival && (dw === 6 || dw === 0)) x.festWknd = 1; else if (ev.festival && dw === 5) x.festWknd = 0.5;
     if (sc.afterHours) x.afterHours = 1;
     if (sc.extEvening) x.extEve = 1;
     if (inputs.ll && inputs.ll.multi && inputs.ll.median10) x.llRel = clamp(Math.log(inputs.ll.multi / inputs.ll.median10), -0.35, 0.35);
@@ -277,6 +280,7 @@
     var sc = fx.meta.sched, ev = fx.meta.ev, w = (inputs && inputs.weather) || {};
     if (key === "party") return "Party night: " + PARK_NAME[park] + " closes " + fmtHour(sc.close) + " for day guests";
     if (key === "hours") return (fx.x.hours > 0 ? "Long hours (" : "Short hours (") + fmtHour(sc.open) + "–" + fmtHour(sc.close) + ")" + (sc.earlyClose ? " — early close" : "");
+    if (key === "festWknd") return "Festival weekend at EPCOT (" + (ev.festival || "festival") + ")";
     if (key === "extEve") return "Extended Evening for resort guests";
     if (key === "afterHours") return "After Hours event tonight";
     if (key === "llRel") return "Lightning Lane price " + (fx.x.llRel > 0 ? "higher" : "lower") + " than nearby days";
