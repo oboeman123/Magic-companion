@@ -28,11 +28,11 @@ import { spawnSync } from "node:child_process";
 import { ROOT, DATA, CACHE, PARK_KEYS, PARK_NAME, TPW_IDS, httpGet, local, today as todayFn, addDays, dayDiff, readJson, writeJson, writeText, log, warn, fail, runLog, mean, median, round, exists, getJson } from "./lib/util.mjs";
 import { refreshCalendar, loadCalendar, loadSnapshots, live as qtLive } from "./lib/qt.mjs";
 import { refreshSchedules, loadSchedules, historyDaily, dayValue, hasKey, historyBudget, liveData } from "./lib/tpw.mjs";
-import { C, buildTruth, rankForecast, lastYearInput, inputsFor, priceMaps } from "./lib/crowd_data.mjs";
+import { C, buildTruth, rankForecast, lastYearInput, inputsFor, priceMaps, loadWx } from "./lib/crowd_data.mjs";
 import { explainMisses, errorPatterns } from "./lib/explain.mjs";
 import { loadHotels } from "./lib/hotels.mjs";
 
-const U = C.util;
+const U = C.util; const clamp01 = v => Math.min(1, Math.max(0, v));
 const argv = process.argv.slice(2), arg = (k, d) => { const i = argv.indexOf("--" + k); return i >= 0 ? argv[i + 1] : d; };
 const OFFLINE = argv.includes("--offline");
 const TODAY = arg("today", todayFn());
@@ -197,7 +197,7 @@ async function stepScore() {
   if (y1.n) notes.scores.push(`Day-before forecasts, last 30 days: n=${y1.n}, within one level ${Math.round(y1.hit1 * 100)}%, MAE ${y1.maeLevels} levels / ${y1.maeMinutes} min, bias ${y1.biasPct}%${y1.spearman != null ? ", Spearman " + y1.spearman : ""}`);
   else notes.scores.push("No issued day-before forecast has an actual yet (the archive starts with the first nightly run), so there is nothing to score.");
   if (y1.n < 60) {   // early days: a clearly-labelled hindcast of the current model (not issued, not part of the scorecard)
-    const sched = loadSchedules(), ctx = { cal, sched, events, share: readJson(path.join(DATA, "schools", "school_share.json"), null), ap: readJson(path.join(DATA, "ap_blockouts.json"), null), hotels: loadHotels(), prices: priceMaps(sched) }, rows = [];
+    const sched = loadSchedules(), ctx = { cal, sched, events, share: readJson(path.join(DATA, "schools", "school_share.json"), null), ap: readJson(path.join(DATA, "ap_blockouts.json"), null), hotels: loadHotels(), wx: loadWx(), prices: priceMaps(sched) }, rows = [];
     for (const d of Object.keys(actuals).filter(d => dayDiff(YDAY, d) < 14)) for (const park of PARK_KEYS) {
       const a = actuals[d][park]; if (!a) continue;
       const f = C.dayForecast(park, d, inputsFor(park, d, ctx, 1, { lastYear: lastYearInput(park, d, truth, sched, cal, addDays(d, -1)) || undefined }), priors);
@@ -208,7 +208,7 @@ async function stepScore() {
   }
   for (const m of (card.vsActuals[1][30].misses || [])) notes.abnormal.push(`Crowd far off forecast: ${m}`);
   try {   // why the misses happened, and day types that are consistently off (see lib/explain.mjs)
-    const sched = loadSchedules(), xctx = { cal, sched, events, share: readJson(path.join(DATA, "schools", "school_share.json"), null), ap: readJson(path.join(DATA, "ap_blockouts.json"), null), hotels: loadHotels(), prices: priceMaps(sched) };
+    const sched = loadSchedules(), xctx = { cal, sched, events, share: readJson(path.join(DATA, "schools", "school_share.json"), null), ap: readJson(path.join(DATA, "ap_blockouts.json"), null), hotels: loadHotels(), wx: loadWx(), prices: priceMaps(sched) };
     notes.explain = explainMisses(rowsFor(1, 30), xctx, priors, p => PARK_NAME[p]);
     notes.patterns = errorPatterns(rowsFor(1, 90), xctx, priors, p => PARK_NAME[p]);
   } catch (e) { warn("explain: " + e.message); }
@@ -329,7 +329,7 @@ async function stepLands() {
 /* ---------------- 9. forecast ---------------- */
 async function stepForecast() {
   const cal = loadCalendar(), sched = loadSchedules(), truth = buildTruth(cal);
-  const ctx = { cal, sched, events, share: readJson(path.join(DATA, "schools", "school_share.json"), null), ap: readJson(path.join(DATA, "ap_blockouts.json"), null), hotels: loadHotels(), prices: priceMaps(sched) };
+  const ctx = { cal, sched, events, share: readJson(path.join(DATA, "schools", "school_share.json"), null), ap: readJson(path.join(DATA, "ap_blockouts.json"), null), hotels: loadHotels(), wx: loadWx(), prices: priceMaps(sched) };
   const issued = readJson(F.issued, {}) || {};
   const blend = (priors.qtBlend && priors.qtBlend.buckets) || {};
   const wFor = h => { const b = h <= 3 ? "1-3" : h <= 14 ? "4-14" : "15-70"; return (blend[b] && blend[b].w) || 0; };
@@ -341,10 +341,11 @@ async function stepForecast() {
       const extra = { today: TODAY, lastYear: ly || undefined };
       const c = cal[park] && cal[park][d];
       if (c && c.f && c.pct != null) { const q = rankForecast(cal, park, c.pct, TODAY); if (q) { extra.qtForecast = { z: q.z, w: wFor(h) }; withQt++; } }
-      const fc = C.dayForecast(park, d, inputsFor(park, d, ctx, h, extra), priors);
+      const inp = inputsFor(park, d, ctx, h, extra), fc = C.dayForecast(park, d, inp, priors);
+      const wv = inp.weather ? { rain: clamp01((inp.weather.rain - 0.3) / 0.5), thunder: clamp01((inp.weather.thunder - 0.2) / 0.5), heat: clamp01((inp.weather.feelsMax - 95) / 10) } : null;
       if (ly) withLy++;
       const acc = fc.model.accKey;
-      days[d][park] = { lv: round(fc.model.logValue, 4), lo: round(fc.model.ownLogValue, 4), q: fc.model.qtWeight || 0, l: fc.level, v: fc.value, src: fc.model.source, acc, r: fc.reasons.map(r => [r.key, r.text, r.effectPct]) };
+      days[d][park] = { ...(wv && (wv.rain || wv.thunder || wv.heat) ? { wx: { rain: round(wv.rain, 3), thunder: round(wv.thunder, 3), heat: round(wv.heat, 3) } } : {}), lv: round(fc.model.logValue, 4), lo: round(fc.model.ownLogValue, 4), q: fc.model.qtWeight || 0, l: fc.level, v: fc.value, src: fc.model.source, acc, r: fc.reasons.map(r => [r.key, r.text, r.effectPct]) };
       n++;
       if (ISSUE_H.includes(h)) {
         ((issued[d] = issued[d] || {})[park] = issued[d][park] || {})[h] = { v: fc.value, l: fc.level, lv: round(fc.model.logValue, 4), lo: round(fc.model.ownLogValue, 4), dt: fc.dayType, s: fc.model.source, i: TODAY };
@@ -352,7 +353,7 @@ async function stepForecast() {
     }
   }
   const keys = Object.keys(issued).sort(); while (keys.length && dayDiff(TODAY, keys[0]) > 400) delete issued[keys.shift()];
-  const fcFile = { v: 1, generated: new Date().toISOString(), issued: TODAY, model: priors.fitted ? "fitted" : "prior", variant: priors.fittedVariant || null, horizon: HORIZON, note: "Nightly crowd forecast (log value lv without weather; the app adds weather and calibration). Derived values only.", days };
+  const fcFile = { v: 1, generated: new Date().toISOString(), issued: TODAY, model: priors.fitted ? "fitted" : "prior", variant: priors.fittedVariant || null, horizon: HORIZON, note: "Nightly crowd forecast (log value lv includes the weather it was issued with, wx; the app swaps in newer weather and adds calibration). Derived values only.", days };
   if (n < PARK_KEYS.length * 30) throw new Error("forecast too short");
   // a bad night (history cache lost and the sources unreachable) must not replace a good recent forecast with a weaker one
   const prev = readJson(F.forecast, null);
@@ -383,7 +384,7 @@ function ideas() {
   const vq = scorecard && scorecard.vsQueueTimes;
   if (vq && vq["1-3"] && vq["1-3"].matched >= 30 && vq["1-3"].ours != null && vq["1-3"].queueTimesMatched != null && vq["1-3"].queueTimesMatched > vq["1-3"].ours + 0.05) list.push("Queue-Times beats our day-before forecast by more than 5 points within one level: look at weather inputs (they use the forecast weather).");
   list.push("Once 60+ days of collector samples exist, compare the 'now vs typical hour' signal with the day-before forecast for the Today screen.");
-  list.push("Weather is not in the baked forecast (the app adds it); archive the NWS daily forecast to learn its real effect on crowds.");
+  list.push("Weather is in the baked forecast (Open-Meteo, data/weather.json: the day's own forecast up to 7 days out, typical weather beyond); the app swaps in its newer forecast.");
   return list;
 }
 function writeNotes() {

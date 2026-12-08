@@ -90,6 +90,8 @@ export function inputsFor(park, d, ctx, h, extra) {
   const inp = { events: ctx.events || null, horizonDays: h };
   const sh = schoolInput(ctx.share, d); if (sh) inp.school = sh;
   const ap = apInput(ctx.ap, d); if (ap) inp.ap = ap;
+  if (ctx.intl && ctx.intl[d] != null) inp.intl = ctx.intl[d];
+  if (ctx.wx) { const w = h <= 7 ? ctx.wx[d] : null; inp.weather = w ? wxIn(w) : wxClim(ctx.wx, d); }
   const ts = tsaInput(ctx.tsa, d); if (ts) inp.tsa = ts;
   if (ctx.hotels && ctx.hotels[d] != null) inp.hotel = { rel: ctx.hotels[d] };
   const s = scheduleInput(park, d, ctx.sched, ctx.cal);
@@ -137,4 +139,19 @@ export function tsaInput(tsa, d, asOf, lag = 3) {
   const vals = [], n = U.dnum(d);
   for (let y = 1; y <= 3; y++) { const a = n - 364 * y + lag; if (a < U.dnum("2023-01-01") || (a > tsa.last)) continue; if (asOf && a > U.dnum(asOf) - 21) continue; if (tsa.adj.has(a)) vals.push(tsa.adj.get(a)); }
   return vals.length ? { z: vals.reduce((p, q) => p + q, 0) / vals.length / tsa.sd } : null;
+}
+
+export function loadWx() { const j = readJson(path.join(DATA, "weather.json"), null); return j && j.days ? j.days : null; }
+export function loadIntl() { const j = readJson(path.join(DATA, "intl_breaks.json"), null); return j && j.days ? j.days : null; }
+
+// Weather as the model's inputs. Forecast days (h <= 7) use the day's own forecast; farther out the typical weather for that time of year
+// (mean over saved days within +-10 days of the same calendar date), so the far forecast is not biased by training on rainy/hot days.
+const wxIn = w => ({ rain: w.r != null ? w.r : (w.p > 2 ? 0.7 : w.p > 0.2 ? 0.4 : 0.1), thunder: w.t, feelsMax: w.f });
+const _clim = new WeakMap();
+export function wxClim(wx, d) {
+  let c = _clim.get(wx); if (!c) { c = {}; _clim.set(wx, c); }
+  const md = d.slice(5); if (c[md]) return c[md];
+  const n = U.dnum(d), acc = { r: 0, t: 0, f: 0, k: 0 };
+  for (const k of Object.keys(wx)) { const dd = Math.abs(((U.dnum(k) - n) % 365 + 365) % 365); if (Math.min(dd, 365 - dd) <= 10) { const x = wxIn(wx[k]); acc.r += x.rain; acc.t += x.thunder; acc.f += x.feelsMax; acc.k++; } }
+  return (c[md] = acc.k >= 5 ? { rain: acc.r / acc.k, thunder: acc.t / acc.k, feelsMax: acc.f / acc.k } : undefined);
 }

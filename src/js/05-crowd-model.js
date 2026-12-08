@@ -232,6 +232,7 @@
       if (ap.post) x.apPost = 1;                                    // 1-3 days after a heavy block ends (the unblocked surge)
     }
     if (inputs.hotel && inputs.hotel.rel != null) x.hotelRel = clamp(inputs.hotel.rel, -0.4, 0.5);   // resort room price vs nearby nights (data/hotels/rates.csv)
+    if (inputs.intl != null) x.intl = clamp(inputs.intl, 0, 1);   // share of overseas/Canadian visitors likely on school holiday (data/intl_breaks.json)
     if (inputs.tsa && inputs.tsa.z != null) x.tsa = clamp(inputs.tsa.z, -3, 3);   // MCO checkpoint volume on the aligned days of past years, 3 days later (data/tsa_mco.json)
     var ly = inputs.lastYear;
     if (ly) {
@@ -303,16 +304,19 @@
   function dayForecast(park, ds, inputs, priors) {
     var p = P(priors); inputs = inputs || {};
     var fx = features(park, ds, inputs, p), cf = coefsFor(park, p), lv = cf.b, contrib = [], bk = inputs.baked;
-    // inputs.baked = a nightly-pipeline forecast (data/forecast.json): {lv: log value without weather, src, r: reasons}.
+    // inputs.baked = a nightly-pipeline forecast (data/forecast.json): {lv: log value incl. the weather it was issued with (wx = those weather feature values), src, r: reasons}.
     // It already holds the history features and the Queue-Times blend; only the weather is added here.
     if (bk && bk.lv != null) {
       lv = bk.lv; cf = { b: lv, coef: cf.coef, source: bk.src || cf.source };
       (bk.r || []).forEach(function (r) { contrib.push({ key: r[0], effect: Math.log(1 + r[2] / 100), text: r[1] }); });
     }
     for (var k in fx.x) {
-      if (bk && bk.lv != null && k !== "rain" && k !== "thunder" && k !== "heat") continue;
-      var c = cf.coef[k]; if (c == null || !fx.x[k]) continue;
-      var v = c * fx.x[k]; lv += v;
+      var isWx = k === "rain" || k === "thunder" || k === "heat";
+      if (bk && bk.lv != null && !isWx) continue;
+      // a baked forecast already includes the weather it was issued with (bk.wx, in feature units); this page's newer weather replaces it
+      var xv = fx.x[k]; if (bk && bk.lv != null && bk.wx && isWx) xv -= bk.wx[k] || 0;
+      var c = cf.coef[k]; if (c == null || !xv) continue;
+      var v = c * xv; lv += v;
       if (Math.abs(v) >= 0.025) contrib.push({ key: k, effect: v });
     }
     var dt = dayType(park, ds, fx), cal = 1, calN = 0, C0 = p.calibration || {};

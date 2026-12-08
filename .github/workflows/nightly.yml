@@ -76,6 +76,11 @@ jobs:
           restore-keys: |
             collector-
 
+      - name: Refresh the Orlando weather forecast (Open-Meteo, keyless)
+        continue-on-error: true
+        timeout-minutes: 5
+        run: node tools/pipeline/weather.mjs
+
       - name: Learn (score, recalibrate, forecast, notes)
         id: learn
         continue-on-error: true
