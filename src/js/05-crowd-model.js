@@ -232,6 +232,7 @@
       if (ap.post) x.apPost = 1;                                    // 1-3 days after a heavy block ends (the unblocked surge)
     }
     if (inputs.hotel && inputs.hotel.rel != null) x.hotelRel = clamp(inputs.hotel.rel, -0.4, 0.5);   // resort room price vs nearby nights (data/hotels/rates.csv)
+    if (inputs.tsa && inputs.tsa.z != null) x.tsa = clamp(inputs.tsa.z, -3, 3);   // MCO checkpoint volume on the aligned days of past years, 3 days later (data/tsa_mco.json)
     var ly = inputs.lastYear;
     if (ly) {
       if (ly.z != null) x.ly = clamp(ly.z, -2.5, 2.5);

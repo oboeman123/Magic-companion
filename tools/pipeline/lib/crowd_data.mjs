@@ -12,7 +12,7 @@
  * None of this leaves the pipeline as per-day data: only fitted coefficients, cut points and scores are committed. */
 import { createRequire } from "node:module";
 import path from "node:path";
-import { ROOT, PARK_KEYS } from "./util.mjs";
+import { ROOT, DATA, PARK_KEYS, readJson } from "./util.mjs";
 const require = createRequire(import.meta.url);
 export const C = require(path.join(ROOT, "src/js/05-crowd-model.js"));
 const U = C.util;
@@ -90,6 +90,7 @@ export function inputsFor(park, d, ctx, h, extra) {
   const inp = { events: ctx.events || null, horizonDays: h };
   const sh = schoolInput(ctx.share, d); if (sh) inp.school = sh;
   const ap = apInput(ctx.ap, d); if (ap) inp.ap = ap;
+  const ts = tsaInput(ctx.tsa, d); if (ts) inp.tsa = ts;
   if (ctx.hotels && ctx.hotels[d] != null) inp.hotel = { rel: ctx.hotels[d] };
   const s = scheduleInput(park, d, ctx.sched, ctx.cal);
   if (s) inp.schedule = s;
@@ -114,4 +115,26 @@ export function apInput(ap, d) {
   const blk = n(d); let post = false;
   if (blk < 2) for (let k = 1; k <= 3 && !post; k++) { const e = U.dstr(U.dnum(d) - k); if (e >= ap.from && n(e) >= 2) post = true; }
   return { blk, all: blk === 3, post };
+}
+
+// MCO airport screening volume (TSA FOIA throughput, people screened per day) as a seasonal template. People leave ~3 days after the
+// park day on average, so the value for park day d is the volume on d+3 of past years, aligned by weekday (364-day steps), as a deviation
+// from that year's trailing-365-day mean after removing the weekday pattern. Needs no current data (screening counts arrive ~3 weeks late).
+let _tsaCache = null;
+export function loadTsa(file) {
+  const j = readJson(file || path.join(DATA, "tsa_mco.json"), null); if (!j || !j.pax) return null;
+  const ds = Object.keys(j.pax).filter(d => j.pax[d] > 1000).sort(), lx = new Map(ds.map(d => [U.dnum(d), Math.log(j.pax[d])])), dev = new Map(), byDow = [[], [], [], [], [], [], []];
+  const nums = [...lx.keys()].sort((a, b) => a - b);
+  let sum = 0, n = 0; const win = [];
+  for (const k of nums) { win.push(k); sum += lx.get(k); n++; while (win[0] < k - 364) { sum -= lx.get(win.shift()); n--; } if (n >= 300) { const v = lx.get(k) - sum / n; dev.set(k, v); if (k >= U.dnum("2023-01-01")) byDow[U.dowOf(U.dstr(k))].push(v); } }
+  const mean = a => a.reduce((p, q) => p + q, 0) / (a.length || 1), dm = byDow.map(mean), adj = new Map();
+  for (const [k, v] of dev) adj.set(k, v - dm[U.dowOf(U.dstr(k))]);
+  const all = [...adj].filter(([k]) => k >= U.dnum("2023-01-01")).map(([, v]) => v), sd = Math.sqrt(mean(all.map(v => v * v)));
+  return { adj, sd: sd || 0.1, last: nums[nums.length - 1] };
+}
+export function tsaInput(tsa, d, asOf, lag = 3) {
+  if (!tsa) return null;
+  const vals = [], n = U.dnum(d);
+  for (let y = 1; y <= 3; y++) { const a = n - 364 * y + lag; if (a < U.dnum("2023-01-01") || (a > tsa.last)) continue; if (asOf && a > U.dnum(asOf) - 21) continue; if (tsa.adj.has(a)) vals.push(tsa.adj.get(a)); }
+  return vals.length ? { z: vals.reduce((p, q) => p + q, 0) / vals.length / tsa.sd } : null;
 }
