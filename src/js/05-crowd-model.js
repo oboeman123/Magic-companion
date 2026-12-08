@@ -220,6 +220,7 @@
     if (sh && sh.fl != null) {
       x.schoolFL = clamp(sh.fl, 0, 1);
       if (sh.oth != null && sh.cov >= 0.15) x.schoolOth = clamp(sh.oth, 0, 1);
+      if (sh.all != null && (dw === 0 || dw === 6)) x.wkndSchool = clamp(sh.all, 0, 1);   // weekend x schools out: weekends and weekdays differ less when kids are off
       if (sh.adj != null) x.schoolAdj = clamp(sh.adj, 0, 1);   // in session, but next/previous weekday is a short break (people extend long weekends)
       if (sh.one != null) x.schoolOne = clamp(sh.one, 0, 1);   // isolated single weekday off (long weekends, local one-off days)
     } else if (!covered && (ev.flOut || ev.otherOut)) x.school = clamp(ev.flOut / 8 + ev.otherOut / 16, 0, 1);
@@ -230,6 +231,7 @@
       if (ap.all) x.apAll = 1;                                      // every tier but the top one blocked
       if (ap.post) x.apPost = 1;                                    // 1-3 days after a heavy block ends (the unblocked surge)
     }
+    if (inputs.hotel && inputs.hotel.rel != null) x.hotelRel = clamp(inputs.hotel.rel, -0.4, 0.5);   // resort room price vs nearby nights (data/hotels/rates.csv)
     var ly = inputs.lastYear;
     if (ly) {
       if (ly.z != null) x.ly = clamp(ly.z, -2.5, 2.5);

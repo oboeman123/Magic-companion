@@ -90,6 +90,7 @@ export function inputsFor(park, d, ctx, h, extra) {
   const inp = { events: ctx.events || null, horizonDays: h };
   const sh = schoolInput(ctx.share, d); if (sh) inp.school = sh;
   const ap = apInput(ctx.ap, d); if (ap) inp.ap = ap;
+  if (ctx.hotels && ctx.hotels[d] != null) inp.hotel = { rel: ctx.hotels[d] };
   const s = scheduleInput(park, d, ctx.sched, ctx.cal);
   if (s) inp.schedule = s;
   const r = ctx.sched && ctx.sched[park] && ctx.sched[park][d];
@@ -102,7 +103,7 @@ export function schoolInput(share, d) {
   if (!share) return null;
   const i = U.dnum(d) - U.dnum(share.from);
   if (i < 0 || i >= share.days || share.fl[i] == null) return null;
-  return { fl: share.fl[i], oth: share.oth[i], cov: share.othCov[i], adj: share.adj ? share.adj[i] : null, one: share.one ? share.one[i] : null };
+  return { fl: share.fl[i], oth: share.oth[i], cov: share.othCov[i], adj: share.adj ? share.adj[i] : null, all: share.all ? share.all[i] : null, one: share.one ? share.one[i] : null };
 }
 
 // Annual Pass block-outs known for day d (ap = data/ap_blockouts.json): how many of Sorcerer/Pirate/Pixie Dust are blocked, whether all are,
