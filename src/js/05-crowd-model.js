@@ -203,6 +203,7 @@
     else if (sc.known) x.hours = clamp(sc.len - typ, -5, 4);
     // EPCOT festivals (Food & Wine, Holidays, Arts, Flower & Garden): weekends during a festival run busier (locals and day-trippers come for the booths and concerts)
     if (ev.festival && (dw === 6 || dw === 0)) x.festWknd = 1; else if (ev.festival && dw === 5) x.festWknd = 0.75;
+    if (ev.festival) x.festDay = 1;   // any festival day at EPCOT (weekdays too; festWknd adds the weekend extra)
     if (sc.afterHours) x.afterHours = 1;
     if (sc.extEvening) x.extEve = 1;
     if (inputs.ll && inputs.ll.multi && inputs.ll.median10) x.llRel = clamp(Math.log(inputs.ll.multi / inputs.ll.median10), -0.35, 0.35);
@@ -284,6 +285,7 @@
     var sc = fx.meta.sched, ev = fx.meta.ev, w = (inputs && inputs.weather) || {};
     if (key === "party") return "Party night: " + PARK_NAME[park] + " closes " + fmtHour(sc.close) + " for day guests";
     if (key === "hours") return (fx.x.hours > 0 ? "Long hours (" : "Short hours (") + fmtHour(sc.open) + "–" + fmtHour(sc.close) + ")" + (sc.earlyClose ? " — early close" : "");
+    if (key === "festDay") return "Festival running at EPCOT (" + (ev.festival || "festival") + ")";
     if (key === "festWknd") return "Festival weekend at EPCOT (" + (ev.festival || "festival") + ")";
     if (key === "extEve") return "Extended Evening for resort guests";
     if (key === "afterHours") return "After Hours event tonight";

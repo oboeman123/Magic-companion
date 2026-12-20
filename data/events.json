@@ -1,5 +1,117 @@
 [
  {
+  "id": "2023-07-14-festival-epcotinternationalfoodwinefestival2023",
+  "start": "2023-07-14",
+  "end": "2023-11-18",
+  "type": "festival",
+  "name": "EPCOT International Food & Wine Festival 2023",
+  "parks": [
+   "EP"
+  ],
+  "effect": "up",
+  "strength": 1,
+  "reason": "Past festival run (dates from memory of Disney announcements; approximate within a few days).",
+  "source": "assistant, Dec 2026"
+ },
+ {
+  "id": "2023-11-24-festival-epcotinternationalfestivaloftheholidays2023",
+  "start": "2023-11-24",
+  "end": "2023-12-30",
+  "type": "festival",
+  "name": "EPCOT International Festival of the Holidays 2023",
+  "parks": [
+   "EP"
+  ],
+  "effect": "up",
+  "strength": 1,
+  "reason": "Past festival run (dates from memory of Disney announcements; approximate within a few days).",
+  "source": "assistant, Dec 2026"
+ },
+ {
+  "id": "2024-01-12-festival-epcotinternationalfestivalofthearts2024",
+  "start": "2024-01-12",
+  "end": "2024-02-19",
+  "type": "festival",
+  "name": "EPCOT International Festival of the Arts 2024",
+  "parks": [
+   "EP"
+  ],
+  "effect": "up",
+  "strength": 1,
+  "reason": "Past festival run (dates from memory of Disney announcements; approximate within a few days).",
+  "source": "assistant, Dec 2026"
+ },
+ {
+  "id": "2024-02-28-festival-epcotinternationalflowergardenfestival2024",
+  "start": "2024-02-28",
+  "end": "2024-05-27",
+  "type": "festival",
+  "name": "EPCOT International Flower & Garden Festival 2024",
+  "parks": [
+   "EP"
+  ],
+  "effect": "up",
+  "strength": 1,
+  "reason": "Past festival run (dates from memory of Disney announcements; approximate within a few days).",
+  "source": "assistant, Dec 2026"
+ },
+ {
+  "id": "2024-08-29-festival-epcotinternationalfoodwinefestival2024",
+  "start": "2024-08-29",
+  "end": "2024-11-23",
+  "type": "festival",
+  "name": "EPCOT International Food & Wine Festival 2024",
+  "parks": [
+   "EP"
+  ],
+  "effect": "up",
+  "strength": 1,
+  "reason": "Past festival run (dates from memory of Disney announcements; approximate within a few days).",
+  "source": "assistant, Dec 2026"
+ },
+ {
+  "id": "2024-11-29-festival-epcotinternationalfestivaloftheholidays2024",
+  "start": "2024-11-29",
+  "end": "2024-12-30",
+  "type": "festival",
+  "name": "EPCOT International Festival of the Holidays 2024",
+  "parks": [
+   "EP"
+  ],
+  "effect": "up",
+  "strength": 1,
+  "reason": "Past festival run (dates from memory of Disney announcements; approximate within a few days).",
+  "source": "assistant, Dec 2026"
+ },
+ {
+  "id": "2025-01-17-festival-epcotinternationalfestivalofthearts2025",
+  "start": "2025-01-17",
+  "end": "2025-02-24",
+  "type": "festival",
+  "name": "EPCOT International Festival of the Arts 2025",
+  "parks": [
+   "EP"
+  ],
+  "effect": "up",
+  "strength": 1,
+  "reason": "Past festival run (dates from memory of Disney announcements; approximate within a few days).",
+  "source": "assistant, Dec 2026"
+ },
+ {
+  "id": "2025-03-05-festival-epcotinternationalflowergardenfestival2025",
+  "start": "2025-03-05",
+  "end": "2025-06-02",
+  "type": "festival",
+  "name": "EPCOT International Flower & Garden Festival 2025",
+  "parks": [
+   "EP"
+  ],
+  "effect": "up",
+  "strength": 1,
+  "reason": "Past festival run (dates from memory of Disney announcements; approximate within a few days).",
+  "source": "assistant, Dec 2026"
+ },
+ {
   "id": "2025-08-28-festival-epcotinternationalfoodwinefestival2025",
   "start": "2025-08-28",
   "end": "2025-11-22",
@@ -2035,11 +2147,11 @@
   "end_dow": "Sun"
  },
  {
-  "id": "2027-03-01-school_break-quebecsemainederel\u00e2chespringbreak",
+  "id": "2027-03-01-school_break-quebecsemainederelâchespringbreak",
   "start": "2027-03-01",
   "end": "2027-03-05",
   "type": "school_break",
-  "name": "Quebec \"semaine de rel\u00e2che\" (spring break)",
+  "name": "Quebec \"semaine de relâche\" (spring break)",
   "parks": [
    "ALL"
   ],
