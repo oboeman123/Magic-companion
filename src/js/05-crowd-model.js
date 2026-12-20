@@ -268,8 +268,17 @@
   /* ---------------- levels ---------------- */
   // opts.observed: rank an OBSERVED day value against the park's observed-day distribution (obsCuts); by default a
   // FORECAST is ranked against the distribution of the model's own forecasts (cuts), which is what the backtest chose.
+  // Minimum spread of the 1-10 scale: the 9 cut points must span at least MIN_LEVEL_SPAN in log minutes (~7% of wait per level).
+  // EPCOT's day-to-day waits vary so little that its raw deciles are ~1 minute apart, which made a 3-minute miss look like
+  // 3 levels; narrow scales are stretched around their middle cut (Dec 2026). Wide scales (MK, AK) are unchanged.
+  var MIN_LEVEL_SPAN = 0.56;
+  function widenCuts(c) {
+    if (!c || c.length !== 9 || !(c[0] > 0)) return c;
+    var m = Math.log(c[4]), span = Math.log(c[8] / c[0]), f = span > 0 ? Math.max(1, MIN_LEVEL_SPAN / span) : 1;
+    return f === 1 ? c : c.map(function (x) { return Math.round(Math.exp(m + (Math.log(x) - m) * f) * 10) / 10; });
+  }
   function levelFor(park, value, priors, opts) {
-    var p = P(priors), L = p.levels[park], cuts = (opts && opts.observed && L.obsCuts) ? L.obsCuts : L.cuts, lvl = 1;
+    var p = P(priors), L = p.levels[park], cuts = widenCuts((opts && opts.observed && L.obsCuts) ? L.obsCuts : L.cuts), lvl = 1;
     for (var i = 0; i < cuts.length; i++) if (value > cuts[i]) lvl = i + 2;
     // percentile (0-1) by linear interpolation between cut points (p10..p90)
     var pct;
@@ -700,7 +709,7 @@
     dayForecast: dayForecast, liveCorrect: liveCorrect, bestPark: bestPark, goVerdict: goVerdict,
     levelFor: levelFor, levelWord: levelWord, hourlyOutlook: hourlyOutlook, profileAt: profileAt, meanProfile: meanProfile,
     features: features, ruleTags: ruleTags, scheduleInfo: scheduleInfo, eventInfo: eventInfo, dayType: dayType, coefsFor: coefsFor,
-    fit: fit, learnCalibration: learnCalibration, levelCuts: levelCuts, lognormalCuts: lognormalCuts, spearman: spearman,
+    fit: fit, learnCalibration: learnCalibration, levelCuts: levelCuts, lognormalCuts: lognormalCuts, widenCuts: widenCuts, spearman: spearman,
     fromTpwSchedule: fromTpwSchedule, llMedian10: llMedian10, wxPenalty: wxPenalty,
     lyDate: lyDate,
     util: { dnum: dnum, dstr: dstr, dowOf: dowOf, fmtHour: fmtHour, normCdf: normCdf, normInv: normInv, median: median, quantile: quantile, hhmm: hhmm, easter: easter, nthDow: nthDow }
