@@ -369,8 +369,27 @@ async function stepForecast() {
   return { summary: `${n} park-days (${withLy} with last-year history, ${withQt} with a Queue-Times forecast)` };
 }
 /* ---------------- 10. notes ---------------- */
+// Archive, each night, how many headliner Lightning Lanes are ALREADY sold out for the coming days (derived counts only), keyed by
+// lead time, so "sold out ahead of time" can be tested as a crowd indicator without hindsight (the schedule cache keeps only the
+// latest status of a day). data/archive/ll_soldout.json: {date: {park: {lead: [singles sold out, multi pass sold out 0/1]}}}
+let _llArchived = false;
+function archiveSellouts(sched) {
+  if (_llArchived) return; _llArchived = true;
+  const file = path.join(DATA, "archive", "ll_soldout.json"), A = readJson(file, {}) || {};
+  for (const lead of [0, 1, 2, 3, 7, 14]) {
+    const d = addDays(TODAY, lead);
+    for (const park of PARK_KEYS) {
+      const r = sched[park] && sched[park][d]; if (!r || (r.multi == null && !Object.keys(r.single || {}).length)) continue;
+      const so = r.soldOut || [], v = [so.filter(x => !/multi|premier/i.test(x)).length, so.some(x => /multi/i.test(x)) ? 1 : 0];
+      ((A[d] = A[d] || {})[park] = A[d][park] || {})[lead] = v;
+    }
+  }
+  for (const d of Object.keys(A)) if (dayDiff(TODAY, d) > 400) delete A[d];
+  writeJson(file, A);
+}
 function lateSellouts() {
   const sched = loadSchedules(), out = [];
+  try { archiveSellouts(sched); } catch (e) { warn("ll_soldout archive: " + e.message); }
   for (const park of PARK_KEYS) for (const d of [TODAY, addDays(TODAY, 1)]) { const r = sched[park] && sched[park][d]; if (r && r.soldOut && r.soldOut.length) out.push(`${PARK_NAME[park]} ${d}: ${r.soldOut.join(", ")} not available`); }
   return out;
 }
