@@ -1,0 +1,26 @@
+# Manual one-off analyses against the pipeline cache (prints summaries only; commits nothing).
+name: analyze
+on:
+  workflow_dispatch:
+    inputs:
+      script:
+        description: "tools/pipeline script to run"
+        default: "analyze_sellouts.mjs"
+permissions: { contents: read }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            .cache/qt
+            .cache/tpw
+          key: pipeline-${{ github.run_id }}
+          restore-keys: |
+            pipeline-
+      - run: node "tools/pipeline/${{ inputs.script }}"
