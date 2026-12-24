@@ -42,7 +42,9 @@ function goFor(park, ds, now) {
   });
   week.forEach(f => { const w = MC.wx.dayInput(wxDay(f.date)); if (w) weekWeather[f.date] = w; });
   const weather = s ? weatherByPark[park.key] || null : null;
-  let v = MC.crowd.goVerdict({ park: park.key, today: fc, live, week, others, now, weather, weatherByPark, weekWeather, down });
+  // tonight's fireworks / nighttime show times for this park (known for today only, from the live feed)
+  const pd = data[park.id], fireworks = isToday && pd && !pd.err && pd.shows ? pd.shows.filter(x => x.kind === "fire").flatMap(x => x.times).filter(t => dateKey(new Date(t)) === ds).map(hourOfIso) : null;
+  let v = MC.crowd.goVerdict({ park: park.key, today: fc, live, week, others, now, weather, weatherByPark, weekWeather, down, fireworks });
   // hours are published around this day but none for this park: it is closed, not "no hours yet"
   if (s === null && ds <= lastPublished(park)) v = Object.assign({}, v, { verdict: "SKIP", headline: `${park.name} is closed ${isToday ? "today" : "that day"}`, reasons: [], tips: [], altPark: null });
   return { v, park, ds, s, weather, fc };

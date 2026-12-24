@@ -484,10 +484,21 @@
   function wxTip(sev) {
     return sev.heat >= Math.max(sev.rain, sev.thunder) ? "Very hot: plan air-conditioned breaks, shade and plenty of water" : "Rough weather: pack ponchos and keep indoor rides for the worst of it";
   }
+  /* Walkway crowding around the nighttime spectacular. Crowd levels come from posted ride waits, which DROP in the evening while
+   * guests pack the walkways for the fireworks (a guest report, MK Sat 2026-12-12 7-8 PM, level 8 day: "couldn't leave Main Street").
+   * On busy days (level 7+) warn about the areas that jam. fireworks: [decimal hours] for that park-day when known. */
+  var JAM = { mk: "Main Street and the castle hub (shops included)", ep: "World Showcase walkways around the lagoon", hs: "Hollywood and Sunset Boulevards" };
+  function crowdingTip(park, level, sc, fireworks, now, verdict) {
+    if (!JAM[park] || level < 7 || verdict === "UNKNOWN" || (verdict === "SKIP" && sc && now != null && now >= sc.close - 0.5)) return null;
+    var fw = (fireworks || []).filter(function (h) { return h != null && (now == null || h + 0.5 > now); }).sort(function (a, b) { return a - b; });
+    if (fw.length) return JAM[park] + " get packed from about " + fmtHour(Math.max(sc && sc.open != null ? sc.open : 0, fw[0] - 1)) + " until about " + fmtHour(fw[0] + 0.5) + " (" + (park === "hs" ? "nighttime show" : "fireworks") + " at " + fmtHour(fw[0]) + "). Shop or cross the park outside that window.";
+    if (now != null && fireworks && fireworks.length) return null;   // tonight's show is already over
+    return JAM[park] + " get packed in the hour before the " + (park === "hs" ? "nighttime show" : "fireworks") + " and for about 30 minutes after. Shop or cross the park outside that window.";
+  }
   /* ---------------- goVerdict ("Should I go?") ---------------- */
   // args: {park, today: fc, live?: liveCorrect(), week: [fc for the next 6 days of this park], others: {park: fc|{fc,live}},
   //        now: decimal hour | null (planning), weather: {rain, thunder, feelsMax, clearsAt} for the rest of the park day,
-  //        weekWeather?: {date: {rain,thunder,feelsMax}}, flexibleDay=true, flexiblePark=true, down?: {park:n}}
+  //        weekWeather?: {date: {rain,thunder,feelsMax}}, flexibleDay=true, flexiblePark=true, down?: {park:n}, fireworks?: [decimal hours]}
   function goVerdict(args, priors) {
     var p = P(priors), T = p.verdict || {};
     var fc = args.today, live = args.live && args.live.live ? args.live : null, park = args.park || fc.park, sc = fc.hours;
@@ -495,7 +506,9 @@
     var level = live ? live.level : fc.level, value = live ? live.value : fc.value, word = live ? live.word : fc.word;
     var from = now == null ? sc.open : Math.max(now, sc.open), left = sc.close - from, reasons = [], tips = [];
     var out = function (code, headline, extra) {
-      return Object.assign({ verdict: code, headline: headline, level: level, word: word, value: value, reasons: reasons.slice(0, 3), tips: tips, confidence: fc.confidence }, extra || {});
+      var ct = crowdingTip(park, level, sc, args.fireworks, now, code);
+      var tl = ct ? [ct].concat(tips.filter(function (t) { return t !== ct; })) : tips;
+      return Object.assign({ verdict: code, headline: headline, level: level, word: word, value: value, reasons: reasons.slice(0, 3), tips: tl, confidence: fc.confidence }, extra || {});
     };
     if (sc.open == null) return out("UNKNOWN", "No park hours published for this day yet");
     if (left < (T.minHoursLeft || 1.5)) {
