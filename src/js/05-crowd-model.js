@@ -375,6 +375,9 @@
   function profileAt(park, sc, hr, priors) {
     var p = P(priors), prof = (p.parks[park] && p.parks[park].profile) || [1, 1, 1, 1, 1, 1, 1, 1, 1, 1];
     if (!sc || sc.open == null) return 1;
+    // learned clock-hour shape (wait at that hour / day value), from our own 15-minute samples; the generic profile otherwise
+    var hs = p.parks[park] && p.parks[park].hourShape;
+    if (hs && hr >= sc.open && hr < (sc.close || 24)) { var hv = hs[Math.floor(hr)]; if (hv != null) return hv; }
     var f = clamp((hr - sc.open) / Math.max(1, sc.len), 0, 0.9999) * prof.length, i = Math.floor(f), t = f - i - 0.5;
     var a = prof[i], b = t >= 0 ? prof[Math.min(prof.length - 1, i + 1)] : prof[Math.max(0, i - 1)];
     return a + (b - a) * Math.abs(t);
@@ -397,7 +400,7 @@
   // prior: dayForecast(). observedSoFar: {mean, fromHour} (avg park wait since opening, same ride set as the
   //   day value) OR [{hour, wait}] samples. timeOfDay: decimal local hour now.
   function liveCorrect(prior, observedSoFar, timeOfDay, priors) {
-    var p = P(priors), sc = prior.hours, K = (p.live && p.live.K) || 1.0;
+    var p = P(priors), sc = prior.hours, hasShape = !!(p.parks[prior.park] && p.parks[prior.park].hourShape), K = hasShape ? ((p.live && p.live.Kshape) || 0.5) : ((p.live && p.live.K) || 1.0);
     var res = { park: prior.park, date: prior.date, priorValue: prior.value, value: prior.value, ratio: 1, weight: 0, text: null, restOfDay: [], restMean: null, level: prior.level, word: prior.word, pct: prior.pct, live: false };
     if (sc.open == null || timeOfDay == null) return res;
     var obsMean = null, from = sc.open, to = Math.min(timeOfDay, sc.close);

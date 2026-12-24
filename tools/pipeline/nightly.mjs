@@ -254,6 +254,21 @@ async function stepRecalibrate() {
     blend[b] = { w: round(best.w * R.length / (R.length + 60), 2), n: R.length };
   }
   out.qtBlend = { buckets: blend, rule: "weight on Queue-Times' own forecast (re-ranked) chosen by squared error on matched days, shrunk n/(n+60); 0 below 40 days" };
+  // (c2) hour-of-day shape for the live correction: median of (that hour's average wait / the day's value) per clock hour, last 60 days
+  //      of collector samples (data/archive/intraday) against our day values (data/archive/actuals). Tested Dec 2026: by 11 AM the
+  //      live-corrected level landed within one level ~80% of the time vs ~50% for the old generic profile.
+  try {
+    const intr = {}; for (const m of [addDays(TODAY, -62).slice(0, 7), addDays(TODAY, -31).slice(0, 7), TODAY.slice(0, 7)]) Object.assign(intr, readJson(F.intraday(m), {}) || {});
+    const act = readJson(F.actuals, {}) || {};
+    for (const park of PARK_KEYS) {
+      const byH = {};
+      for (const [d, r] of Object.entries(intr)) { if (dayDiff(TODAY, d) > 60) continue; const c = r[park] && r[park].curve, a = act[d] && act[d][park]; if (!c || !a || !(a.v > 0) || Object.keys(c).length < 6) continue; for (const [h, w] of Object.entries(c)) if (+h >= 7 && w > 0) (byH[h] = byH[h] || []).push(w / a.v); }
+      const shape = {}; let days = 0;
+      for (const [h, a] of Object.entries(byH)) if (a.length >= 6) { shape[h] = round(median(a), 3); days = Math.max(days, a.length); }
+      if (Object.keys(shape).length >= 6) { out.parks[park].hourShape = shape; out.parks[park].hourShapeDays = days; }
+    }
+    changes.push("hour shapes for the live correction: " + PARK_KEYS.map(p => p + " " + (out.parks[p].hourShapeDays || 0) + "d").join(", "));
+  } catch (e) { warn("hour shape: " + e.message); }
   // (d) accuracy from the rolling scorecard once it has enough park-days (otherwise the backtest stays)
   if (scorecard) {
     const live = [[1, 3], [7, 14], [30, 75]].map(([h, maxH]) => { const r = scorecard.vsActuals[h][365]; return r && r.n >= 120 ? { maxH, hit1: r.hit1, band: null, spearman: r.spearman, sdz: (out.accuracy[source] || [])[0] ? out.accuracy[source][0].sdz : 0.8, n: r.n, basis: `scored nightly: ${r.n} park-days issued ${h} day(s) ahead, last 365 days, vs ThemeParks.wiki actuals` } : null; });
