@@ -147,7 +147,7 @@
   /* ---------------- calendar: explicit events (events-2026-2027.json) ---------------- */
   var FL_DISTRICTS = /orange|ocps|osceola|seminole|polk|lake county|hillsborough|broward|miami-dade/i;
   function eventInfo(ds, park, events) {
-    var out = { flOut: 0, otherOut: 0, flNames: [], party: false, partyName: null, festival: null, extra: [] };
+    var out = { flOut: 0, otherOut: 0, flNames: [], party: false, partyName: null, festival: null, extra: [], notes: [] };
     if (!events || !events.length) return out;
     var P_ = park.toUpperCase();
     for (var i = 0; i < events.length; i++) {
@@ -161,6 +161,7 @@
         if (FL_DISTRICTS.test(ev.name)) { out.flOut++; out.flNames.push(ev.name.split(":")[0]); } else out.otherOut++;
       } else if (ev.type === "party_night") { out.party = true; out.partyName = ev.name; }
       else if (ev.type === "festival") out.festival = ev.name;
+      else if (ev.type === "merch_release") out.notes.push(ev.note || ev.name);   // heads-up only: no effect on the level (merch lines aren't in ride waits)
       else if (ev.type === "sports_event" || ev.type === "rundisney") out.extra.push(ev.name);
     }
     return out;
@@ -355,7 +356,7 @@
       value: Math.round(value * 10) / 10, lo: Math.round(value / spread * 10) / 10, hi: Math.round(value * spread * 10) / 10,
       level: L.level, word: L.word, pct: Math.round(L.pct * 100) / 100, band: L.band,
       confidence: { word: acc.word, hitWithin1: acc.hit1, bandAcc: acc.band, basis: acc.basis },
-      reasons: reasons, dayType: dt,
+      reasons: reasons, dayType: dt, notes: (fx.meta.ev && fx.meta.ev.notes) || [],
       hours: { open: sc.open, close: sc.close, len: sc.len, party: !!fx.x.party, earlyClose: sc.earlyClose, extEvening: sc.extEvening, earlyEntry: sc.earlyEntry },
       model: { source: cf.source, calibration: Math.round(cal * 1000) / 1000, calibrationN: calN, logValue: lv, ownLogValue: lvOwn, qtWeight: qw, baked: !!(bk && bk.lv != null), accKey: accKey }
     };
@@ -508,6 +509,7 @@
     var out = function (code, headline, extra) {
       var ct = crowdingTip(park, level, sc, args.fireworks, now, code);
       var tl = ct ? [ct].concat(tips.filter(function (t) { return t !== ct; })) : tips;
+      if (fc.notes && fc.notes.length && code !== "UNKNOWN") tl = fc.notes.concat(tl);
       return Object.assign({ verdict: code, headline: headline, level: level, word: word, value: value, reasons: reasons.slice(0, 3), tips: tl, confidence: fc.confidence }, extra || {});
     };
     if (sc.open == null) return out("UNKNOWN", "No park hours published for this day yet");

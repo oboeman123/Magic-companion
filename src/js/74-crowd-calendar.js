@@ -188,6 +188,7 @@ function calDaySheet(ds, opener) {
     if (st === "closed") { sec.appendChild(el("p", "cd-hours", "Closed (no regular hours this day)")); body.appendChild(sec); return; }
     sec.appendChild(el("p", "cd-hours", s ? `Hours ${hoursLine(s)}` : st === "loading" ? "Loading hours…" : "Hours not published yet — early estimate"));
     if (s) { const b = dayBadges(p, ds, f); if (b.length) sec.appendChild(badgeList(b)); }
+    (f.notes || []).forEach(n => sec.appendChild(el("p", "cd-note", n)));
     if (f.reasons.length) { const ul = el("ul", "cd-reasons"); f.reasons.forEach(r => { const li = el("li", "reason " + (r.effectPct > 0 ? "up" : "down"), r.text); li.appendChild(el("small", "eff", r.effectPct > 0 ? " · busier" : " · quieter")); ul.appendChild(li); }); sec.appendChild(ul); }
     else sec.appendChild(el("p", "cd-reasons-none", "Nothing unusual: a typical day for this time of year."));
     if (ct && ct.liveText) sec.appendChild(el("p", "cd-live", ct.liveText + " so far today"));

@@ -1524,6 +1524,21 @@
   "end_dow": "Mon"
  },
  {
+  "id": "2027-01-15-merch-festival-of-the-arts-opening",
+  "start": "2027-01-15",
+  "end": "2027-01-15",
+  "type": "merch_release",
+  "name": "Festival of the Arts opening day: exclusive art and Disney Lorcana merchandise",
+  "parks": [
+   "EP"
+  ],
+  "effect": "none",
+  "strength": 0,
+  "note": "Festival of the Arts opens today with exclusive art and Disney Lorcana merchandise: collectors and resellers line up before opening, so expect long merchandise lines and a busy morning at EPCOT even if ride waits look normal.",
+  "reason": "Guest report (Dec 2026): opening day and Festival of the Arts weekends bring collectors and resellers early for limited art and Lorcana releases. Day-level data 2024-26 shows no clear opening-day ride-wait surge, so this is a heads-up, not a crowd-level change.",
+  "source": "user report, Dec 2026"
+ },
+ {
   "id": "2027-01-16-after_hours-disneyafterhoursaths",
   "start": "2027-01-16",
   "end": "2027-01-16",
