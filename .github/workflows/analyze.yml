@@ -20,6 +20,7 @@ jobs:
           path: |
             .cache/qt
             .cache/tpw
+            .cache/park_maps
           key: pipeline-${{ github.run_id }}
           restore-keys: |
             pipeline-
