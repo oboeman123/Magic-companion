@@ -10,7 +10,16 @@ export function tpwSample(j) {
     else if (e.status === "DOWN") down.push(id8);
   }
   const vals = Object.values(w);
-  return { m: vals.length >= 3 ? Math.round(vals.reduce((a, b) => a + b, 0) / vals.length * 10) / 10 : null, o: open, n: ents.length, d: down, w, u: newest ? new Date(newest).toISOString() : null };
+  // Table-service walk-up waitlist (Dec 2026 idea from the maintainer: many restaurants offering short walk-up waits
+  // should mean a lighter crowd). r: {id8: [[partySize, waitMinutes], ...]} for restaurants offering it; ro: restaurants
+  // operating. Kept for testing as a crowd signal; not used by the model yet.
+  const r = {}; let ro = 0;
+  for (const e of ((j && j.liveData) || []).filter(e => e.entityType === "RESTAURANT")) {
+    if (e.status === "OPERATING") ro++;
+    const a = Array.isArray(e.diningAvailability) ? e.diningAvailability.filter(x => x && typeof x.waitTime === "number").map(x => [x.partySize, x.waitTime]) : [];
+    if (a.length) r[String(e.id).slice(0, 8)] = a;
+  }
+  return { m: vals.length >= 3 ? Math.round(vals.reduce((a, b) => a + b, 0) / vals.length * 10) / 10 : null, o: open, n: ents.length, d: down, w, u: newest ? new Date(newest).toISOString() : null, r, ro };
 }
 export function qtSample(j) {
   const rides = [...((j && j.lands) || []).flatMap(l => l.rides || []), ...((j && j.rides) || [])];
