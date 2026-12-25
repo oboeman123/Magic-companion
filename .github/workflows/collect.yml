@@ -1,5 +1,7 @@
 # GitHub throttles scheduled runs (a 15-minute cron ran about twice a day), so a run is triggered every 3 hours and then
 # samples every 15 minutes for about 5 hours (queued runs hand over to each other; see concurrency below).
+# Even the 3-hourly cron fired only about 3 times a day (Dec 2026: no samples 7:45 AM-12:39 PM on Christmas Day), so
+# each run now also queues the next one when it finishes; the cron stays as the restart if the chain ever breaks.
 # Every 15 minutes while the parks are open (about 7 AM to 1 AM Eastern in both EST and EDT: 11:00-06:59 UTC),
 # snapshot live waits from ThemeParks.wiki and Queue-Times (and the NWS observation once an hour).
 #
@@ -123,3 +125,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/nightly.yml/enable" >/dev/null || echo "could not re-enable nightly.yml (not fatal)"
+
+      - name: Queue the next run (hand over, so sampling does not wait for GitHub's throttled cron)
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run collect.yml --repo "$GITHUB_REPOSITORY" --ref "${GITHUB_REF_NAME}" || echo "could not queue the next run (the cron will restart sampling)"
