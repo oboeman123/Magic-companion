@@ -83,6 +83,8 @@ function recordWaits(park, rides, at) {
   if (newest && now - newest > 45 * 60e3) return;
   const idx = L.t.length; L.t.push(now);
   timed.forEach(r => { const k = String(r.id).slice(0, 8), a = L.r[k] = L.r[k] || []; while (a.length < idx) a.push(null); a.push(r.wait); });
+  // temporarily down rides are logged as -1 so the park average can stand in their usual wait (see parkSamples)
+  rides.filter(r => r.status === "DOWN").forEach(r => { const k = String(r.id).slice(0, 8), a = L.r[k] = L.r[k] || []; while (a.length < idx) a.push(null); a.push(-1); });
   waitDirty = true;
 }
 function saveWaitLog() {
@@ -97,7 +99,7 @@ function saveWaitLog() {
 function rideSamples(park, rideId) {
   const L = waitLog.date === dateKey(new Date()) && waitLog.parks[park.key]; if (!L) return [];
   const a = L.r[String(rideId).slice(0, 8)] || [];
-  return L.t.map((t, i) => ({ t, wait: a[i] == null ? null : a[i] })).filter(x => x.wait != null);
+  return L.t.map((t, i) => ({ t, wait: a[i] == null || a[i] < 0 ? null : a[i] })).filter(x => x.wait != null);
 }
 // Hourly means of what was seen: [{hour, wait, weight (hours of data, 0.25-1)}]
 function hourMeans(samples) {
@@ -108,13 +110,33 @@ function hourMeans(samples) {
     return { hour: h, wait: Math.round(xs.reduce((a, x) => a + x.wait, 0) / xs.length), weight: Math.max(0.25, Math.min(1, (spanMin + 10) / 60)), n: xs.length };
   });
 }
-// Park-wide average wait at each sample time (rides operating with a posted wait).
+// Park-wide average wait at each sample time (rides operating with a posted wait). A ride that is temporarily down
+// counts at its usual wait for that hour, scaled by how busy the running rides are versus their usual: its line moved
+// to the other rides, the park did not get quieter (Rise of the Resistance down at HS, Dec 25 2026).
 function parkSamples(park) {
   const L = waitLog.date === dateKey(new Date()) && waitLog.parks[park.key]; if (!L) return [];
+  const di = rideDayInfo(park, waitLog.date), dt = di ? MC.rides.dayType(di.closeHour) : "*";
+  const d = data[park.id], ids = {}; (d && !d.err ? d.rides : []).forEach(r => { ids[String(r.id).slice(0, 8)] = r.id; });
   return L.t.map((t, i) => {
-    const w = Object.values(L.r).map(a => a[i]).filter(x => x != null);
-    return w.length >= 3 ? { t, hour: nowHourOf(t), wait: w.reduce((a, b) => a + b, 0) / w.length } : null;
+    const hr = nowHourOf(t), up = [], down = [];
+    Object.keys(L.r).forEach(k => { const v = L.r[k][i]; if (v == null) return; (v < 0 ? down : up).push([k, v]); });
+    if (up.length < 3) return null;
+    let sum = up.reduce((a, x) => a + x[1], 0), n = up.length;
+    const fill = parkDownFill(park, up, down, ids, hr, dt);
+    return { t, hour: hr, wait: (sum + fill.sum) / (n + fill.n) };
   }).filter(Boolean);
+}
+// {sum, n} of stand-in waits for down rides: usual wait at this hour x (running rides' posted / their usual).
+function parkDownFill(park, up, down, ids, hour, dt) {
+  if (!down.length) return { sum: 0, n: 0 };
+  const usual = k => ids[k] ? MC.rides.usual(ids[k], park.code, hour, dt) : null;
+  let so = 0, su = 0;
+  up.forEach(([k, v]) => { const u = usual(k); if (u != null && u >= 1) { so += v; su += u; } });
+  if (su < 20) return { sum: 0, n: 0 };
+  const r = Math.max(0.35, Math.min(2.8, so / su));
+  let sum = 0, n = 0;
+  down.forEach(([k]) => { const u = usual(k); if (u != null && u >= 5) { sum += u * r; n++; } });
+  return { sum, n };
 }
 const nowHourOf = t => { const s = hmOf(new Date(t)); return +s.slice(0, 2) + (+s.slice(3, 5)) / 60; };
 
@@ -134,7 +156,9 @@ function crowdLive(park) {
   if (obs.length < 2 || obs[obs.length - 1].hour - obs[0].hour < 0.5) {
     // only a snapshot so far: let the current average stand for the last half hour
     if (timed.length < 5 || (fetchedAt && Date.now() - fetchedAt.getTime() > 45 * 60e3)) return null;
-    obs = { mean: timed.reduce((a, r) => a + r.wait, 0) / timed.length, fromHour: Math.max(s.open, now - 0.5) };
+    const ids = {}; d.rides.forEach(r => { ids[String(r.id).slice(0, 8)] = r.id; });
+    const fill = parkDownFill(park, timed.map(r => [String(r.id).slice(0, 8), r.wait]), d.rides.filter(r => r.status === "DOWN").map(r => [String(r.id).slice(0, 8)]), ids, now, MC.rides.dayType(s.closeHour));
+    obs = { mean: (timed.reduce((a, r) => a + r.wait, 0) + fill.sum) / (timed.length + fill.n), fromHour: Math.max(s.open, now - 0.5) };
   }
   return MC.crowd.liveCorrect(fc, obs, now);
 }

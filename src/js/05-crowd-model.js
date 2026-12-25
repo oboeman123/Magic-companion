@@ -404,14 +404,21 @@
     var p = P(priors), sc = prior.hours, hasShape = !!(p.parks[prior.park] && p.parks[prior.park].hourShape), K = hasShape ? ((p.live && p.live.Kshape) || 0.5) : ((p.live && p.live.K) || 1.0);
     var res = { park: prior.park, date: prior.date, priorValue: prior.value, value: prior.value, ratio: 1, weight: 0, text: null, restOfDay: [], restMean: null, level: prior.level, word: prior.word, pct: prior.pct, live: false };
     if (sc.open == null || timeOfDay == null) return res;
-    var obsMean = null, from = sc.open, to = Math.min(timeOfDay, sc.close);
+    var obsMean = null, from = sc.open, to = Math.min(timeOfDay, sc.close), expAt = null, covered = null;
     if (Array.isArray(observedSoFar)) {
       var s = observedSoFar.filter(function (o) { return o && o.wait != null && o.hour >= sc.open && o.hour <= to; });
-      if (s.length) { obsMean = s.reduce(function (a, o) { return a + o.wait; }, 0) / s.length; from = Math.min.apply(null, s.map(function (o) { return o.hour; })); }
+      if (s.length) {
+        obsMean = s.reduce(function (a, o) { return a + o.wait; }, 0) / s.length; from = Math.min.apply(null, s.map(function (o) { return o.hour; }));
+        // compare each sample with the forecast for its own hour: a phone that only looked at 9 AM and 1:30 PM must not be
+        // judged against the whole 9-to-1:30 average (Dec 25 2026: HS read as a 2 that way)
+        expAt = s.reduce(function (a, o) { return a + profileAt(prior.park, sc, o.hour, p); }, 0) / s.length;
+        var slots = {}; s.forEach(function (o) { slots[Math.floor(o.hour * 2)] = 1; }); covered = Object.keys(slots).length * 0.5;
+      }
     } else if (observedSoFar && observedSoFar.mean != null) { obsMean = observedSoFar.mean; if (observedSoFar.fromHour != null) from = observedSoFar.fromHour; }
     var elapsed = to - Math.max(from, sc.open);
+    if (covered != null) elapsed = Math.min(elapsed, covered);
     if (obsMean == null || elapsed < 0.25) { res.restOfDay = hourlyOutlook(prior, timeOfDay, p); res.restMean = mean(res.restOfDay); return res; }
-    var expSoFar = prior.value * meanProfile(prior.park, sc, Math.max(from, sc.open), to, p);
+    var expSoFar = prior.value * (expAt != null ? expAt : meanProfile(prior.park, sc, Math.max(from, sc.open), to, p));
     var r = clamp(obsMean / Math.max(1, expSoFar), 0.35, 2.8), w = elapsed / (elapsed + K);
     var value = prior.value * Math.pow(r, w);
     res.value = Math.round(value * 10) / 10; res.ratio = Math.round(r * 100) / 100; res.weight = Math.round(w * 100) / 100; res.live = true;
