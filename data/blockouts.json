@@ -58,6 +58,17 @@
     "firstSeen": "2026-11-29"
    },
    {
+    "start": "2026-12-31",
+    "end": "2026-12-31",
+    "passes": [
+     "Main Entrance Pass",
+     "Pass en Scene",
+     "One-Day Park Hopper® Guest Ticket",
+     "Employee Self-Admission"
+    ],
+    "firstSeen": "2026-12-31"
+   },
+   {
     "start": "2027-01-03",
     "end": "2027-01-04",
     "passes": [
@@ -241,6 +252,6 @@
    }
   ]
  },
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "source": "https://blockoutdates.disney.com/data/en/parks-feed.json"
 }
