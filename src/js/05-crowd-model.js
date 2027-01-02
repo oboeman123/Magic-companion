@@ -87,6 +87,8 @@
   }
   function median(a) { if (!a.length) return null; var s = a.slice().sort(function (x, y) { return x - y; }); var n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; }
   function quantile(sorted, q) { if (!sorted.length) return null; var i = (sorted.length - 1) * q, lo = Math.floor(i), hi = Math.ceil(i); return sorted[lo] + (sorted[hi] - sorted[lo]) * (i - lo); }
+  // experiment switches for the pipeline backtest (Node only; always off in the browser)
+  function ENV(k) { return typeof process !== "undefined" && process.env && !!process.env[k]; }
   function P(priors) { var p = priors || _priors; if (!p) throw new Error("MC.crowd: priors not loaded (call MC.crowd.setPriors(json))"); return p; }
 
   /* ---------------- calendar: rule-based (any year) ---------------- */
@@ -107,6 +109,7 @@
     if (inR(ymd(y, 12, 20), ymd(y, 12, 23))) add("preXmas", "Christmas break begins");
     if (inR(ymd(y, 12, 24), ymd(y, 12, 25))) add("xmasDays", n === ymd(y, 12, 25) ? "Christmas Day" : "Christmas Eve");
     if (inR(ymd(y, 12, 26), ymd(y, 12, 31))) add("xmasPeak", "Week between Christmas and New Year's");
+    if (n === ymd(y, 12, 31) && ENV("USE_NYE")) add("nye", "New Year's Eve");
     if (inR(ymd(y, 1, 1), ymd(y, 1, 4))) add("nyTail", n === ymd(y, 1, 1) ? "New Year's Day" : "End of winter break");
     // January
     var mar = nthDow(y, 1, 0, 2); // WDW Marathon weekend: Wed-Sun ending 2nd Sunday of January
@@ -213,6 +216,8 @@
       if (w.rain != null) x.rain = clamp((w.rain - 0.3) / 0.5, 0, 1);
       if (w.thunder != null) x.thunder = clamp((w.thunder - 0.2) / 0.5, 0, 1);
       if (w.feelsMax != null) x.heat = clamp((w.feelsMax - 95) / 10, 0, 1);
+      // all-day soaker: forecast rainfall amount (mm) beyond what "chance of rain" says (Dec 24 2026: 17 mm, every park L1-3)
+      if (w.mm != null && ENV("USE_HEAVY")) x.rainHeavy = clamp((w.mm - 5) / 15, 0, 1);
     }
     var tags = ruleTags(ds); meta.tags = tags;
     tags.forEach(function (t) { x["tag_" + t.key] = 1; });

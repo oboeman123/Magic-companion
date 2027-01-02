@@ -146,7 +146,7 @@ export function loadIntl() { const j = readJson(path.join(DATA, "intl_breaks.jso
 
 // Weather as the model's inputs. Forecast days (h <= 7) use the day's own forecast; farther out the typical weather for that time of year
 // (mean over saved days within +-10 days of the same calendar date), so the far forecast is not biased by training on rainy/hot days.
-const wxIn = w => ({ rain: w.r != null ? w.r : (w.p > 2 ? 0.7 : w.p > 0.2 ? 0.4 : 0.1), thunder: w.t, feelsMax: w.f });
+const wxIn = w => ({ rain: w.r != null ? w.r : (w.p > 2 ? 0.7 : w.p > 0.2 ? 0.4 : 0.1), thunder: w.t, feelsMax: w.f, mm: w.p });
 const _clim = new WeakMap();
 export function wxClim(wx, d) {
   let c = _clim.get(wx); if (!c) { c = {}; _clim.set(wx, c); }
