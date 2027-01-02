@@ -96,7 +96,10 @@ export function historyDay(park, date) {
 
 // Day crowd value (the unit of MC.crowd): mean over attractions of inParkHours.standby.mean (rides with >= 60 min
 // operating in park hours). Also the per-ride summary used for downtime notes. Derived values only.
-export function dayValue(daily, date) {
+// usualOf(rideId) -> the ride's usual all-day mean wait (minutes) or null. When given, a ride that was scheduled to run but
+// was down nearly all day counts at that usual wait scaled by how busy the running rides were versus their usual: its
+// line moved to the other rides, the park did not get quieter (Rise of the Resistance down 12.5 h at HS, Dec 24 2026).
+export function dayValue(daily, date, usualOf) {
   const ents = (daily && (daily.entities || daily.children || daily.data)) || [];
   const rides = [];
   for (const e of ents) {
@@ -109,6 +112,18 @@ export function dayValue(daily, date) {
       down: ip.downMinutes ?? day.downMinutes ?? null, sched: ip.scheduledMinutes ?? null, p90: ip.standby && ip.standby.p90 });
   }
   const timed = rides.filter(r => r.mean != null && r.mean > 0 && (r.op == null || r.op >= 60));
-  const value = timed.length >= 5 ? timed.reduce((a, r) => a + r.mean, 0) / timed.length : null;
-  return { value, n: timed.length, rides };
+  let sum = timed.reduce((a, r) => a + r.mean, 0), n = timed.length;
+  const filled = [];
+  if (usualOf && n >= 5) {
+    let so = 0, su = 0;
+    for (const r of timed) { const u = usualOf(r.id); if (u != null && u >= 1) { so += r.mean; su += u; } }
+    const ratio = su >= 20 ? Math.min(2.8, Math.max(0.35, so / su)) : null;
+    if (ratio) for (const r of rides) {
+      if (timed.includes(r) || !(r.sched >= 120) || !(r.down >= 0.75 * r.sched)) continue;   // refurbishments (not scheduled) stay out
+      const u = usualOf(r.id); if (u == null || u < 5) continue;
+      sum += u * ratio; n++; filled.push([r.name, Math.round(u * ratio)]);
+    }
+  }
+  const value = timed.length >= 5 ? sum / n : null;
+  return { value, n: timed.length, rides, filled };
 }

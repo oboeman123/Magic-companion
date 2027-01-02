@@ -31,6 +31,14 @@ import { refreshSchedules, loadSchedules, historyDaily, dayValue, hasKey, histor
 import { C, buildTruth, rankForecast, lastYearInput, inputsFor, priceMaps, loadWx } from "./lib/crowd_data.mjs";
 import { explainMisses, errorPatterns } from "./lib/explain.mjs";
 import { loadHotels } from "./lib/hotels.mjs";
+import { createRequire } from "node:module";
+// usual all-day mean wait per ride (data/ride_curves.json, all-days curve), for counting rides that were down all day
+const RIDES = createRequire(import.meta.url)("../../src/js/06-ride-model.js");
+function usualDaily(park) {
+  const rc = readJson(path.join(DATA, "ride_curves.json"), null); if (!rc) return null;
+  RIDES.setCurves(rc);
+  return id => { const cv = RIDES.curveFor(id, park.toUpperCase(), "*"); if (!cv) return null; const w = cv.w.filter(x => x != null); return w.length >= 6 ? w.reduce((a, b) => a + b, 0) / w.length : null; };
+}
 
 const U = C.util; const clamp01 = v => Math.min(1, Math.max(0, v));
 const argv = process.argv.slice(2), arg = (k, d) => { const i = argv.indexOf("--" + k); return i >= 0 ? argv[i + 1] : d; };
@@ -82,7 +90,7 @@ async function stepActuals() {
     let j = OFFLINE ? null : await historyDailyRange(park, lo, hi);
     if (!j) { warn(`actuals ${park} ${lo}..${hi}: no ThemeParks.wiki history`); continue; }
     for (const d of missing) {
-      const dv = dayValue(j, d);
+      const dv = dayValue(j, d, usualDaily(park));
       if (dv.value == null) continue;
       const down = dv.rides.filter(r => r.down != null && r.down >= 90).sort((a, b) => b.down - a.down).slice(0, 4).map(r => [r.name, Math.round(r.down)]);
       (actuals[d] = actuals[d] || {})[park] = { v: round(dv.value, 1), n: dv.n, l: lvl(park, dv.value, true), down };
