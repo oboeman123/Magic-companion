@@ -21,8 +21,9 @@ async function apHistory() {
   if (cdx.ok) { try { snaps = JSON.parse(cdx.text).slice(1).map(r => r[0]); } catch (e) { /* none */ } }
   console.log("A. Wayback snapshots of the ThemePark IQ calendar (one per month):", snaps.join(" ") || "none (" + (cdx.error || cdx.status) + ")");
   for (const ts of snaps) {
-    const r = await httpGet(`https://web.archive.org/web/${ts}id_/https://www.${IQ}`);
-    if (!r.ok) { console.log("  ", ts, "fetch failed", r.error || r.status); continue; }
+    let r = null;
+    for (let k = 0; k < 4; k++) { await new Promise(res => setTimeout(res, 30000 * (k + 1))); r = await httpGet(`https://web.archive.org/web/${ts}id_/https://www.${IQ}`); if (r.ok) break; console.log("  ", ts, "try", k + 1, "failed", r.error || r.status); }
+    if (!r.ok) continue;
     const g = parseIQ(r.text); let n = 0;
     for (const t of Object.keys(g)) for (const [d, v] of Object.entries(g[t])) if (out[t][d] == null) { out[t][d] = v; n++; }
     const ks = Object.keys(g.pixie).sort();
@@ -69,10 +70,7 @@ async function main() {
     ["current (2026-only passholder data)", {}, ap0],
     ["no passholder feature", {}, null],
     ...(apHist ? [["passholder + archived history", {}, apHist]] : []),
-    ["heavy rain", { USE_HEAVY: 1 }, ap0],
-    ["New Year's Eve tag", { USE_NYE: 1 }, ap0],
-    ["no passholder + heavy + NYE", { USE_HEAVY: 1, USE_NYE: 1 }, null],
-    ...(apHist ? [["archived passholder + heavy + NYE", { USE_HEAVY: 1, USE_NYE: 1 }, apHist]] : [])
+    // (Jan 2 run 1: heavy rain neutral-to-worse; the New Year's Eve tag has only 3 past examples, below the fit's 8-row minimum)
   ];
   const hol = d => { const md = d.slice(5); return md >= "12-18" || md <= "01-03"; };
   for (const [name, env, ap] of runs) {
