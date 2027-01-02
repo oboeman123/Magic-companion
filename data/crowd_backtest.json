@@ -1,19 +1,19 @@
 {
- "generated": "2027-01-01T16:55:26.816Z",
+ "generated": "2027-01-02T15:54:37.347Z",
  "truth": "Queue-Times actual crowd % re-ranked against the trailing 365 days per park (level = decile, band = levels 1-3 / 4-7 / 8-10)",
  "refitEveryDays": 14,
  "periods": {
   "all": [
-   "2025-09-08",
-   "2026-12-30"
+   "2025-09-09",
+   "2027-01-01"
   ],
   "early": [
-   "2025-09-08",
-   "2026-05-03"
+   "2025-09-09",
+   "2026-05-05"
   ],
   "recent": [
-   "2026-05-04",
-   "2026-12-30"
+   "2026-05-06",
+   "2027-01-01"
   ]
  },
  "results": {
@@ -21,234 +21,34 @@
    "1": {
     "prior": {
      "n": 1916,
-     "sdz": 0.85,
-     "spearman": 0.575,
-     "hit1": 0.464,
+     "sdz": 0.89,
+     "spearman": 0.572,
+     "hit1": 0.463,
      "exact": 0.178,
-     "band": 0.53,
+     "band": 0.529,
      "bigMiss": 0.03,
-     "maeLevels": 1.96,
-     "bias": -0.32,
+     "maeLevels": 1.97,
+     "bias": -0.31,
      "perPark": {
       "mk": {
        "n": 479,
-       "spearman": 0.724,
+       "spearman": 0.723,
        "hit1": 0.551
       },
       "ep": {
        "n": 479,
-       "spearman": 0.483,
+       "spearman": 0.479,
        "hit1": 0.401
       },
       "hs": {
        "n": 479,
-       "spearman": 0.528,
-       "hit1": 0.415
+       "spearman": 0.523,
+       "hit1": 0.413
       },
       "ak": {
        "n": 479,
-       "spearman": 0.566,
-       "hit1": 0.489
-      }
-     }
-    },
-    "fitAll": {
-     "n": 1916,
-     "sdz": 0.74,
-     "spearman": 0.664,
-     "hit1": 0.531,
-     "exact": 0.215,
-     "band": 0.578,
-     "bigMiss": 0.017,
-     "maeLevels": 1.71,
-     "bias": 0.07,
-     "perPark": {
-      "mk": {
-       "n": 479,
-       "spearman": 0.8,
-       "hit1": 0.656
-      },
-      "ep": {
-       "n": 479,
-       "spearman": 0.594,
-       "hit1": 0.436
-      },
-      "hs": {
-       "n": 479,
-       "spearman": 0.586,
-       "hit1": 0.461
-      },
-      "ak": {
-       "n": 479,
-       "spearman": 0.678,
-       "hit1": 0.572
-      }
-     }
-    },
-    "fitAllLy": {
-     "n": 1916,
-     "sdz": 0.69,
-     "spearman": 0.723,
-     "hit1": 0.573,
-     "exact": 0.245,
-     "band": 0.621,
-     "bigMiss": 0.017,
-     "maeLevels": 1.58,
-     "bias": -0.01,
-     "perPark": {
-      "mk": {
-       "n": 479,
-       "spearman": 0.825,
-       "hit1": 0.674
-      },
-      "ep": {
-       "n": 479,
-       "spearman": 0.685,
-       "hit1": 0.503
-      },
-      "hs": {
-       "n": 479,
-       "spearman": 0.67,
-       "hit1": 0.522
-      },
-      "ak": {
-       "n": 479,
-       "spearman": 0.71,
-       "hit1": 0.591
-      }
-     }
-    },
-    "fit365Ly": {
-     "n": 1916,
-     "sdz": 0.72,
-     "spearman": 0.712,
-     "hit1": 0.565,
-     "exact": 0.248,
-     "band": 0.615,
-     "bigMiss": 0.019,
-     "maeLevels": 1.61,
-     "bias": -0.04,
-     "perPark": {
-      "mk": {
-       "n": 479,
-       "spearman": 0.813,
-       "hit1": 0.666
-      },
-      "ep": {
-       "n": 479,
-       "spearman": 0.671,
-       "hit1": 0.484
-      },
-      "hs": {
-       "n": 479,
-       "spearman": 0.668,
-       "hit1": 0.526
-      },
-      "ak": {
-       "n": 479,
-       "spearman": 0.697,
-       "hit1": 0.582
-      }
-     }
-    },
-    "fitAllLy_noHist": {
-     "n": 1916,
-     "sdz": 0.74,
-     "spearman": 0.668,
-     "hit1": 0.524,
-     "exact": 0.188,
-     "band": 0.577,
-     "bigMiss": 0.015,
-     "maeLevels": 1.72,
-     "bias": 0.27,
-     "perPark": {
-      "mk": {
-       "n": 479,
-       "spearman": 0.801,
-       "hit1": 0.656
-      },
-      "ep": {
-       "n": 479,
-       "spearman": 0.601,
-       "hit1": 0.426
-      },
-      "hs": {
-       "n": 479,
-       "spearman": 0.59,
-       "hit1": 0.468
-      },
-      "ak": {
-       "n": 479,
-       "spearman": 0.681,
-       "hit1": 0.547
-      }
-     }
-    },
-    "lyWindowOnly": {
-     "n": 1916,
-     "sdz": null,
-     "spearman": 0.502,
-     "hit1": 0.457,
-     "exact": 0.182,
-     "band": 0.511,
-     "bigMiss": 0.047,
-     "maeLevels": 2.07,
-     "bias": -0.58,
-     "perPark": {
-      "mk": {
-       "n": 479,
-       "spearman": 0.707,
-       "hit1": 0.555
-      },
-      "ep": {
-       "n": 479,
-       "spearman": 0.406,
-       "hit1": 0.422
-      },
-      "hs": {
-       "n": 479,
-       "spearman": 0.386,
-       "hit1": 0.372
-      },
-      "ak": {
-       "n": 479,
-       "spearman": 0.51,
-       "hit1": 0.48
-      }
-     }
-    }
-   },
-   "7": {
-    "prior": {
-     "n": 1916,
-     "sdz": 0.85,
-     "spearman": 0.575,
-     "hit1": 0.464,
-     "exact": 0.178,
-     "band": 0.53,
-     "bigMiss": 0.03,
-     "maeLevels": 1.96,
-     "bias": -0.32,
-     "perPark": {
-      "mk": {
-       "n": 479,
-       "spearman": 0.724,
-       "hit1": 0.551
-      },
-      "ep": {
-       "n": 479,
-       "spearman": 0.483,
-       "hit1": 0.401
-      },
-      "hs": {
-       "n": 479,
-       "spearman": 0.528,
-       "hit1": 0.415
-      },
-      "ak": {
-       "n": 479,
-       "spearman": 0.566,
-       "hit1": 0.489
+       "spearman": 0.561,
+       "hit1": 0.486
       }
      }
     },
@@ -256,32 +56,32 @@
      "n": 1916,
      "sdz": 0.74,
      "spearman": 0.66,
-     "hit1": 0.527,
-     "exact": 0.218,
-     "band": 0.579,
-     "bigMiss": 0.019,
+     "hit1": 0.528,
+     "exact": 0.217,
+     "band": 0.576,
+     "bigMiss": 0.016,
      "maeLevels": 1.71,
-     "bias": 0.07,
+     "bias": 0.06,
      "perPark": {
       "mk": {
        "n": 479,
-       "spearman": 0.797,
-       "hit1": 0.651
+       "spearman": 0.799,
+       "hit1": 0.658
       },
       "ep": {
        "n": 479,
-       "spearman": 0.591,
-       "hit1": 0.43
+       "spearman": 0.587,
+       "hit1": 0.42
       },
       "hs": {
        "n": 479,
        "spearman": 0.581,
-       "hit1": 0.457
+       "hit1": 0.463
       },
       "ak": {
        "n": 479,
-       "spearman": 0.673,
-       "hit1": 0.57
+       "spearman": 0.674,
+       "hit1": 0.572
       }
      }
     },
@@ -289,32 +89,32 @@
      "n": 1916,
      "sdz": 0.7,
      "spearman": 0.718,
-     "hit1": 0.57,
-     "exact": 0.245,
-     "band": 0.62,
-     "bigMiss": 0.017,
-     "maeLevels": 1.59,
-     "bias": -0.02,
+     "hit1": 0.572,
+     "exact": 0.242,
+     "band": 0.622,
+     "bigMiss": 0.015,
+     "maeLevels": 1.58,
+     "bias": 0,
      "perPark": {
       "mk": {
        "n": 479,
-       "spearman": 0.822,
-       "hit1": 0.664
+       "spearman": 0.823,
+       "hit1": 0.676
       },
       "ep": {
        "n": 479,
-       "spearman": 0.681,
-       "hit1": 0.497
+       "spearman": 0.678,
+       "hit1": 0.493
       },
       "hs": {
        "n": 479,
        "spearman": 0.665,
-       "hit1": 0.516
+       "hit1": 0.522
       },
       "ak": {
        "n": 479,
-       "spearman": 0.705,
-       "hit1": 0.603
+       "spearman": 0.706,
+       "hit1": 0.597
       }
      }
     },
@@ -322,54 +122,54 @@
      "n": 1916,
      "sdz": 0.73,
      "spearman": 0.707,
-     "hit1": 0.557,
+     "hit1": 0.566,
      "exact": 0.242,
-     "band": 0.616,
-     "bigMiss": 0.018,
-     "maeLevels": 1.64,
-     "bias": -0.05,
+     "band": 0.613,
+     "bigMiss": 0.019,
+     "maeLevels": 1.62,
+     "bias": -0.02,
      "perPark": {
       "mk": {
        "n": 479,
-       "spearman": 0.809,
-       "hit1": 0.651
+       "spearman": 0.811,
+       "hit1": 0.658
       },
       "ep": {
        "n": 479,
-       "spearman": 0.664,
-       "hit1": 0.474
+       "spearman": 0.663,
+       "hit1": 0.489
       },
       "hs": {
        "n": 479,
        "spearman": 0.662,
-       "hit1": 0.526
+       "hit1": 0.534
       },
       "ak": {
        "n": 479,
        "spearman": 0.692,
-       "hit1": 0.578
+       "hit1": 0.585
       }
      }
     },
     "fitAllLy_noHist": {
      "n": 1916,
      "sdz": 0.74,
-     "spearman": 0.665,
-     "hit1": 0.522,
-     "exact": 0.19,
-     "band": 0.578,
-     "bigMiss": 0.015,
+     "spearman": 0.664,
+     "hit1": 0.524,
+     "exact": 0.189,
+     "band": 0.576,
+     "bigMiss": 0.014,
      "maeLevels": 1.72,
-     "bias": 0.26,
+     "bias": 0.27,
      "perPark": {
       "mk": {
        "n": 479,
-       "spearman": 0.797,
+       "spearman": 0.8,
        "hit1": 0.649
       },
       "ep": {
        "n": 479,
-       "spearman": 0.597,
+       "spearman": 0.594,
        "hit1": 0.426
       },
       "hs": {
@@ -380,14 +180,14 @@
       "ak": {
        "n": 479,
        "spearman": 0.677,
-       "hit1": 0.545
+       "hit1": 0.553
       }
      }
     },
     "lyWindowOnly": {
      "n": 1916,
      "sdz": null,
-     "spearman": 0.502,
+     "spearman": 0.501,
      "hit1": 0.457,
      "exact": 0.182,
      "band": 0.511,
@@ -397,7 +197,7 @@
      "perPark": {
       "mk": {
        "n": 479,
-       "spearman": 0.707,
+       "spearman": 0.708,
        "hit1": 0.555
       },
       "ep": {
@@ -407,12 +207,212 @@
       },
       "hs": {
        "n": 479,
-       "spearman": 0.386,
+       "spearman": 0.382,
        "hit1": 0.372
       },
       "ak": {
        "n": 479,
-       "spearman": 0.51,
+       "spearman": 0.509,
+       "hit1": 0.48
+      }
+     }
+    }
+   },
+   "7": {
+    "prior": {
+     "n": 1916,
+     "sdz": 0.89,
+     "spearman": 0.572,
+     "hit1": 0.463,
+     "exact": 0.178,
+     "band": 0.529,
+     "bigMiss": 0.03,
+     "maeLevels": 1.97,
+     "bias": -0.31,
+     "perPark": {
+      "mk": {
+       "n": 479,
+       "spearman": 0.723,
+       "hit1": 0.551
+      },
+      "ep": {
+       "n": 479,
+       "spearman": 0.479,
+       "hit1": 0.401
+      },
+      "hs": {
+       "n": 479,
+       "spearman": 0.523,
+       "hit1": 0.413
+      },
+      "ak": {
+       "n": 479,
+       "spearman": 0.561,
+       "hit1": 0.486
+      }
+     }
+    },
+    "fitAll": {
+     "n": 1916,
+     "sdz": 0.75,
+     "spearman": 0.658,
+     "hit1": 0.527,
+     "exact": 0.21,
+     "band": 0.576,
+     "bigMiss": 0.017,
+     "maeLevels": 1.72,
+     "bias": 0.05,
+     "perPark": {
+      "mk": {
+       "n": 479,
+       "spearman": 0.797,
+       "hit1": 0.656
+      },
+      "ep": {
+       "n": 479,
+       "spearman": 0.586,
+       "hit1": 0.418
+      },
+      "hs": {
+       "n": 479,
+       "spearman": 0.578,
+       "hit1": 0.461
+      },
+      "ak": {
+       "n": 479,
+       "spearman": 0.669,
+       "hit1": 0.572
+      }
+     }
+    },
+    "fitAllLy": {
+     "n": 1916,
+     "sdz": 0.7,
+     "spearman": 0.715,
+     "hit1": 0.571,
+     "exact": 0.243,
+     "band": 0.622,
+     "bigMiss": 0.016,
+     "maeLevels": 1.59,
+     "bias": -0.01,
+     "perPark": {
+      "mk": {
+       "n": 479,
+       "spearman": 0.821,
+       "hit1": 0.67
+      },
+      "ep": {
+       "n": 479,
+       "spearman": 0.675,
+       "hit1": 0.499
+      },
+      "hs": {
+       "n": 479,
+       "spearman": 0.662,
+       "hit1": 0.511
+      },
+      "ak": {
+       "n": 479,
+       "spearman": 0.7,
+       "hit1": 0.603
+      }
+     }
+    },
+    "fit365Ly": {
+     "n": 1916,
+     "sdz": 0.73,
+     "spearman": 0.703,
+     "hit1": 0.559,
+     "exact": 0.24,
+     "band": 0.614,
+     "bigMiss": 0.018,
+     "maeLevels": 1.64,
+     "bias": -0.03,
+     "perPark": {
+      "mk": {
+       "n": 479,
+       "spearman": 0.806,
+       "hit1": 0.651
+      },
+      "ep": {
+       "n": 479,
+       "spearman": 0.66,
+       "hit1": 0.478
+      },
+      "hs": {
+       "n": 479,
+       "spearman": 0.658,
+       "hit1": 0.534
+      },
+      "ak": {
+       "n": 479,
+       "spearman": 0.686,
+       "hit1": 0.574
+      }
+     }
+    },
+    "fitAllLy_noHist": {
+     "n": 1916,
+     "sdz": 0.75,
+     "spearman": 0.662,
+     "hit1": 0.526,
+     "exact": 0.19,
+     "band": 0.576,
+     "bigMiss": 0.015,
+     "maeLevels": 1.72,
+     "bias": 0.26,
+     "perPark": {
+      "mk": {
+       "n": 479,
+       "spearman": 0.798,
+       "hit1": 0.649
+      },
+      "ep": {
+       "n": 479,
+       "spearman": 0.593,
+       "hit1": 0.43
+      },
+      "hs": {
+       "n": 479,
+       "spearman": 0.583,
+       "hit1": 0.47
+      },
+      "ak": {
+       "n": 479,
+       "spearman": 0.673,
+       "hit1": 0.553
+      }
+     }
+    },
+    "lyWindowOnly": {
+     "n": 1916,
+     "sdz": null,
+     "spearman": 0.501,
+     "hit1": 0.457,
+     "exact": 0.182,
+     "band": 0.511,
+     "bigMiss": 0.047,
+     "maeLevels": 2.07,
+     "bias": -0.58,
+     "perPark": {
+      "mk": {
+       "n": 479,
+       "spearman": 0.708,
+       "hit1": 0.555
+      },
+      "ep": {
+       "n": 479,
+       "spearman": 0.406,
+       "hit1": 0.422
+      },
+      "hs": {
+       "n": 479,
+       "spearman": 0.382,
+       "hit1": 0.372
+      },
+      "ak": {
+       "n": 479,
+       "spearman": 0.509,
        "hit1": 0.48
       }
      }
@@ -421,132 +421,132 @@
    "30": {
     "prior": {
      "n": 1916,
-     "sdz": 0.87,
-     "spearman": 0.551,
-     "hit1": 0.468,
+     "sdz": 0.9,
+     "spearman": 0.548,
+     "hit1": 0.467,
      "exact": 0.172,
-     "band": 0.527,
+     "band": 0.526,
      "bigMiss": 0.031,
-     "maeLevels": 1.99,
-     "bias": -0.25,
+     "maeLevels": 2,
+     "bias": -0.24,
      "perPark": {
       "mk": {
        "n": 479,
-       "spearman": 0.723,
+       "spearman": 0.722,
        "hit1": 0.572
       },
       "ep": {
        "n": 479,
-       "spearman": 0.478,
+       "spearman": 0.476,
        "hit1": 0.401
       },
       "hs": {
        "n": 479,
-       "spearman": 0.484,
-       "hit1": 0.415
+       "spearman": 0.48,
+       "hit1": 0.413
       },
       "ak": {
        "n": 479,
-       "spearman": 0.519,
-       "hit1": 0.482
+       "spearman": 0.514,
+       "hit1": 0.48
       }
      }
     },
     "fitAll": {
      "n": 1916,
      "sdz": 0.76,
-     "spearman": 0.642,
-     "hit1": 0.518,
-     "exact": 0.205,
-     "band": 0.576,
-     "bigMiss": 0.022,
-     "maeLevels": 1.75,
-     "bias": 0.14,
+     "spearman": 0.639,
+     "hit1": 0.517,
+     "exact": 0.201,
+     "band": 0.571,
+     "bigMiss": 0.02,
+     "maeLevels": 1.76,
+     "bias": 0.12,
      "perPark": {
       "mk": {
        "n": 479,
        "spearman": 0.789,
-       "hit1": 0.653
+       "hit1": 0.651
       },
       "ep": {
        "n": 479,
-       "spearman": 0.586,
-       "hit1": 0.445
+       "spearman": 0.583,
+       "hit1": 0.434
       },
       "hs": {
        "n": 479,
-       "spearman": 0.546,
-       "hit1": 0.441
+       "spearman": 0.54,
+       "hit1": 0.453
       },
       "ak": {
        "n": 479,
-       "spearman": 0.648,
-       "hit1": 0.534
+       "spearman": 0.643,
+       "hit1": 0.53
       }
      }
     },
     "fitAllLy": {
      "n": 1916,
      "sdz": 0.71,
-     "spearman": 0.708,
-     "hit1": 0.566,
-     "exact": 0.24,
-     "band": 0.61,
-     "bigMiss": 0.018,
-     "maeLevels": 1.6,
-     "bias": 0.01,
+     "spearman": 0.704,
+     "hit1": 0.563,
+     "exact": 0.241,
+     "band": 0.614,
+     "bigMiss": 0.017,
+     "maeLevels": 1.61,
+     "bias": 0.02,
      "perPark": {
       "mk": {
        "n": 479,
-       "spearman": 0.816,
-       "hit1": 0.662
+       "spearman": 0.815,
+       "hit1": 0.651
       },
       "ep": {
        "n": 479,
-       "spearman": 0.675,
-       "hit1": 0.511
+       "spearman": 0.67,
+       "hit1": 0.507
       },
       "hs": {
        "n": 479,
-       "spearman": 0.648,
-       "hit1": 0.509
+       "spearman": 0.643,
+       "hit1": 0.511
       },
       "ak": {
        "n": 479,
-       "spearman": 0.693,
-       "hit1": 0.582
+       "spearman": 0.688,
+       "hit1": 0.58
       }
      }
     },
     "fit365Ly": {
      "n": 1916,
-     "sdz": 0.73,
-     "spearman": 0.694,
-     "hit1": 0.56,
-     "exact": 0.235,
-     "band": 0.602,
+     "sdz": 0.74,
+     "spearman": 0.69,
+     "hit1": 0.559,
+     "exact": 0.228,
+     "band": 0.599,
      "bigMiss": 0.02,
-     "maeLevels": 1.66,
-     "bias": -0.04,
+     "maeLevels": 1.67,
+     "bias": -0.03,
      "perPark": {
       "mk": {
        "n": 479,
-       "spearman": 0.801,
-       "hit1": 0.633
+       "spearman": 0.798,
+       "hit1": 0.622
       },
       "ep": {
        "n": 479,
-       "spearman": 0.66,
-       "hit1": 0.493
+       "spearman": 0.655,
+       "hit1": 0.505
       },
       "hs": {
        "n": 479,
-       "spearman": 0.641,
-       "hit1": 0.526
+       "spearman": 0.636,
+       "hit1": 0.52
       },
       "ak": {
        "n": 479,
-       "spearman": 0.674,
+       "spearman": 0.669,
        "hit1": 0.589
       }
      }
@@ -554,40 +554,40 @@
     "fitAllLy_noHist": {
      "n": 1916,
      "sdz": 0.76,
-     "spearman": 0.648,
-     "hit1": 0.517,
+     "spearman": 0.644,
+     "hit1": 0.511,
      "exact": 0.186,
-     "band": 0.57,
+     "band": 0.566,
      "bigMiss": 0.016,
-     "maeLevels": 1.75,
-     "bias": 0.29,
+     "maeLevels": 1.76,
+     "bias": 0.3,
      "perPark": {
       "mk": {
        "n": 479,
-       "spearman": 0.79,
-       "hit1": 0.653
+       "spearman": 0.791,
+       "hit1": 0.66
       },
       "ep": {
        "n": 479,
-       "spearman": 0.592,
-       "hit1": 0.436
+       "spearman": 0.586,
+       "hit1": 0.426
       },
       "hs": {
        "n": 479,
-       "spearman": 0.557,
-       "hit1": 0.451
+       "spearman": 0.551,
+       "hit1": 0.445
       },
       "ak": {
        "n": 479,
-       "spearman": 0.651,
-       "hit1": 0.528
+       "spearman": 0.647,
+       "hit1": 0.516
       }
      }
     },
     "lyWindowOnly": {
      "n": 1916,
      "sdz": null,
-     "spearman": 0.502,
+     "spearman": 0.501,
      "hit1": 0.457,
      "exact": 0.182,
      "band": 0.511,
@@ -597,7 +597,7 @@
      "perPark": {
       "mk": {
        "n": 479,
-       "spearman": 0.707,
+       "spearman": 0.708,
        "hit1": 0.555
       },
       "ep": {
@@ -607,12 +607,12 @@
       },
       "hs": {
        "n": 479,
-       "spearman": 0.386,
+       "spearman": 0.382,
        "hit1": 0.372
       },
       "ak": {
        "n": 479,
-       "spearman": 0.51,
+       "spearman": 0.509,
        "hit1": 0.48
       }
      }
@@ -622,600 +622,600 @@
   "early": {
    "1": {
     "prior": {
-     "n": 952,
-     "sdz": 0.85,
-     "spearman": 0.615,
-     "hit1": 0.465,
-     "exact": 0.178,
-     "band": 0.519,
-     "bigMiss": 0.021,
-     "maeLevels": 1.97,
-     "bias": -0.39,
+     "n": 956,
+     "sdz": 0.89,
+     "spearman": 0.608,
+     "hit1": 0.461,
+     "exact": 0.176,
+     "band": 0.518,
+     "bigMiss": 0.022,
+     "maeLevels": 1.99,
+     "bias": -0.4,
      "perPark": {
       "mk": {
-       "n": 238,
-       "spearman": 0.721,
-       "hit1": 0.529
+       "n": 239,
+       "spearman": 0.715,
+       "hit1": 0.527
       },
       "ep": {
-       "n": 238,
-       "spearman": 0.523,
-       "hit1": 0.408
+       "n": 239,
+       "spearman": 0.513,
+       "hit1": 0.406
       },
       "hs": {
-       "n": 238,
-       "spearman": 0.575,
-       "hit1": 0.391
+       "n": 239,
+       "spearman": 0.568,
+       "hit1": 0.385
       },
       "ak": {
-       "n": 238,
-       "spearman": 0.643,
-       "hit1": 0.534
+       "n": 239,
+       "spearman": 0.636,
+       "hit1": 0.527
       }
      }
     },
     "fitAll": {
-     "n": 952,
+     "n": 956,
      "sdz": 0.73,
-     "spearman": 0.702,
-     "hit1": 0.52,
-     "exact": 0.193,
-     "band": 0.578,
+     "spearman": 0.701,
+     "hit1": 0.516,
+     "exact": 0.191,
+     "band": 0.573,
      "bigMiss": 0.007,
-     "maeLevels": 1.68,
-     "bias": -0.03,
+     "maeLevels": 1.69,
+     "bias": -0.08,
      "perPark": {
       "mk": {
-       "n": 238,
-       "spearman": 0.789,
-       "hit1": 0.647
+       "n": 239,
+       "spearman": 0.787,
+       "hit1": 0.644
       },
       "ep": {
-       "n": 238,
-       "spearman": 0.605,
-       "hit1": 0.366
+       "n": 239,
+       "spearman": 0.604,
+       "hit1": 0.351
       },
       "hs": {
-       "n": 238,
-       "spearman": 0.651,
-       "hit1": 0.466
+       "n": 239,
+       "spearman": 0.645,
+       "hit1": 0.473
       },
       "ak": {
-       "n": 238,
-       "spearman": 0.764,
-       "hit1": 0.601
+       "n": 239,
+       "spearman": 0.767,
+       "hit1": 0.594
       }
      }
     },
     "fitAllLy": {
-     "n": 952,
+     "n": 956,
      "sdz": 0.68,
-     "spearman": 0.751,
-     "hit1": 0.553,
-     "exact": 0.236,
+     "spearman": 0.748,
+     "hit1": 0.558,
+     "exact": 0.224,
      "band": 0.607,
-     "bigMiss": 0.009,
+     "bigMiss": 0.008,
      "maeLevels": 1.58,
-     "bias": -0.01,
+     "bias": -0.04,
      "perPark": {
       "mk": {
-       "n": 238,
-       "spearman": 0.81,
-       "hit1": 0.626
+       "n": 239,
+       "spearman": 0.804,
+       "hit1": 0.64
       },
       "ep": {
-       "n": 238,
-       "spearman": 0.682,
-       "hit1": 0.441
+       "n": 239,
+       "spearman": 0.681,
+       "hit1": 0.423
       },
       "hs": {
-       "n": 238,
-       "spearman": 0.714,
-       "hit1": 0.521
+       "n": 239,
+       "spearman": 0.709,
+       "hit1": 0.519
       },
       "ak": {
-       "n": 238,
-       "spearman": 0.799,
-       "hit1": 0.622
+       "n": 239,
+       "spearman": 0.8,
+       "hit1": 0.649
       }
      }
     },
     "fit365Ly": {
-     "n": 952,
+     "n": 956,
      "sdz": 0.71,
-     "spearman": 0.735,
-     "hit1": 0.558,
-     "exact": 0.257,
-     "band": 0.604,
+     "spearman": 0.732,
+     "hit1": 0.559,
+     "exact": 0.249,
+     "band": 0.599,
      "bigMiss": 0.014,
      "maeLevels": 1.59,
-     "bias": 0.01,
+     "bias": -0.01,
      "perPark": {
       "mk": {
-       "n": 238,
-       "spearman": 0.789,
-       "hit1": 0.622
+       "n": 239,
+       "spearman": 0.785,
+       "hit1": 0.607
       },
       "ep": {
-       "n": 238,
-       "spearman": 0.661,
-       "hit1": 0.445
+       "n": 239,
+       "spearman": 0.657,
+       "hit1": 0.444
       },
       "hs": {
-       "n": 238,
-       "spearman": 0.698,
-       "hit1": 0.55
+       "n": 239,
+       "spearman": 0.694,
+       "hit1": 0.556
       },
       "ak": {
-       "n": 238,
-       "spearman": 0.792,
-       "hit1": 0.613
+       "n": 239,
+       "spearman": 0.791,
+       "hit1": 0.628
       }
      }
     },
     "fitAllLy_noHist": {
-     "n": 952,
+     "n": 956,
      "sdz": 0.74,
-     "spearman": 0.706,
-     "hit1": 0.507,
+     "spearman": 0.704,
+     "hit1": 0.508,
      "exact": 0.173,
-     "band": 0.569,
-     "bigMiss": 0.006,
+     "band": 0.57,
+     "bigMiss": 0.005,
      "maeLevels": 1.72,
-     "bias": 0.07,
+     "bias": 0.04,
      "perPark": {
       "mk": {
-       "n": 238,
-       "spearman": 0.791,
-       "hit1": 0.643
+       "n": 239,
+       "spearman": 0.787,
+       "hit1": 0.632
       },
       "ep": {
-       "n": 238,
-       "spearman": 0.608,
-       "hit1": 0.345
+       "n": 239,
+       "spearman": 0.604,
+       "hit1": 0.351
       },
       "hs": {
-       "n": 238,
-       "spearman": 0.656,
-       "hit1": 0.475
+       "n": 239,
+       "spearman": 0.653,
+       "hit1": 0.477
       },
       "ak": {
-       "n": 238,
-       "spearman": 0.77,
-       "hit1": 0.567
+       "n": 239,
+       "spearman": 0.773,
+       "hit1": 0.573
       }
      }
     },
     "lyWindowOnly": {
-     "n": 952,
+     "n": 956,
      "sdz": null,
-     "spearman": 0.468,
-     "hit1": 0.418,
-     "exact": 0.159,
-     "band": 0.483,
-     "bigMiss": 0.058,
-     "maeLevels": 2.22,
-     "bias": -0.8,
+     "spearman": 0.463,
+     "hit1": 0.414,
+     "exact": 0.157,
+     "band": 0.48,
+     "bigMiss": 0.059,
+     "maeLevels": 2.24,
+     "bias": -0.82,
      "perPark": {
       "mk": {
-       "n": 238,
-       "spearman": 0.641,
-       "hit1": 0.492
+       "n": 239,
+       "spearman": 0.636,
+       "hit1": 0.49
       },
       "ep": {
-       "n": 238,
-       "spearman": 0.252,
-       "hit1": 0.361
+       "n": 239,
+       "spearman": 0.249,
+       "hit1": 0.356
       },
       "hs": {
-       "n": 238,
-       "spearman": 0.379,
-       "hit1": 0.345
+       "n": 239,
+       "spearman": 0.37,
+       "hit1": 0.339
       },
       "ak": {
-       "n": 238,
-       "spearman": 0.6,
-       "hit1": 0.475
+       "n": 239,
+       "spearman": 0.596,
+       "hit1": 0.473
       }
      }
     }
    },
    "7": {
     "prior": {
-     "n": 952,
-     "sdz": 0.85,
-     "spearman": 0.615,
-     "hit1": 0.465,
-     "exact": 0.178,
-     "band": 0.519,
-     "bigMiss": 0.021,
-     "maeLevels": 1.97,
-     "bias": -0.39,
+     "n": 956,
+     "sdz": 0.89,
+     "spearman": 0.608,
+     "hit1": 0.461,
+     "exact": 0.176,
+     "band": 0.518,
+     "bigMiss": 0.022,
+     "maeLevels": 1.99,
+     "bias": -0.4,
      "perPark": {
       "mk": {
-       "n": 238,
-       "spearman": 0.721,
-       "hit1": 0.529
+       "n": 239,
+       "spearman": 0.715,
+       "hit1": 0.527
       },
       "ep": {
-       "n": 238,
-       "spearman": 0.523,
-       "hit1": 0.408
+       "n": 239,
+       "spearman": 0.513,
+       "hit1": 0.406
       },
       "hs": {
-       "n": 238,
-       "spearman": 0.575,
-       "hit1": 0.391
+       "n": 239,
+       "spearman": 0.568,
+       "hit1": 0.385
       },
       "ak": {
-       "n": 238,
-       "spearman": 0.643,
-       "hit1": 0.534
+       "n": 239,
+       "spearman": 0.636,
+       "hit1": 0.527
       }
      }
     },
     "fitAll": {
-     "n": 952,
+     "n": 956,
      "sdz": 0.73,
-     "spearman": 0.702,
-     "hit1": 0.516,
-     "exact": 0.194,
-     "band": 0.574,
-     "bigMiss": 0.011,
-     "maeLevels": 1.69,
-     "bias": -0.05,
+     "spearman": 0.699,
+     "hit1": 0.512,
+     "exact": 0.184,
+     "band": 0.57,
+     "bigMiss": 0.009,
+     "maeLevels": 1.71,
+     "bias": -0.1,
      "perPark": {
       "mk": {
-       "n": 238,
-       "spearman": 0.788,
-       "hit1": 0.639
+       "n": 239,
+       "spearman": 0.785,
+       "hit1": 0.636
       },
       "ep": {
-       "n": 238,
-       "spearman": 0.604,
-       "hit1": 0.357
+       "n": 239,
+       "spearman": 0.602,
+       "hit1": 0.347
       },
       "hs": {
-       "n": 238,
-       "spearman": 0.651,
-       "hit1": 0.466
+       "n": 239,
+       "spearman": 0.646,
+       "hit1": 0.473
       },
       "ak": {
-       "n": 238,
-       "spearman": 0.763,
-       "hit1": 0.601
+       "n": 239,
+       "spearman": 0.764,
+       "hit1": 0.59
       }
      }
     },
     "fitAllLy": {
-     "n": 952,
+     "n": 956,
      "sdz": 0.69,
-     "spearman": 0.748,
-     "hit1": 0.55,
-     "exact": 0.235,
-     "band": 0.601,
-     "bigMiss": 0.012,
+     "spearman": 0.746,
+     "hit1": 0.553,
+     "exact": 0.223,
+     "band": 0.6,
+     "bigMiss": 0.009,
      "maeLevels": 1.59,
-     "bias": -0.03,
+     "bias": -0.05,
      "perPark": {
       "mk": {
-       "n": 238,
-       "spearman": 0.805,
-       "hit1": 0.605
+       "n": 239,
+       "spearman": 0.799,
+       "hit1": 0.628
       },
       "ep": {
-       "n": 238,
-       "spearman": 0.676,
-       "hit1": 0.429
+       "n": 239,
+       "spearman": 0.674,
+       "hit1": 0.423
       },
       "hs": {
-       "n": 238,
-       "spearman": 0.715,
-       "hit1": 0.517
+       "n": 239,
+       "spearman": 0.713,
+       "hit1": 0.515
       },
       "ak": {
-       "n": 238,
+       "n": 239,
        "spearman": 0.796,
-       "hit1": 0.651
+       "hit1": 0.649
       }
      }
     },
     "fit365Ly": {
-     "n": 952,
+     "n": 956,
      "sdz": 0.71,
-     "spearman": 0.733,
-     "hit1": 0.55,
-     "exact": 0.247,
-     "band": 0.604,
+     "spearman": 0.729,
+     "hit1": 0.553,
+     "exact": 0.246,
+     "band": 0.6,
      "bigMiss": 0.014,
-     "maeLevels": 1.62,
-     "bias": -0.02,
+     "maeLevels": 1.61,
+     "bias": -0.03,
      "perPark": {
       "mk": {
-       "n": 238,
-       "spearman": 0.783,
-       "hit1": 0.597
+       "n": 239,
+       "spearman": 0.776,
+       "hit1": 0.598
       },
       "ep": {
-       "n": 238,
-       "spearman": 0.654,
-       "hit1": 0.437
+       "n": 239,
+       "spearman": 0.651,
+       "hit1": 0.435
       },
       "hs": {
-       "n": 238,
-       "spearman": 0.703,
-       "hit1": 0.55
+       "n": 239,
+       "spearman": 0.699,
+       "hit1": 0.561
       },
       "ak": {
-       "n": 238,
+       "n": 239,
        "spearman": 0.791,
-       "hit1": 0.618
+       "hit1": 0.619
       }
      }
     },
     "fitAllLy_noHist": {
-     "n": 952,
+     "n": 956,
      "sdz": 0.74,
-     "spearman": 0.707,
-     "hit1": 0.504,
-     "exact": 0.176,
-     "band": 0.574,
+     "spearman": 0.705,
+     "hit1": 0.508,
+     "exact": 0.172,
+     "band": 0.57,
      "bigMiss": 0.006,
      "maeLevels": 1.72,
-     "bias": 0.05,
+     "bias": 0.03,
      "perPark": {
       "mk": {
-       "n": 238,
-       "spearman": 0.787,
-       "hit1": 0.63
+       "n": 239,
+       "spearman": 0.783,
+       "hit1": 0.632
       },
       "ep": {
-       "n": 238,
-       "spearman": 0.606,
-       "hit1": 0.34
+       "n": 239,
+       "spearman": 0.604,
+       "hit1": 0.351
       },
       "hs": {
-       "n": 238,
-       "spearman": 0.664,
-       "hit1": 0.471
+       "n": 239,
+       "spearman": 0.66,
+       "hit1": 0.477
       },
       "ak": {
-       "n": 238,
-       "spearman": 0.77,
-       "hit1": 0.576
+       "n": 239,
+       "spearman": 0.771,
+       "hit1": 0.573
       }
      }
     },
     "lyWindowOnly": {
-     "n": 952,
+     "n": 956,
      "sdz": null,
-     "spearman": 0.468,
-     "hit1": 0.418,
-     "exact": 0.159,
-     "band": 0.483,
-     "bigMiss": 0.058,
-     "maeLevels": 2.22,
-     "bias": -0.8,
+     "spearman": 0.463,
+     "hit1": 0.414,
+     "exact": 0.157,
+     "band": 0.48,
+     "bigMiss": 0.059,
+     "maeLevels": 2.24,
+     "bias": -0.82,
      "perPark": {
       "mk": {
-       "n": 238,
-       "spearman": 0.641,
-       "hit1": 0.492
+       "n": 239,
+       "spearman": 0.636,
+       "hit1": 0.49
       },
       "ep": {
-       "n": 238,
-       "spearman": 0.252,
-       "hit1": 0.361
+       "n": 239,
+       "spearman": 0.249,
+       "hit1": 0.356
       },
       "hs": {
-       "n": 238,
-       "spearman": 0.379,
-       "hit1": 0.345
+       "n": 239,
+       "spearman": 0.37,
+       "hit1": 0.339
       },
       "ak": {
-       "n": 238,
-       "spearman": 0.6,
-       "hit1": 0.475
+       "n": 239,
+       "spearman": 0.596,
+       "hit1": 0.473
       }
      }
     }
    },
    "30": {
     "prior": {
-     "n": 952,
-     "sdz": 0.85,
-     "spearman": 0.62,
-     "hit1": 0.478,
-     "exact": 0.178,
-     "band": 0.525,
-     "bigMiss": 0.021,
-     "maeLevels": 1.94,
-     "bias": -0.28,
+     "n": 956,
+     "sdz": 0.89,
+     "spearman": 0.613,
+     "hit1": 0.474,
+     "exact": 0.176,
+     "band": 0.524,
+     "bigMiss": 0.022,
+     "maeLevels": 1.96,
+     "bias": -0.29,
      "perPark": {
       "mk": {
-       "n": 238,
-       "spearman": 0.716,
-       "hit1": 0.55
+       "n": 239,
+       "spearman": 0.709,
+       "hit1": 0.548
       },
       "ep": {
-       "n": 238,
-       "spearman": 0.539,
-       "hit1": 0.403
+       "n": 239,
+       "spearman": 0.528,
+       "hit1": 0.402
       },
       "hs": {
-       "n": 238,
-       "spearman": 0.575,
-       "hit1": 0.412
+       "n": 239,
+       "spearman": 0.568,
+       "hit1": 0.406
       },
       "ak": {
-       "n": 238,
-       "spearman": 0.652,
-       "hit1": 0.546
+       "n": 239,
+       "spearman": 0.645,
+       "hit1": 0.54
       }
      }
     },
     "fitAll": {
-     "n": 952,
+     "n": 956,
      "sdz": 0.73,
-     "spearman": 0.7,
-     "hit1": 0.517,
-     "exact": 0.19,
-     "band": 0.571,
-     "bigMiss": 0.009,
-     "maeLevels": 1.7,
-     "bias": -0.03,
+     "spearman": 0.697,
+     "hit1": 0.512,
+     "exact": 0.188,
+     "band": 0.565,
+     "bigMiss": 0.007,
+     "maeLevels": 1.71,
+     "bias": -0.06,
      "perPark": {
       "mk": {
-       "n": 238,
-       "spearman": 0.782,
-       "hit1": 0.63
+       "n": 239,
+       "spearman": 0.778,
+       "hit1": 0.628
       },
       "ep": {
-       "n": 238,
-       "spearman": 0.607,
-       "hit1": 0.361
+       "n": 239,
+       "spearman": 0.608,
+       "hit1": 0.343
       },
       "hs": {
-       "n": 238,
-       "spearman": 0.647,
-       "hit1": 0.471
+       "n": 239,
+       "spearman": 0.64,
+       "hit1": 0.49
       },
       "ak": {
-       "n": 238,
-       "spearman": 0.764,
-       "hit1": 0.605
+       "n": 239,
+       "spearman": 0.761,
+       "hit1": 0.586
       }
      }
     },
     "fitAllLy": {
-     "n": 952,
+     "n": 956,
      "sdz": 0.69,
-     "spearman": 0.748,
-     "hit1": 0.557,
+     "spearman": 0.745,
+     "hit1": 0.549,
      "exact": 0.235,
-     "band": 0.605,
-     "bigMiss": 0.009,
-     "maeLevels": 1.57,
-     "bias": -0.02,
+     "band": 0.606,
+     "bigMiss": 0.008,
+     "maeLevels": 1.58,
+     "bias": -0.04,
      "perPark": {
       "mk": {
-       "n": 238,
-       "spearman": 0.805,
-       "hit1": 0.605
+       "n": 239,
+       "spearman": 0.799,
+       "hit1": 0.598
       },
       "ep": {
-       "n": 238,
-       "spearman": 0.673,
-       "hit1": 0.441
+       "n": 239,
+       "spearman": 0.672,
+       "hit1": 0.423
       },
       "hs": {
-       "n": 238,
-       "spearman": 0.714,
-       "hit1": 0.542
+       "n": 239,
+       "spearman": 0.709,
+       "hit1": 0.54
       },
       "ak": {
-       "n": 238,
+       "n": 239,
        "spearman": 0.799,
-       "hit1": 0.639
+       "hit1": 0.636
       }
      }
     },
     "fit365Ly": {
-     "n": 952,
-     "sdz": 0.7,
-     "spearman": 0.737,
+     "n": 956,
+     "sdz": 0.71,
+     "spearman": 0.734,
      "hit1": 0.558,
-     "exact": 0.242,
-     "band": 0.596,
-     "bigMiss": 0.013,
+     "exact": 0.233,
+     "band": 0.595,
+     "bigMiss": 0.012,
      "maeLevels": 1.62,
      "bias": -0.09,
      "perPark": {
       "mk": {
-       "n": 238,
-       "spearman": 0.78,
-       "hit1": 0.597
+       "n": 239,
+       "spearman": 0.775,
+       "hit1": 0.586
       },
       "ep": {
-       "n": 238,
-       "spearman": 0.658,
-       "hit1": 0.458
+       "n": 239,
+       "spearman": 0.656,
+       "hit1": 0.473
       },
       "hs": {
-       "n": 238,
-       "spearman": 0.709,
-       "hit1": 0.555
+       "n": 239,
+       "spearman": 0.705,
+       "hit1": 0.54
       },
       "ak": {
-       "n": 238,
-       "spearman": 0.802,
-       "hit1": 0.622
+       "n": 239,
+       "spearman": 0.8,
+       "hit1": 0.632
       }
      }
     },
     "fitAllLy_noHist": {
-     "n": 952,
+     "n": 956,
      "sdz": 0.73,
-     "spearman": 0.707,
-     "hit1": 0.516,
-     "exact": 0.18,
-     "band": 0.576,
-     "bigMiss": 0.006,
-     "maeLevels": 1.7,
-     "bias": 0.04,
+     "spearman": 0.703,
+     "hit1": 0.51,
+     "exact": 0.179,
+     "band": 0.574,
+     "bigMiss": 0.005,
+     "maeLevels": 1.71,
+     "bias": 0.03,
      "perPark": {
       "mk": {
-       "n": 238,
-       "spearman": 0.781,
-       "hit1": 0.622
+       "n": 239,
+       "spearman": 0.776,
+       "hit1": 0.632
       },
       "ep": {
-       "n": 238,
-       "spearman": 0.611,
-       "hit1": 0.349
+       "n": 239,
+       "spearman": 0.608,
+       "hit1": 0.343
       },
       "hs": {
-       "n": 238,
-       "spearman": 0.661,
-       "hit1": 0.487
+       "n": 239,
+       "spearman": 0.655,
+       "hit1": 0.481
       },
       "ak": {
-       "n": 238,
-       "spearman": 0.774,
-       "hit1": 0.605
+       "n": 239,
+       "spearman": 0.772,
+       "hit1": 0.586
       }
      }
     },
     "lyWindowOnly": {
-     "n": 952,
+     "n": 956,
      "sdz": null,
-     "spearman": 0.468,
-     "hit1": 0.418,
-     "exact": 0.159,
-     "band": 0.483,
-     "bigMiss": 0.058,
-     "maeLevels": 2.22,
-     "bias": -0.8,
+     "spearman": 0.463,
+     "hit1": 0.414,
+     "exact": 0.157,
+     "band": 0.48,
+     "bigMiss": 0.059,
+     "maeLevels": 2.24,
+     "bias": -0.82,
      "perPark": {
       "mk": {
-       "n": 238,
-       "spearman": 0.641,
-       "hit1": 0.492
+       "n": 239,
+       "spearman": 0.636,
+       "hit1": 0.49
       },
       "ep": {
-       "n": 238,
-       "spearman": 0.252,
-       "hit1": 0.361
+       "n": 239,
+       "spearman": 0.249,
+       "hit1": 0.356
       },
       "hs": {
-       "n": 238,
-       "spearman": 0.379,
-       "hit1": 0.345
+       "n": 239,
+       "spearman": 0.37,
+       "hit1": 0.339
       },
       "ak": {
-       "n": 238,
-       "spearman": 0.6,
-       "hit1": 0.475
+       "n": 239,
+       "spearman": 0.596,
+       "hit1": 0.473
       }
      }
     }
@@ -1224,607 +1224,607 @@
   "recent": {
    "1": {
     "prior": {
-     "n": 964,
-     "sdz": 0.84,
-     "spearman": 0.491,
-     "hit1": 0.463,
-     "exact": 0.179,
+     "n": 960,
+     "sdz": 0.88,
+     "spearman": 0.492,
+     "hit1": 0.465,
+     "exact": 0.18,
      "band": 0.541,
      "bigMiss": 0.038,
-     "maeLevels": 1.95,
-     "bias": -0.25,
+     "maeLevels": 1.94,
+     "bias": -0.21,
      "perPark": {
       "mk": {
-       "n": 241,
-       "spearman": 0.698,
-       "hit1": 0.573
+       "n": 240,
+       "spearman": 0.704,
+       "hit1": 0.575
       },
       "ep": {
-       "n": 241,
-       "spearman": 0.344,
-       "hit1": 0.394
+       "n": 240,
+       "spearman": 0.348,
+       "hit1": 0.396
       },
       "hs": {
-       "n": 241,
-       "spearman": 0.465,
-       "hit1": 0.44
+       "n": 240,
+       "spearman": 0.462,
+       "hit1": 0.442
       },
       "ak": {
-       "n": 241,
-       "spearman": 0.459,
-       "hit1": 0.444
+       "n": 240,
+       "spearman": 0.455,
+       "hit1": 0.446
       }
      }
     },
     "fitAll": {
-     "n": 964,
-     "sdz": 0.73,
-     "spearman": 0.598,
-     "hit1": 0.543,
-     "exact": 0.235,
+     "n": 960,
+     "sdz": 0.74,
+     "spearman": 0.59,
+     "hit1": 0.541,
+     "exact": 0.243,
      "band": 0.578,
-     "bigMiss": 0.026,
-     "maeLevels": 1.73,
-     "bias": 0.17,
+     "bigMiss": 0.024,
+     "maeLevels": 1.72,
+     "bias": 0.19,
      "perPark": {
       "mk": {
-       "n": 241,
+       "n": 240,
        "spearman": 0.769,
-       "hit1": 0.664
+       "hit1": 0.671
       },
       "ep": {
-       "n": 241,
-       "spearman": 0.498,
-       "hit1": 0.506
+       "n": 240,
+       "spearman": 0.483,
+       "hit1": 0.488
       },
       "hs": {
-       "n": 241,
-       "spearman": 0.525,
-       "hit1": 0.456
+       "n": 240,
+       "spearman": 0.52,
+       "hit1": 0.454
       },
       "ak": {
-       "n": 241,
-       "spearman": 0.597,
-       "hit1": 0.544
+       "n": 240,
+       "spearman": 0.589,
+       "hit1": 0.55
       }
      }
     },
     "fitAllLy": {
-     "n": 964,
-     "sdz": 0.69,
-     "spearman": 0.666,
-     "hit1": 0.592,
-     "exact": 0.254,
-     "band": 0.635,
-     "bigMiss": 0.024,
-     "maeLevels": 1.58,
-     "bias": -0.01,
+     "n": 960,
+     "sdz": 0.71,
+     "spearman": 0.658,
+     "hit1": 0.586,
+     "exact": 0.259,
+     "band": 0.636,
+     "bigMiss": 0.022,
+     "maeLevels": 1.59,
+     "bias": 0.04,
      "perPark": {
       "mk": {
-       "n": 241,
-       "spearman": 0.798,
-       "hit1": 0.722
+       "n": 240,
+       "spearman": 0.797,
+       "hit1": 0.713
       },
       "ep": {
-       "n": 241,
-       "spearman": 0.622,
-       "hit1": 0.564
+       "n": 240,
+       "spearman": 0.607,
+       "hit1": 0.563
       },
       "hs": {
-       "n": 241,
-       "spearman": 0.628,
-       "hit1": 0.523
+       "n": 240,
+       "spearman": 0.623,
+       "hit1": 0.525
       },
       "ak": {
-       "n": 241,
-       "spearman": 0.617,
-       "hit1": 0.56
+       "n": 240,
+       "spearman": 0.607,
+       "hit1": 0.546
       }
      }
     },
     "fit365Ly": {
-     "n": 964,
-     "sdz": 0.72,
-     "spearman": 0.658,
-     "hit1": 0.572,
-     "exact": 0.239,
+     "n": 960,
+     "sdz": 0.74,
+     "spearman": 0.65,
+     "hit1": 0.574,
+     "exact": 0.234,
      "band": 0.627,
      "bigMiss": 0.024,
-     "maeLevels": 1.63,
-     "bias": -0.08,
+     "maeLevels": 1.64,
+     "bias": -0.03,
      "perPark": {
       "mk": {
-       "n": 241,
-       "spearman": 0.789,
-       "hit1": 0.71
+       "n": 240,
+       "spearman": 0.786,
+       "hit1": 0.708
       },
       "ep": {
-       "n": 241,
-       "spearman": 0.615,
-       "hit1": 0.523
+       "n": 240,
+       "spearman": 0.602,
+       "hit1": 0.533
       },
       "hs": {
-       "n": 241,
-       "spearman": 0.634,
-       "hit1": 0.502
+       "n": 240,
+       "spearman": 0.627,
+       "hit1": 0.513
       },
       "ak": {
-       "n": 241,
-       "spearman": 0.593,
-       "hit1": 0.552
+       "n": 240,
+       "spearman": 0.585,
+       "hit1": 0.542
       }
      }
     },
     "fitAllLy_noHist": {
-     "n": 964,
-     "sdz": 0.71,
-     "spearman": 0.6,
+     "n": 960,
+     "sdz": 0.72,
+     "spearman": 0.594,
      "hit1": 0.54,
-     "exact": 0.203,
-     "band": 0.584,
+     "exact": 0.205,
+     "band": 0.581,
      "bigMiss": 0.023,
-     "maeLevels": 1.71,
-     "bias": 0.47,
+     "maeLevels": 1.72,
+     "bias": 0.49,
      "perPark": {
       "mk": {
-       "n": 241,
-       "spearman": 0.771,
-       "hit1": 0.668
+       "n": 240,
+       "spearman": 0.772,
+       "hit1": 0.667
       },
       "ep": {
-       "n": 241,
-       "spearman": 0.497,
-       "hit1": 0.506
+       "n": 240,
+       "spearman": 0.484,
+       "hit1": 0.5
       },
       "hs": {
-       "n": 241,
-       "spearman": 0.529,
-       "hit1": 0.461
+       "n": 240,
+       "spearman": 0.526,
+       "hit1": 0.458
       },
       "ak": {
-       "n": 241,
-       "spearman": 0.602,
-       "hit1": 0.527
+       "n": 240,
+       "spearman": 0.593,
+       "hit1": 0.533
       }
      }
     },
     "lyWindowOnly": {
-     "n": 964,
+     "n": 960,
      "sdz": null,
-     "spearman": 0.469,
-     "hit1": 0.496,
-     "exact": 0.205,
-     "band": 0.538,
-     "bigMiss": 0.037,
-     "maeLevels": 1.91,
-     "bias": -0.36,
+     "spearman": 0.471,
+     "hit1": 0.5,
+     "exact": 0.207,
+     "band": 0.542,
+     "bigMiss": 0.036,
+     "maeLevels": 1.89,
+     "bias": -0.34,
      "perPark": {
       "mk": {
-       "n": 241,
-       "spearman": 0.694,
-       "hit1": 0.618
+       "n": 240,
+       "spearman": 0.699,
+       "hit1": 0.621
       },
       "ep": {
-       "n": 241,
-       "spearman": 0.434,
-       "hit1": 0.481
+       "n": 240,
+       "spearman": 0.432,
+       "hit1": 0.488
       },
       "hs": {
-       "n": 241,
-       "spearman": 0.38,
-       "hit1": 0.398
+       "n": 240,
+       "spearman": 0.384,
+       "hit1": 0.404
       },
       "ak": {
-       "n": 241,
+       "n": 240,
        "spearman": 0.367,
-       "hit1": 0.485
+       "hit1": 0.488
       }
      }
     }
    },
    "7": {
     "prior": {
-     "n": 964,
-     "sdz": 0.84,
-     "spearman": 0.491,
-     "hit1": 0.463,
-     "exact": 0.179,
+     "n": 960,
+     "sdz": 0.88,
+     "spearman": 0.492,
+     "hit1": 0.465,
+     "exact": 0.18,
      "band": 0.541,
      "bigMiss": 0.038,
-     "maeLevels": 1.95,
-     "bias": -0.25,
+     "maeLevels": 1.94,
+     "bias": -0.21,
      "perPark": {
       "mk": {
-       "n": 241,
-       "spearman": 0.698,
-       "hit1": 0.573
+       "n": 240,
+       "spearman": 0.704,
+       "hit1": 0.575
       },
       "ep": {
-       "n": 241,
-       "spearman": 0.344,
-       "hit1": 0.394
+       "n": 240,
+       "spearman": 0.348,
+       "hit1": 0.396
       },
       "hs": {
-       "n": 241,
-       "spearman": 0.465,
-       "hit1": 0.44
+       "n": 240,
+       "spearman": 0.462,
+       "hit1": 0.442
       },
       "ak": {
-       "n": 241,
-       "spearman": 0.459,
-       "hit1": 0.444
+       "n": 240,
+       "spearman": 0.455,
+       "hit1": 0.446
       }
      }
     },
     "fitAll": {
-     "n": 964,
+     "n": 960,
      "sdz": 0.74,
-     "spearman": 0.592,
-     "hit1": 0.538,
-     "exact": 0.242,
-     "band": 0.584,
-     "bigMiss": 0.027,
+     "spearman": 0.588,
+     "hit1": 0.542,
+     "exact": 0.236,
+     "band": 0.581,
+     "bigMiss": 0.025,
      "maeLevels": 1.74,
-     "bias": 0.19,
+     "bias": 0.2,
      "perPark": {
       "mk": {
-       "n": 241,
-       "spearman": 0.766,
-       "hit1": 0.664
+       "n": 240,
+       "spearman": 0.769,
+       "hit1": 0.675
       },
       "ep": {
-       "n": 241,
-       "spearman": 0.494,
-       "hit1": 0.502
+       "n": 240,
+       "spearman": 0.483,
+       "hit1": 0.488
       },
       "hs": {
-       "n": 241,
-       "spearman": 0.517,
-       "hit1": 0.448
+       "n": 240,
+       "spearman": 0.513,
+       "hit1": 0.45
       },
       "ak": {
-       "n": 241,
-       "spearman": 0.593,
-       "hit1": 0.539
+       "n": 240,
+       "spearman": 0.585,
+       "hit1": 0.554
       }
      }
     },
     "fitAllLy": {
-     "n": 964,
-     "sdz": 0.7,
-     "spearman": 0.661,
+     "n": 960,
+     "sdz": 0.71,
+     "spearman": 0.655,
      "hit1": 0.589,
-     "exact": 0.255,
-     "band": 0.638,
+     "exact": 0.263,
+     "band": 0.644,
      "bigMiss": 0.023,
      "maeLevels": 1.59,
-     "bias": -0.01,
+     "bias": 0.03,
      "perPark": {
       "mk": {
-       "n": 241,
-       "spearman": 0.798,
-       "hit1": 0.722
+       "n": 240,
+       "spearman": 0.799,
+       "hit1": 0.713
       },
       "ep": {
-       "n": 241,
-       "spearman": 0.621,
-       "hit1": 0.564
+       "n": 240,
+       "spearman": 0.611,
+       "hit1": 0.575
       },
       "hs": {
-       "n": 241,
-       "spearman": 0.617,
-       "hit1": 0.515
+       "n": 240,
+       "spearman": 0.612,
+       "hit1": 0.508
       },
       "ak": {
-       "n": 241,
-       "spearman": 0.61,
-       "hit1": 0.556
+       "n": 240,
+       "spearman": 0.6,
+       "hit1": 0.558
       }
      }
     },
     "fit365Ly": {
-     "n": 964,
-     "sdz": 0.74,
-     "spearman": 0.651,
-     "hit1": 0.564,
-     "exact": 0.238,
+     "n": 960,
+     "sdz": 0.75,
+     "spearman": 0.645,
+     "hit1": 0.566,
+     "exact": 0.234,
      "band": 0.628,
-     "bigMiss": 0.023,
-     "maeLevels": 1.65,
-     "bias": -0.08,
+     "bigMiss": 0.022,
+     "maeLevels": 1.66,
+     "bias": -0.04,
      "perPark": {
       "mk": {
-       "n": 241,
-       "spearman": 0.788,
-       "hit1": 0.705
+       "n": 240,
+       "spearman": 0.786,
+       "hit1": 0.704
       },
       "ep": {
-       "n": 241,
-       "spearman": 0.61,
-       "hit1": 0.51
+       "n": 240,
+       "spearman": 0.603,
+       "hit1": 0.521
       },
       "hs": {
-       "n": 241,
-       "spearman": 0.62,
-       "hit1": 0.502
+       "n": 240,
+       "spearman": 0.616,
+       "hit1": 0.508
       },
       "ak": {
-       "n": 241,
-       "spearman": 0.584,
-       "hit1": 0.539
+       "n": 240,
+       "spearman": 0.575,
+       "hit1": 0.529
       }
      }
     },
     "fitAllLy_noHist": {
-     "n": 964,
+     "n": 960,
      "sdz": 0.72,
-     "spearman": 0.596,
-     "hit1": 0.539,
-     "exact": 0.203,
-     "band": 0.583,
+     "spearman": 0.592,
+     "hit1": 0.543,
+     "exact": 0.208,
+     "band": 0.582,
      "bigMiss": 0.024,
-     "maeLevels": 1.73,
-     "bias": 0.47,
+     "maeLevels": 1.72,
+     "bias": 0.49,
      "perPark": {
       "mk": {
-       "n": 241,
-       "spearman": 0.77,
-       "hit1": 0.668
+       "n": 240,
+       "spearman": 0.773,
+       "hit1": 0.667
       },
       "ep": {
-       "n": 241,
-       "spearman": 0.494,
-       "hit1": 0.51
+       "n": 240,
+       "spearman": 0.487,
+       "hit1": 0.508
       },
       "hs": {
-       "n": 241,
-       "spearman": 0.521,
-       "hit1": 0.465
+       "n": 240,
+       "spearman": 0.517,
+       "hit1": 0.463
       },
       "ak": {
-       "n": 241,
-       "spearman": 0.598,
-       "hit1": 0.515
+       "n": 240,
+       "spearman": 0.589,
+       "hit1": 0.533
       }
      }
     },
     "lyWindowOnly": {
-     "n": 964,
+     "n": 960,
      "sdz": null,
-     "spearman": 0.469,
-     "hit1": 0.496,
-     "exact": 0.205,
-     "band": 0.538,
-     "bigMiss": 0.037,
-     "maeLevels": 1.91,
-     "bias": -0.36,
+     "spearman": 0.471,
+     "hit1": 0.5,
+     "exact": 0.207,
+     "band": 0.542,
+     "bigMiss": 0.036,
+     "maeLevels": 1.89,
+     "bias": -0.34,
      "perPark": {
       "mk": {
-       "n": 241,
-       "spearman": 0.694,
-       "hit1": 0.618
+       "n": 240,
+       "spearman": 0.699,
+       "hit1": 0.621
       },
       "ep": {
-       "n": 241,
-       "spearman": 0.434,
-       "hit1": 0.481
+       "n": 240,
+       "spearman": 0.432,
+       "hit1": 0.488
       },
       "hs": {
-       "n": 241,
-       "spearman": 0.38,
-       "hit1": 0.398
+       "n": 240,
+       "spearman": 0.384,
+       "hit1": 0.404
       },
       "ak": {
-       "n": 241,
+       "n": 240,
        "spearman": 0.367,
-       "hit1": 0.485
+       "hit1": 0.488
       }
      }
     }
    },
    "30": {
     "prior": {
-     "n": 964,
-     "sdz": 0.87,
-     "spearman": 0.44,
-     "hit1": 0.457,
-     "exact": 0.167,
+     "n": 960,
+     "sdz": 0.91,
+     "spearman": 0.441,
+     "hit1": 0.459,
+     "exact": 0.168,
      "band": 0.528,
      "bigMiss": 0.041,
-     "maeLevels": 2.04,
-     "bias": -0.22,
+     "maeLevels": 2.03,
+     "bias": -0.18,
      "perPark": {
       "mk": {
-       "n": 241,
-       "spearman": 0.705,
-       "hit1": 0.593
+       "n": 240,
+       "spearman": 0.712,
+       "hit1": 0.596
       },
       "ep": {
-       "n": 241,
-       "spearman": 0.328,
-       "hit1": 0.398
+       "n": 240,
+       "spearman": 0.335,
+       "hit1": 0.4
       },
       "hs": {
-       "n": 241,
-       "spearman": 0.374,
-       "hit1": 0.419
+       "n": 240,
+       "spearman": 0.371,
+       "hit1": 0.421
       },
       "ak": {
-       "n": 241,
-       "spearman": 0.352,
-       "hit1": 0.419
+       "n": 240,
+       "spearman": 0.346,
+       "hit1": 0.421
       }
      }
     },
     "fitAll": {
-     "n": 964,
+     "n": 960,
      "sdz": 0.76,
-     "spearman": 0.559,
-     "hit1": 0.52,
-     "exact": 0.219,
-     "band": 0.58,
-     "bigMiss": 0.034,
-     "maeLevels": 1.8,
-     "bias": 0.29,
+     "spearman": 0.554,
+     "hit1": 0.523,
+     "exact": 0.214,
+     "band": 0.577,
+     "bigMiss": 0.032,
+     "maeLevels": 1.81,
+     "bias": 0.31,
      "perPark": {
       "mk": {
-       "n": 241,
-       "spearman": 0.756,
-       "hit1": 0.676
+       "n": 240,
+       "spearman": 0.759,
+       "hit1": 0.675
       },
       "ep": {
-       "n": 241,
-       "spearman": 0.49,
-       "hit1": 0.527
+       "n": 240,
+       "spearman": 0.481,
+       "hit1": 0.525
       },
       "hs": {
-       "n": 241,
-       "spearman": 0.439,
-       "hit1": 0.411
+       "n": 240,
+       "spearman": 0.432,
+       "hit1": 0.417
       },
       "ak": {
-       "n": 241,
-       "spearman": 0.551,
-       "hit1": 0.465
+       "n": 240,
+       "spearman": 0.544,
+       "hit1": 0.475
       }
      }
     },
     "fitAllLy": {
-     "n": 964,
-     "sdz": 0.71,
-     "spearman": 0.638,
+     "n": 960,
+     "sdz": 0.72,
+     "spearman": 0.632,
      "hit1": 0.576,
-     "exact": 0.244,
-     "band": 0.614,
+     "exact": 0.246,
+     "band": 0.622,
      "bigMiss": 0.026,
-     "maeLevels": 1.63,
-     "bias": 0.04,
+     "maeLevels": 1.64,
+     "bias": 0.09,
      "perPark": {
       "mk": {
-       "n": 241,
-       "spearman": 0.788,
-       "hit1": 0.718
+       "n": 240,
+       "spearman": 0.79,
+       "hit1": 0.704
       },
       "ep": {
-       "n": 241,
-       "spearman": 0.614,
-       "hit1": 0.581
+       "n": 240,
+       "spearman": 0.604,
+       "hit1": 0.592
       },
       "hs": {
-       "n": 241,
-       "spearman": 0.572,
-       "hit1": 0.477
+       "n": 240,
+       "spearman": 0.565,
+       "hit1": 0.483
       },
       "ak": {
-       "n": 241,
-       "spearman": 0.579,
-       "hit1": 0.527
+       "n": 240,
+       "spearman": 0.569,
+       "hit1": 0.525
       }
      }
     },
     "fit365Ly": {
-     "n": 964,
-     "sdz": 0.75,
-     "spearman": 0.626,
-     "hit1": 0.562,
-     "exact": 0.228,
-     "band": 0.608,
+     "n": 960,
+     "sdz": 0.76,
+     "spearman": 0.619,
+     "hit1": 0.56,
+     "exact": 0.222,
+     "band": 0.603,
      "bigMiss": 0.028,
-     "maeLevels": 1.7,
-     "bias": 0,
+     "maeLevels": 1.71,
+     "bias": 0.04,
      "perPark": {
       "mk": {
-       "n": 241,
-       "spearman": 0.779,
-       "hit1": 0.668
+       "n": 240,
+       "spearman": 0.778,
+       "hit1": 0.658
       },
       "ep": {
-       "n": 241,
-       "spearman": 0.605,
-       "hit1": 0.527
+       "n": 240,
+       "spearman": 0.595,
+       "hit1": 0.538
       },
       "hs": {
-       "n": 241,
-       "spearman": 0.573,
-       "hit1": 0.498
+       "n": 240,
+       "spearman": 0.567,
+       "hit1": 0.5
       },
       "ak": {
-       "n": 241,
-       "spearman": 0.545,
-       "hit1": 0.556
+       "n": 240,
+       "spearman": 0.537,
+       "hit1": 0.546
       }
      }
     },
     "fitAllLy_noHist": {
-     "n": 964,
+     "n": 960,
      "sdz": 0.75,
-     "spearman": 0.563,
-     "hit1": 0.519,
-     "exact": 0.192,
-     "band": 0.565,
-     "bigMiss": 0.026,
-     "maeLevels": 1.79,
-     "bias": 0.53,
+     "spearman": 0.558,
+     "hit1": 0.513,
+     "exact": 0.193,
+     "band": 0.558,
+     "bigMiss": 0.027,
+     "maeLevels": 1.81,
+     "bias": 0.56,
      "perPark": {
       "mk": {
-       "n": 241,
-       "spearman": 0.764,
-       "hit1": 0.685
+       "n": 240,
+       "spearman": 0.766,
+       "hit1": 0.688
       },
       "ep": {
-       "n": 241,
-       "spearman": 0.491,
-       "hit1": 0.523
+       "n": 240,
+       "spearman": 0.479,
+       "hit1": 0.508
       },
       "hs": {
-       "n": 241,
-       "spearman": 0.447,
-       "hit1": 0.415
+       "n": 240,
+       "spearman": 0.441,
+       "hit1": 0.408
       },
       "ak": {
-       "n": 241,
-       "spearman": 0.551,
-       "hit1": 0.452
+       "n": 240,
+       "spearman": 0.546,
+       "hit1": 0.446
       }
      }
     },
     "lyWindowOnly": {
-     "n": 964,
+     "n": 960,
      "sdz": null,
-     "spearman": 0.469,
-     "hit1": 0.496,
-     "exact": 0.205,
-     "band": 0.538,
-     "bigMiss": 0.037,
-     "maeLevels": 1.91,
-     "bias": -0.36,
+     "spearman": 0.471,
+     "hit1": 0.5,
+     "exact": 0.207,
+     "band": 0.542,
+     "bigMiss": 0.036,
+     "maeLevels": 1.89,
+     "bias": -0.34,
      "perPark": {
       "mk": {
-       "n": 241,
-       "spearman": 0.694,
-       "hit1": 0.618
+       "n": 240,
+       "spearman": 0.699,
+       "hit1": 0.621
       },
       "ep": {
-       "n": 241,
-       "spearman": 0.434,
-       "hit1": 0.481
+       "n": 240,
+       "spearman": 0.432,
+       "hit1": 0.488
       },
       "hs": {
-       "n": 241,
-       "spearman": 0.38,
-       "hit1": 0.398
+       "n": 240,
+       "spearman": 0.384,
+       "hit1": 0.404
       },
       "ak": {
-       "n": 241,
+       "n": 240,
        "spearman": 0.367,
-       "hit1": 0.485
+       "hit1": 0.488
       }
      }
     }
    }
   }
  },
- "qtForecast": "not backtestable yet: Queue-Times shows only actuals for past days; its forecasts are archived nightly from 2027-01-01 and scored in data/scorecard.json",
+ "qtForecast": "not backtestable yet: Queue-Times shows only actuals for past days; its forecasts are archived nightly from 2027-01-02 and scored in data/scorecard.json",
  "decision": {
   "best": "fitAllLy",
   "ship": true,
